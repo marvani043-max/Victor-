@@ -2,9 +2,10 @@
 
 A one-page concept website for BUM Energy (RAW Nutrition), built by Marvani as a pitch.
 It is **not** the official site. A concept bar at the top, the footer and `noindex` all say so.
+Shopping happens on this site: no links send shoppers to RAW Nutrition or other stores.
 Remove them only after the brand approves the site.
 
-- `index.html`: the whole site in one file (HTML, CSS and vanilla JS, about 52 KB). Open it in a browser.
+- `index.html`: the whole site in one file (HTML, CSS and vanilla JS, about 60 KB). Open it in a browser.
 - `build-artifact.mjs`: writes the content-only version used for the Claude Artifact preview.
   Run `node build-artifact.mjs <out-file>`, then publish that file to the same artifact URL.
 
@@ -25,16 +26,21 @@ home of its own that shows the flavor range, explains Cognizin or helps people f
 
 | Section | What it does |
 | --- | --- |
+| Shop | Every flavor is sold as a 12-pack at a placeholder price of $29.99. Add from the shelf or from the flavor dialog (with quantity). The header cart opens a drawer where you can change quantities, remove items and see the subtotal. The cart is saved in the visitor's browser. |
 | Hero | Drawn can that cycles through 14 flavors, with stepped bands in the flavor's colours. Arrows, swatches, arrow keys and auto-play (it pauses on hover, when hidden and when it scrolls out of view, and is off for reduced motion). Click the can for details. |
 | Flavors | Shelf of 14 cans with filters (Soda shop, Fruit & ice, Lemonade & tea, Signature). Each can opens a detail dialog with previous/next buttons and arrow-key navigation. |
 | Formula | Copy on caffeine and Cognizin, a caffeine meter against the FDA's 400mg/day reference, and a label-style facts panel. |
-| Pouches | Citrus, Wintergreen and Peppermint tins, with a stock link. |
-| Where to buy | RAW Nutrition, Walmart, Kroger, GNC, The Vitamin Shoppe and Amazon. Each links to the store's BUM page or search results. |
+| Pouches | Citrus, Wintergreen and Peppermint tins, marked sold out (as RAW's listing showed on 30 Nov 2026). |
 | Community | Instagram and Threads links. |
 | FAQ | Six answers, all sourced. |
 | Footer | Closing call to action, links, the FDA disclaimer and the concept/trademark notice. |
 
-All links work. The site has no forms, because there is no backend. Every buy action hands off to the real store.
+All links work. The only links off the site go to Instagram and Threads.
+
+**Checkout is not connected.** Pressing Checkout shows a notice that no order is placed and no payment is taken.
+To take real orders, connect the brand's own merchant account once they sign on. For example, use the Shopify
+Storefront API / Buy Button (RAW already runs on Shopify) or Stripe Checkout, with real prices, shipping and tax.
+Don't collect payment details on this page before that.
 
 ## Sources for every product claim
 
@@ -47,7 +53,7 @@ They were not supplied by the brand and need its approval.
 - Product photography or 3D renders. The cans on this page are drawn in SVG as stand-ins.
 - Approved flavor descriptions, and whether to list the flavors retailers show that aren't here yet
   (Orange Sunrise, Citrus Burst, Peach Mango, Blueberry Lemonade, Razzberry Rage, Champion Mentality).
-- A link for each flavor (all buttons go to the one RAW product page today).
+- Real prices and pack options, and a merchant account (Shopify or Stripe) to connect checkout to.
 - A store-locator feed, if they want "Find Us" to search by ZIP.
 - A link to the BUM CHAT channel.
 - Confirmation that "per pouch" applies to the 30mg / 125mg tin figures.

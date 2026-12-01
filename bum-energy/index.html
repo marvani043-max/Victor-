@@ -18,7 +18,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Brand","name":"BUM Energy","slogan":"Less caffeine, more energy","sameAs":["https://www.instagram.com/bumenergy/","https://www.threads.net/@bumenergy"]},
-{"@type":"Product","name":"BUM Energy Drink","brand":{"@type":"Brand","name":"BUM Energy"},"description":"Zero-sugar energy drink with 112mg natural caffeine from coffee beans and 250mg Cognizin citicoline per 12 fl oz can.","url":"https://getrawnutrition.com/products/bum-energy-drink","additionalProperty":[{"@type":"PropertyValue","name":"Caffeine","value":"112 mg"},{"@type":"PropertyValue","name":"Cognizin citicoline","value":"250 mg"},{"@type":"PropertyValue","name":"Sugar","value":"0 g"}]}
+{"@type":"Product","name":"BUM Energy Drink","brand":{"@type":"Brand","name":"BUM Energy"},"description":"Zero-sugar energy drink with 112mg natural caffeine from coffee beans and 250mg Cognizin citicoline per 12 fl oz can.","additionalProperty":[{"@type":"PropertyValue","name":"Caffeine","value":"112 mg"},{"@type":"PropertyValue","name":"Cognizin citicoline","value":"250 mg"},{"@type":"PropertyValue","name":"Sugar","value":"0 g"}]}
 ]}
 </script>
 <style>
@@ -68,13 +68,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav a{text-decoration:none;font-weight:600;font-size:15px;position:relative;padding-block:8px}
 .nav a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .nav a:hover::after,.nav a[aria-current=true]::after{transform:scaleX(1)}
-.hdr .btn{min-height:42px;padding:0 18px;font-size:13px}
+.cart-btn{display:inline-flex;align-items:center;height:44px;padding:0 14px;background:var(--ink);color:var(--bg);border:2px solid var(--ink);border-radius:3px;font:800 14px/1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transform:skewX(-9deg);transition:background-color .2s,color .2s,border-color .2s}
+.cart-btn>span{transform:skewX(9deg);display:inline-flex;align-items:center;gap:8px}
+.cart-btn:hover{background:var(--orange);border-color:var(--orange);color:#141210}
+.cart-btn .count{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--orange);color:#141210;display:inline-grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cart-btn:hover .count{background:#141210;color:var(--orange)}
+.cart-btn.bump .count{animation:bump .45s var(--ease)}
+@keyframes bump{50%{transform:scale(1.4)}}
 .menu-btn{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:none;border:2px solid var(--ink);border-radius:3px;color:var(--ink);cursor:pointer}
 .mnav{border-top:1px solid var(--line);padding:10px var(--gr) 22px var(--g);display:grid;gap:2px}
 .mnav a{font:italic 900 34px/1.15 Archivo,sans-serif;font-stretch:66%;text-transform:uppercase;text-decoration:none;padding-block:4px}
 @media(min-width:881px){.mnav{display:none!important}}
-@media(max-width:880px){.nav{display:none}.menu-btn{display:inline-flex}.hdr .shop{margin-left:auto}}
-@media(max-width:380px){.hdr .shop{display:none}.menu-btn{margin-left:auto}}
+@media(max-width:880px){.nav{display:none}.menu-btn{display:inline-flex}.cart-btn{margin-left:auto}}
+@media(max-width:380px){.cart-btn .lbl{display:none}}
 /* hero */
 .hero{position:relative;overflow:hidden}
 .bands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -127,7 +133,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .filters button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .shelf{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));row-gap:22px}
-.shelf li{border-bottom:6px solid var(--ink)}
+.shelf li{border-bottom:6px solid var(--ink);display:flex;flex-direction:column}
+.shelf li>.can-btn{flex:1}
 .can-btn{appearance:none;background:none;border:0;color:inherit;font:inherit;width:100%;display:flex;flex-direction:column;align-items:center;padding:22px 6px 14px;cursor:pointer;text-align:center}
 .can-btn svg{height:220px;width:auto;aspect-ratio:120/326;transition:transform .4s var(--ease)}
 .can-btn:hover svg,.can-btn:focus-visible svg{transform:translateY(-12px) rotate(-4deg)}
@@ -192,21 +199,50 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
 .mini-specs>div+div{padding-left:10px;border-left:1px solid var(--line)}
 .mini-specs b{display:block;font:italic 900 34px/1 Archivo,sans-serif;font-stretch:66%;white-space:nowrap}
 .mini-specs span{font-size:14px;color:var(--muted)}
-/* find */
-.find-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media(min-width:900px){.find-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6vw}}
-.find-grid .lede{margin-top:18px}
-.stores{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.stores a{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:18px 10px;border-bottom:1px solid var(--line);text-decoration:none;isolation:isolate;overflow:hidden}
-.stores a::before{content:"";position:absolute;inset:0;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);z-index:-1}
-.stores a:hover::before,.stores a:focus-visible::before{transform:scaleX(1)}
-.stores a:hover,.stores a:focus-visible{color:#141210}
-.st-name{font:italic 900 clamp(28px,3vw,40px)/1 Archivo,sans-serif;font-stretch:66%;text-transform:uppercase}
-.st-what{grid-column:1;font-size:14px;color:var(--muted)}
-.stores a:hover .st-what,.stores a:focus-visible .st-what{color:#141210}
-.st-go{grid-column:2;grid-row:1/3;width:22px;height:22px;transition:transform .3s var(--ease)}
-.stores a:hover .st-go{transform:translate(4px,-4px)}
-.find-note{font-size:14px;color:var(--muted);margin-top:14px}
+/* shop */
+.buy{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px;padding:0 6px 18px}
+.price{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font-weight:500;color:var(--muted);font-size:13px;margin-left:5px}
+.add{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:3px;background:transparent;color:var(--ink);font:800 13px/1 Archivo,sans-serif;font-stretch:88%;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;transform:skewX(-9deg);transition:background-color .2s,color .2s,border-color .2s}
+.add>span{transform:skewX(9deg)}
+.add:hover{background:var(--ink);color:var(--bg)}
+.add.done{background:var(--orange);border-color:var(--orange);color:#141210}
+@media(max-width:600px){.buy{flex-direction:column;gap:8px}.add{width:100%}}
+.also{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:28px;font-size:14px;color:var(--muted)}
+.dlg-buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-top:24px}
+.dlg-price{font:italic 900 42px/1 Archivo,sans-serif;font-stretch:66%;white-space:nowrap}
+.dlg-price small{font:500 14px Archivo,sans-serif;color:var(--muted);margin-left:6px}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:3px;height:52px}
+.qty button{width:44px;height:100%;background:none;border:0;color:var(--ink);font:700 20px/1 Archivo,sans-serif;cursor:pointer}
+.qty button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.qty output{min-width:30px;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+dialog.drawer{margin:0 0 0 auto;width:min(440px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;overflow:hidden;flex-direction:column;padding-bottom:env(safe-area-inset-bottom,0px)}
+dialog.drawer[open]{display:flex;animation:slidein .35s var(--ease)}
+@keyframes slidein{from{transform:translateX(100%)}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;padding-top:calc(16px + env(safe-area-inset-top,0px));border-bottom:2px solid var(--ink)}
+.drawer-head h2{font-size:36px}
+.empty{flex:1;padding:28px 20px}
+.lines{list-style:none;margin:0;padding:0 20px;overflow:auto;flex:1}
+.line{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
+.line-can svg{height:88px;width:auto;aspect-ratio:120/326}
+.line-name{font:italic 900 21px/1 Archivo,sans-serif;font-stretch:68%;text-transform:uppercase}
+.line-meta{font-size:13px;color:var(--muted);margin-top:4px}
+.line .qty{height:40px;margin-top:10px}
+.line .qty button{width:36px;font-size:18px}
+.line-right{display:grid;gap:6px;justify-items:end}
+.rm{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font:500 13px Archivo,sans-serif;cursor:pointer;padding:8px 0}
+.drawer-foot{border-top:2px solid var(--ink);padding:18px 20px 22px;display:grid;gap:12px}
+.subtotal{display:flex;justify-content:space-between;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.drawer-foot .btn{width:100%}
+.cart-note{font-size:13px;color:var(--muted)}
+.notice{border:2px solid var(--orange);background:color-mix(in srgb,var(--orange) 14%,var(--panel));padding:14px;font-size:15px;line-height:1.45}
+.notice:focus{outline:none}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:80;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100vw - 32px);background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:3px;font-weight:600;font-size:15px;transform:translate(-50%,160%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .35s var(--ease)}
+.toast button{background:var(--orange);color:#141210;border:0;min-height:44px;padding:0 14px;font:800 13px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.03em;border-radius:3px;cursor:pointer;white-space:nowrap}
+.linkish{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.linkish:hover{text-decoration:underline;text-underline-offset:3px}
+.soldout{display:inline-block;margin-top:28px;padding:10px 14px;border:2px dashed var(--ink);font-weight:800;font-size:14px}
 /* social */
 .social{background:var(--orange);--bg:var(--orange);--ink:#141210;--muted:#3A2015;--line:rgba(20,18,16,.25);color:#141210}
 .social-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:end}
@@ -263,26 +299,24 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
 </defs>
 </svg>
 
-<div class="concept wrap">Marvani concept site for BUM Energy. Not the official site and not affiliated with BUM Energy or RAW Nutrition. Shop the real thing at <a href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener">getrawnutrition.com</a>.</div>
+<div class="concept wrap">Marvani concept site for BUM Energy. Not the official site and not affiliated with BUM Energy or RAW Nutrition.</div>
 
 <header class="hdr wrap">
   <div class="inner">
     <a class="logo" href="#top" aria-label="BUM Energy, back to top"><b>BUM</b><small>ENERGY</small></a>
     <nav class="nav" aria-label="Main">
-      <a href="#flavors">Flavors</a>
+      <a href="#flavors">Shop flavors</a>
       <a href="#formula">Formula</a>
       <a href="#pouches">Pouches</a>
-      <a href="#find">Where to buy</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary shop" href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener"><span>Shop <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Open cart, 0 items" data-open-cart><span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11l-1 9.5h-9zM5.5 5V4a2.5 2.5 0 0 1 5 0v1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl">Cart</span><span class="count" id="cartCount">0</span></span></button>
     <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/></svg></button>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile" hidden>
-    <a href="#flavors">Flavors</a>
+    <a href="#flavors">Shop flavors</a>
     <a href="#formula">Formula</a>
     <a href="#pouches">Pouches</a>
-    <a href="#find">Where to buy</a>
     <a href="#faq">FAQ</a>
   </nav>
 </header>
@@ -304,8 +338,8 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
     <div class="hero-copy">
       <p class="lede">112mg of natural caffeine from coffee beans and 250mg of Cognizin® citicoline in a zero-sugar 12oz can. Roughly the caffeine of a 12oz iced coffee, with focus built into the formula.</p>
       <div class="ctas">
-        <a class="btn btn-primary" href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener"><span>Shop on RAW Nutrition <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
-        <a class="btn btn-ghost" href="#flavors"><span>See every flavor</span></a>
+        <a class="btn btn-primary" href="#flavors"><span>Shop the flavors</span></a>
+        <a class="btn btn-ghost" href="#formula"><span>What's in it</span></a>
       </div>
     </div>
     <dl class="specs">
@@ -320,10 +354,11 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
   <div class="inner">
     <div class="sec-head">
       <h2 class="disp" id="flavorsH">Soda shop<br>to snow cone.</h2>
-      <p class="lede">Every can carries the same formula, so pick by taste. Tap any can for its details and where to find it.</p>
+      <p class="lede">Every can carries the same formula, so pick by taste. Each flavor comes in a 12-pack; tap a can for details or add it straight to your cart.</p>
     </div>
     <div class="filters" id="filters" role="group" aria-label="Filter flavors"></div>
     <ul class="shelf" id="shelf"></ul>
+    <div class="also"><p>Also on shelves at Walmart, Kroger, GNC and The Vitamin Shoppe. Stock varies by store.</p><p>Prices shown are placeholders for this concept.</p></div>
   </div>
 </section>
 
@@ -334,7 +369,7 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
       <h2 class="disp" id="formulaH">Two active ingredients.<br>Both on the label.</h2>
       <div class="ing">
         <h3 class="disp">112mg natural caffeine</h3>
-        <p>Sourced from coffee beans and set at about the caffeine in a 12oz brewed iced coffee, based on USDA averages. Enough for a training session or a long afternoon. RAW Nutrition recommends one can a day.</p>
+        <p>Sourced from coffee beans and set at about the caffeine in a 12oz brewed iced coffee, based on USDA averages. Enough for a training session or a long afternoon. The recommended limit is one can a day.</p>
         <div class="meter" id="meter" role="img" aria-label="One can holds 112mg of caffeine, 28 percent of the 400mg daily amount the FDA cites for healthy adults.">
           <div class="m-track"><div class="m-fill" style="--p:28%"><span>One can: 112mg</span></div></div>
           <div class="m-scale" aria-hidden="true"><span style="--x:0%">0</span><span style="--x:25%">100</span><span style="--x:50%">200</span><span style="--x:75%">300</span><span style="--x:100%">400mg</span></div>
@@ -343,7 +378,7 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
       </div>
       <div class="ing">
         <h3 class="disp">250mg Cognizin® citicoline</h3>
-        <p>Cognizin is a patented, branded form of citicoline made by Kyowa Hakko. RAW Nutrition adds it to support focus, attention and memory*, which is how a can can stay modest on caffeine and still feel sharp.</p>
+        <p>Cognizin is a patented, branded form of citicoline made by Kyowa Hakko. It's in every can to support focus, attention and memory*, which is how a can can stay modest on caffeine and still feel sharp.</p>
       </div>
     </div>
     <aside class="facts" aria-label="What is in one can">
@@ -369,20 +404,9 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
         <div><b>125mg</b><span>Cognizin®</span></div>
         <div><b>3</b><span>flavors</span></div>
       </div>
-      <div class="ctas"><a class="btn btn-ghost" href="https://getrawnutrition.com/search?q=bum+energy+pouch" target="_blank" rel="noopener"><span>Check pouch stock <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a></div>
+      <p class="soldout">Pouches are sold out right now</p>
     </div>
     <svg class="tins" id="tins" viewBox="0 0 520 320" role="img" aria-label="Three BUM Energy pouch tins: Citrus, Wintergreen and Peppermint"></svg>
-  </div>
-</section>
-
-<section class="band wrap" id="find" aria-labelledby="findH" style="padding-top:0">
-  <div class="inner find-grid">
-    <div>
-      <h2 class="disp" id="findH">Find a can<br>near you.</h2>
-      <p class="lede">Order direct from RAW Nutrition, or pick it up from national retailers. Each link opens that store's BUM Energy page or search.</p>
-      <p class="find-note">Stock varies by store and flavor.</p>
-    </div>
-    <ul class="stores" id="stores"></ul>
   </div>
 </section>
 
@@ -410,11 +434,11 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
     </div>
     <div class="faq">
       <details open><summary>How much caffeine is in a can of BUM Energy?</summary><p>112mg of natural caffeine, sourced from coffee beans. The brand puts that at about the caffeine in a 12oz brewed iced coffee, based on USDA averages.</p></details>
-      <details><summary>What is Cognizin®?</summary><p>Cognizin is a patented, branded form of citicoline produced by Kyowa Hakko. Each can has 250mg. RAW Nutrition includes it to support focus, attention and memory.*</p></details>
+      <details><summary>What is Cognizin®?</summary><p>Cognizin is a patented, branded form of citicoline produced by Kyowa Hakko. Each can has 250mg, there to support focus, attention and memory.*</p></details>
       <details><summary>Is there any sugar in it?</summary><p>No. Every flavor is zero sugar. Ingredient lists on retailer listings show sucralose as the sweetener.</p></details>
       <details><summary>Do the flavors have different formulas?</summary><p>No. Every can shares one formula: 112mg natural caffeine, 250mg Cognizin® and zero sugar. Only the flavor changes.</p></details>
-      <details><summary>How many cans can I drink in a day?</summary><p>RAW Nutrition recommends no more than one can a day. Caffeinated drinks aren't recommended for children or anyone sensitive to caffeine, so read the full warning printed on the can.</p></details>
-      <details><summary>Where can I buy BUM Energy?</summary><p>Online from RAW Nutrition, and at retailers including Walmart, Kroger, GNC, The Vitamin Shoppe and Amazon. Stock varies by store and flavor; the <a href="#find">where to buy</a> list links straight to each one.</p></details>
+      <details><summary>How many cans can I drink in a day?</summary><p>One can a day is the recommended limit. Caffeinated drinks aren't recommended for children or anyone sensitive to caffeine, so read the full warning printed on the can.</p></details>
+      <details><summary>Where can I buy BUM Energy?</summary><p>Right here. Pick any flavor in the <a href="#flavors">lineup</a> and add a 12-pack to your cart. It's also on shelves at Walmart, Kroger, GNC and The Vitamin Shoppe, with stock varying by store.</p></details>
     </div>
   </div>
 </section>
@@ -427,14 +451,14 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
     <h2 class="disp">Start with<br>one can.</h2>
     <p class="lede">Pick a flavor, read the label and see what 112mg does for your afternoon.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener"><span>Shop on RAW Nutrition <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
-      <a class="btn btn-ghost" href="#find"><span>Find a store</span></a>
+      <a class="btn btn-primary" href="#flavors"><span>Shop the flavors</span></a>
+      <button class="btn btn-ghost" type="button" data-open-cart><span>View cart</span></button>
     </div>
     <div class="foot-cols">
       <div><a class="logo" href="#top" aria-label="BUM Energy, back to top"><b>BUM</b><small>ENERGY</small></a><p class="fine" style="margin-top:14px">Less caffeine, more energy.</p></div>
-      <div><h4>Explore</h4><ul><li><a href="#flavors">Flavors</a></li><li><a href="#formula">Formula</a></li><li><a href="#pouches">Pouches</a></li><li><a href="#find">Where to buy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="#flavors">Flavors</a></li><li><a href="#formula">Formula</a></li><li><a href="#pouches">Pouches</a></li><li><a href="#faq">FAQ</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/bumenergy/" target="_blank" rel="noopener">Instagram @bumenergy</a></li><li><a href="https://www.threads.net/@bumenergy" target="_blank" rel="noopener">Threads @bumenergy</a></li></ul></div>
-      <div><h4>Shop</h4><ul><li><a href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener">RAW Nutrition</a></li><li><a href="https://www.vitaminshoppe.com/b/bum-energy" target="_blank" rel="noopener">The Vitamin Shoppe</a></li><li><a href="https://www.walmart.com/search?q=bum+energy+drink" target="_blank" rel="noopener">Walmart</a></li></ul></div>
+      <div><h4>Shop</h4><ul><li><a href="#flavors">All flavors</a></li><li><a href="#pouches">Pouches</a></li><li><button class="linkish" type="button" data-open-cart>Your cart</button></li></ul></div>
     </div>
     <div class="fine">
       <p>*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease.</p>
@@ -459,9 +483,10 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
         <dt>Sugar</dt><dd>0g</dd>
         <dt>Size</dt><dd>12 fl oz (355 mL)</dd>
       </dl>
-      <div class="ctas">
-        <a class="btn btn-primary" href="https://getrawnutrition.com/products/bum-energy-drink" target="_blank" rel="noopener"><span>Shop on RAW <svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></a>
-        <a class="btn btn-ghost" href="#find" data-close><span>Where to buy</span></a>
+      <div class="dlg-buy">
+        <p class="dlg-price"><span id="dlgPrice">$29.99</span><small>12-pack</small></p>
+        <div class="qty" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="Decrease quantity">&minus;</button><output id="qOut" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
+        <button class="btn btn-primary" type="button" id="dlgAdd"><span>Add to cart</span></button>
       </div>
       <div class="dlg-nav">
         <button class="arrow-btn" id="dlgPrev" type="button" aria-label="Previous flavor"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 2 4 8l6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button>
@@ -472,6 +497,20 @@ dialog::backdrop{background:rgba(12,10,8,.64)}
   </div>
 </dialog>
 
+<dialog id="cartDlg" class="drawer" aria-labelledby="cartH">
+  <div class="drawer-head"><h2 class="disp" id="cartH">Your cart</h2><button class="arrow-btn" id="cartX" type="button" aria-label="Close cart"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="2.2"/></svg></button></div>
+  <div class="empty" id="cartEmpty"><p class="lede">Your cart is empty. Every flavor comes in a 12-pack of 12 fl oz cans.</p><div class="ctas"><a class="btn btn-primary" href="#flavors" data-close-cart><span>Shop the flavors</span></a></div></div>
+  <ul class="lines" id="lines" hidden></ul>
+  <div class="drawer-foot" id="cartFoot" hidden>
+    <div class="subtotal"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+    <p class="cart-note">Each pack is 12 cans, 12 fl oz each.</p>
+    <div class="notice" id="coNotice" tabindex="-1" hidden>Checkout isn't connected yet. This concept preview doesn't take orders or payments, so nothing has been charged. When the store goes live, checkout happens right here on this site.</div>
+    <button class="btn btn-primary" type="button" id="checkoutBtn"><span>Checkout</span></button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg">Added to cart</span><button type="button" id="toastView">View cart</button></div>
+
 <script>
 {
 document.documentElement.classList.add('js');
@@ -481,7 +520,8 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const k=v=>Math.round(v*10)/10;
-const EXT='<svg class="st-go" viewBox="0 0 22 22" aria-hidden="true"><path d="M5 17 17 5M7 5h10v10" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const PRICE=29.99;
+const money=v=>'$'+v.toFixed(2);
 
 const FAM={all:'All',soda:'Soda shop',fruit:'Fruit & ice',lemon:'Lemonade & tea',sig:'Signature'};
 const F=[
@@ -500,14 +540,7 @@ const F=[
 {n:'Hard to Kill',sub:'Strawberry Lemonade',fam:'sig',c:['#9D987A','#5B5843','#24231B'],w:'#ECE5D0',body:'#3D3B2E',ink:'#ECE5D0',note:'Strawberry lemonade in a camo can, from the GBRS Group collaboration.'},
 {n:'Baja Skatt',fam:'sig',c:['#A6EEE2','#2FC2B0','#0F7C73'],w:'#11968A',note:'The signature teal can from the Skatt collaboration.'}
 ];
-const STORES=[
-['RAW Nutrition','Order online, direct from the brand','https://getrawnutrition.com/products/bum-energy-drink'],
-['Walmart','Search stores and walmart.com','https://www.walmart.com/search?q=bum+energy+drink'],
-['Kroger','Search Kroger and its family of stores','https://www.kroger.com/search?query=bum%20energy'],
-['GNC','BUM Energy drinks at GNC','https://www.gnc.com/energy-drinks/bum-energy-drink.html'],
-['The Vitamin Shoppe','The BUM Energy range','https://www.vitaminshoppe.com/b/bum-energy'],
-['Amazon','Search Amazon','https://www.amazon.com/s?k=bum+energy+drink']
-];
+F.forEach(f=>{f.id=f.n.toLowerCase().replace(/ñ/g,'n').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');});
 const TINS=[
 {n:'Wintergreen',c:['#A6E0A8','#2FA35A','#17703A'],w:'#1F8A47',x:372,y:104,r:7},
 {n:'Citrus',c:['#ECF07A','#B8D12A','#F2B21E'],w:'#6E9612',x:150,y:118,r:-11},
@@ -614,7 +647,7 @@ const bandsRO=new ResizeObserver(drawBands);bandsRO.observe(hero);
 
 /* lineup */
 const shelf=$('#shelf'),filters=$('#filters');
-shelf.innerHTML=F.map((f,i)=>`<li data-fam="${f.fam}"><button class="can-btn" type="button" data-i="${i}" aria-label="${esc(f.n)}: view details">${canSVG(f,{shadow:false})}<span class="nm">${esc(f.n)}</span><span class="fm">${esc(f.sub||FAM[f.fam])}</span></button></li>`).join('');
+shelf.innerHTML=F.map((f,i)=>`<li data-fam="${f.fam}"><button class="can-btn" type="button" data-i="${i}" aria-label="${esc(f.n)}: view details">${canSVG(f,{shadow:false})}<span class="nm">${esc(f.n)}</span><span class="fm">${esc(f.sub||FAM[f.fam])}</span></button><div class="buy"><span class="price">${money(PRICE)}<small>12-pack</small></span><button class="add" type="button" data-add="${i}" aria-label="Add a ${esc(f.n)} 12-pack to cart"><span>Add</span></button></div></li>`).join('');
 filters.innerHTML=Object.entries(FAM).map(([key,label])=>`<button type="button" data-f="${key}" aria-pressed="${key==='all'}">${esc(label)}<span>${key==='all'?F.length:F.filter(f=>f.fam===key).length}</span></button>`).join('');
 filters.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const key=b.dataset.f;
@@ -627,7 +660,7 @@ filters.addEventListener('click',e=>{
 });
 
 /* flavor dialog */
-const dlg=$('#dlg');let di=0;
+const dlg=$('#dlg');let di=0,dq=1;
 $('#dlgBg').innerHTML=[0,1,2].map(i=>`<path d="${stairs(-20-i*20,420,170+i*46,62,5,22,640)}" fill="var(--d${i+1})"/>`).join('');
 const openDlg=i=>{
   di=(i+F.length)%F.length;const f=F[di];
@@ -638,9 +671,14 @@ const openDlg=i=>{
   $('#dlgSub').textContent=f.sub||'';$('#dlgSub').hidden=!f.sub;
   $('#dlgNote').textContent=f.note;
   $('#dlgCount').textContent=`${di+1} of ${F.length}`;
+  dq=1;$('#qOut').textContent='1';$('#dlgPrice').textContent=money(PRICE);
   if(!dlg.open){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');}
 };
-shelf.addEventListener('click',e=>{const b=e.target.closest('.can-btn');if(b)openDlg(+b.dataset.i);});
+shelf.addEventListener('click',e=>{
+  const a=e.target.closest('[data-add]');
+  if(a){const i=+a.dataset.add;addToCart(i,1);showToast(`${F[i].n} 12-pack added`);a.classList.add('done');a.firstElementChild.textContent='Added';clearTimeout(a._t);a._t=setTimeout(()=>{a.classList.remove('done');a.firstElementChild.textContent='Add';},1600);return;}
+  const b=e.target.closest('.can-btn');if(b)openDlg(+b.dataset.i);
+});
 heroCan.addEventListener('click',()=>{take();openDlg(cur);});
 $('#dlgPrev').addEventListener('click',()=>openDlg(di-1));
 $('#dlgNext').addEventListener('click',()=>openDlg(di+1));
@@ -658,8 +696,51 @@ $('#tins').innerHTML=TINS.map(t=>`<g transform="translate(${t.x} ${t.y}) rotate(
 <text y="16" text-anchor="middle" class="tn-e" fill="#1B1714" stroke="#F4ECDD" stroke-width="2" paint-order="stroke">ENERGY</text>
 <circle r="72" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="2"/></g>`).join('');
 
-/* stores */
-$('#stores').innerHTML=STORES.map(([n,what,url])=>`<li><a href="${esc(url)}" target="_blank" rel="noopener"><span class="st-name">${esc(n)}</span><span class="st-what">${esc(what)}</span>${EXT}</a></li>`).join('');
+/* cart */
+const cartDlg=$('#cartDlg'),cartBtn=$('#cartBtn'),lines=$('#lines');
+const ids=new Set(F.map(f=>f.id)),idx=id=>F.findIndex(f=>f.id===id);
+let cart={};
+try{const saved=JSON.parse(localStorage.getItem('bum-cart')||'{}');if(saved&&typeof saved==='object')cart=saved;}catch(e){cart={};}
+for(const id of Object.keys(cart)){const q=Math.floor(+cart[id]);if(!ids.has(id)||!(q>0))delete cart[id];else cart[id]=Math.min(99,q);}
+const save=()=>{try{localStorage.setItem('bum-cart',JSON.stringify(cart));}catch(e){}};
+const renderCart=()=>{
+  const entries=Object.entries(cart),n=entries.reduce((a,[,q])=>a+q,0);
+  $('#cartCount').textContent=n;
+  cartBtn.setAttribute('aria-label',`Open cart, ${n} ${n===1?'item':'items'}`);
+  $('#cartEmpty').hidden=n>0;lines.hidden=n===0;$('#cartFoot').hidden=n===0;
+  $('#coNotice').hidden=true;
+  lines.innerHTML=entries.map(([id,q])=>{const f=F[idx(id)];return `<li class="line"><div class="line-can">${canSVG(f,{shadow:false})}</div><div><p class="line-name">${esc(f.n)}</p><p class="line-meta">12-pack, ${money(PRICE)} each</p><div class="qty" role="group" aria-label="${esc(f.n)} quantity"><button type="button" data-dec="${id}" aria-label="One fewer ${esc(f.n)} pack">&minus;</button><output>${q}</output><button type="button" data-inc="${id}" aria-label="One more ${esc(f.n)} pack">+</button></div></div><div class="line-right"><span class="price">${money(q*PRICE)}</span><button class="rm" type="button" data-rm="${id}">Remove</button></div></li>`;}).join('');
+  $('#subtotal').textContent=money(entries.reduce((a,[,q])=>a+q*PRICE,0));
+};
+const addToCart=(i,q)=>{
+  const id=F[i].id;cart[id]=Math.min(99,(cart[id]||0)+q);save();renderCart();
+  cartBtn.classList.remove('bump');void cartBtn.offsetWidth;cartBtn.classList.add('bump');
+};
+lines.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.inc||b.dataset.dec||b.dataset.rm;if(!id||!(id in cart))return;
+  if(b.dataset.inc)cart[id]=Math.min(99,cart[id]+1);
+  else if(b.dataset.dec)cart[id]-=1;
+  else cart[id]=0;
+  if(cart[id]<=0)delete cart[id];
+  save();renderCart();
+  const again=b.dataset.inc?lines.querySelector(`[data-inc="${id}"]`):b.dataset.dec?lines.querySelector(`[data-dec="${id}"]`):null;
+  (again||$('#cartX')).focus();
+});
+const openCart=()=>{toast.classList.remove('show');setMenu(false);if(!cartDlg.open){if(cartDlg.showModal)cartDlg.showModal();else cartDlg.setAttribute('open','');}};
+$$('[data-open-cart]').forEach(b=>b.addEventListener('click',openCart));
+$('#cartX').addEventListener('click',()=>cartDlg.close());
+cartDlg.addEventListener('click',e=>{if(e.target===cartDlg)cartDlg.close();});
+$$('[data-close-cart]',cartDlg).forEach(a=>a.addEventListener('click',()=>cartDlg.close()));
+$('#checkoutBtn').addEventListener('click',()=>{const n=$('#coNotice');n.hidden=false;n.focus();});
+/* product dialog quantity and add */
+$('#qMinus').addEventListener('click',()=>{dq=Math.max(1,dq-1);$('#qOut').textContent=dq;});
+$('#qPlus').addEventListener('click',()=>{dq=Math.min(99,dq+1);$('#qOut').textContent=dq;});
+$('#dlgAdd').addEventListener('click',()=>{addToCart(di,dq);dlg.close();openCart();});
+/* toast */
+const toast=$('#toast');let toastT;
+const showToast=msg=>{$('#toastMsg').textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove('show'),3600);};
+$('#toastView').addEventListener('click',openCart);
 
 /* caffeine meter fills when it scrolls in */
 const meter=$('#meter');
@@ -676,10 +757,11 @@ $$('a',mnav).forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 if('IntersectionObserver' in window){
   const links=$$('.nav a');
   const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+e.target.id)));}),{rootMargin:'-45% 0px -50% 0px'});
-  ['flavors','formula','pouches','find','faq'].forEach(id=>navIO.observe(document.getElementById(id)));
+  ['flavors','formula','pouches','faq'].forEach(id=>navIO.observe(document.getElementById(id)));
 }
 
 setFlavor(0,true);
+renderCart();
 play();
 }
 </script>
