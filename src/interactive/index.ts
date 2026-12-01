@@ -7,9 +7,12 @@
  *   <ps-fit>                          "Trail or Tunnel?" fit finder quiz (JSON child)
  *   <ps-petals>                       cherry-blossom petals over the parent section
  *   [data-tilt]                       cards that tilt toward the cursor
+ *   <ps-bag> <ps-buy> <ps-checkout>   on-site bag and checkout (see ./cart.ts)
  *
  * Every element respects prefers-reduced-motion and pauses when off-screen.
  */
+
+import { registerCart } from "./cart";
 
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mod = (n: number, m: number) => ((n % m) + m) % m;
@@ -872,6 +875,7 @@ export function register() {
   define("ps-showcase", PsShowcase);
   define("ps-fit", PsFit);
   define("ps-petals", PsPetals);
+  registerCart();
   initTilt();
 }
 

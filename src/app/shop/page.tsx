@@ -15,7 +15,7 @@ export default function ShopPage() {
       <div className="flex flex-col gap-4 pb-8 sm:flex-row sm:items-end sm:justify-between">
         <h1 className="display text-[22vw] sm:text-[9rem] lg:text-[11rem]">The shop</h1>
         <p className="max-w-xs pb-3 text-[15px] leading-relaxed text-ink/70">
-          Every piece in the current range. Pick a product to see colours and sizes, then check out securely on the Peak Side store.
+          Every piece in the current range. Pick your colour and size, add it to your bag and check out right here.
         </p>
       </div>
       <Suspense fallback={<div className="h-96" />}>

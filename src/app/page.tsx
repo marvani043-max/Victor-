@@ -101,7 +101,7 @@ export default function Home() {
           `Free shipping with code ${site.promo.code}`,
           `Ships in ${site.policies.processing}`,
           `${site.policies.returnWindow} returns & exchanges`,
-          "PayPal Pay in 4 at checkout",
+          "Stay hesh: ski pants coming December",
           "Sizes S to 3XL",
         ]}
       />

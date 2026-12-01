@@ -28,10 +28,11 @@ clip-path wipes and hover image swaps. Everything respects `prefers-reduced-moti
 
 ## Conversion decisions
 
-- **Checkout handoff is explicit.** The button reads "Choose size & checkout · $55.95", and the line under it says
-  you'll pick your size and pay on the official store. There is no fake cart.
+- **Buy on this site.** (Changed 1 Dec 2026, client request.) Product pages have a size picker and "Add to bag";
+  the bag and checkout are on the site and nothing links to the old store. Until a payment account is connected,
+  the checkout says plainly that nothing was charged.
 - **Promo code** is in the announcement bar with a one-tap Copy, and repeated under every buy button.
-- **PayPal Pay in 4** is shown under the price, matching what the store displays.
+- **PayPal Pay in 4** was shown under the price; it's removed until PayPal is connected to the site's own checkout.
 - **Sold-out best seller turned into a lead.** The three heavyweight zip-ups have "Notify me" buttons that open a
   pre-filled restock email, and the home page points people to the in-stock Double Zip Hoodie.
 - **Sticky buy bar on mobile** appears once the main button scrolls out of view.

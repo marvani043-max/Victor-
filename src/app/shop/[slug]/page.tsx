@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ProductDetail from "@/components/ProductDetail";
 import ProductCard from "@/components/ProductCard";
 import { products, getProduct, relatedTo, categoryLabel, groupOf, groupLabel, formatPrice } from "@/data/products";
-import { SITE_URL, storeProductUrl } from "@/data/site";
+import { SITE_URL } from "@/data/site";
 import { imageSrc } from "@/components/Img";
 
 const ORIGIN = new URL(SITE_URL).origin;
@@ -44,16 +44,16 @@ export default async function ProductPage({ params }: Params) {
         image: p.colorways.flatMap((c) => c.images.slice(0, 2)).map((n) => `${ORIGIN}${imageSrc(n, 1600)}`),
         color: p.colorways.map((c) => c.name).join(", "),
         size: p.sizes.length ? p.sizes.join(", ") : undefined,
-        // No offer until the piece is on sale with a confirmed price.
+        // No offer until the piece has a confirmed price. Bought on this site (bag + checkout).
         offers:
-          p.price === null || p.comingSoon
+          p.price === null
             ? undefined
             : {
                 "@type": "Offer",
-                url: storeProductUrl(p.storeSlug),
+                url: `${SITE_URL}/shop/${p.slug}/`,
                 priceCurrency: "USD",
                 price: p.price.toFixed(2),
-                availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+                availability: p.comingSoon ? "https://schema.org/PreOrder" : p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
                 itemCondition: "https://schema.org/NewCondition",
               },
       },

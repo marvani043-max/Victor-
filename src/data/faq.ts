@@ -31,10 +31,7 @@ export const FAQ: { q: string; a: string }[] = [
     q: "How do the crop tops and boxy tees fit?",
     a: "The off-shoulder crop tops run roomy, so we recommend sizing down. The boxy Summer Edition tees are the same design as the regular tees with a boxier cut, so stay true to size.",
   },
-  {
-    q: "Can I pay in instalments?",
-    a: "Yes. PayPal Pay in 4 (four interest-free payments) is available at checkout.",
-  },
+  // "Can I pay in instalments? (PayPal Pay in 4)": add back once PayPal is connected to the site's checkout.
   {
     q: "How do I start a return or exchange?",
     a: `Email ${site.email} with your order number and what you'd like to do. Refunds go back to your original payment method once your return is received and approved.`,

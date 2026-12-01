@@ -6,6 +6,12 @@ import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import InteractiveLoader from "@/components/InteractiveLoader";
 import { SITE_URL, site, NOINDEX, BASE_PATH } from "@/data/site";
+import { buildCatalog } from "@/data/catalog";
+import { jsonForScript } from "@/data/interactive";
+import { imageSrc } from "@/components/Img";
+
+// Product data trusted by the bag and checkout (src/interactive/cart.ts).
+const catalog = buildCatalog((p) => `${BASE_PATH}/shop/${p.slug}/`, (name) => imageSrc(name, 480));
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -57,6 +63,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main">{children}</main>
           <Footer />
         </MotionProvider>
+        <ps-bag checkout-href={`${BASE_PATH}/checkout/`} shop-href={`${BASE_PATH}/shop/`} />
+        <script type="application/json" id="ps-catalog" dangerouslySetInnerHTML={{ __html: jsonForScript(catalog) }} />
         <InteractiveLoader />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
       </body>

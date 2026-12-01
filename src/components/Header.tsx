@@ -65,14 +65,27 @@ export default function Header() {
             >
               <Instagram />
             </a>
-            <Link
-              href="/shop/"
-              className={`hidden px-4 py-2.5 font-mono text-[11px] uppercase tracking-label transition-colors sm:inline-flex ${
+            <Link href="/shop/" className="label link-u hidden pb-0.5 sm:inline-block lg:hidden">
+              Shop
+            </Link>
+            {/* Opens <ps-bag>; the count is kept up to date by src/interactive/cart.ts. */}
+            <button
+              type="button"
+              data-bag-open
+              aria-label="Open bag"
+              className={`inline-flex h-10 items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-label transition-colors sm:px-4 ${
                 clear ? "bg-bone text-ink hover:bg-sakura" : "bg-ink text-bone hover:bg-bloom"
               }`}
             >
-              Shop now
-            </Link>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" className="h-3.5 w-3.5">
+                <path d="M2.5 5.5h11l-1 9h-9l-1-9z" stroke="currentColor" strokeWidth="1.3" />
+                <path d="M5.5 5.5V4a2.5 2.5 0 015 0v1.5" stroke="currentColor" strokeWidth="1.3" />
+              </svg>
+              <span className="hidden sm:inline">Bag</span>
+              <span data-bag-count className="bag-n" suppressHydrationWarning>
+                0
+              </span>
+            </button>
             <button
               type="button"
               className="label flex h-10 items-center gap-2 lg:hidden"

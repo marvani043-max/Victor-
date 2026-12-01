@@ -8,6 +8,8 @@
 // Winter Drop names are descriptive working names; sizes and store links are still to be
 // supplied. 21 Nov 2026: prices ($64.95 hoodies, $55.95 sweatpants) as published on the
 // demo, and the drop is sold as a pre-order.
+// 1 Dec 2026: the site now sells on-site (bag + checkout) instead of linking to the store.
+// Winter Drop sizes are assumed to match the rest of the range (S–2XL) until Peak Side confirms.
 
 export type Category = "hoodies" | "zip-ups" | "tees" | "crop-tops" | "bottoms";
 
@@ -27,7 +29,7 @@ export type Product = {
   /** null until the client confirms a price (shown as "Price TBA"). */
   price: number | null;
   inStock: boolean;
-  /** New drop sold as a pre-order (Winter Drop). Shown as "Pre-order" and bought on the store. */
+  /** New drop sold as a pre-order (Winter Drop). Shown as "Pre-order" and bought on this site. */
   comingSoon?: boolean;
   collection?: "Summer Edition" | "Winter Drop";
   badge?: string;
@@ -76,7 +78,7 @@ export const products: Product[] = [
     comingSoon: true,
     summary:
       "Washed black pullover hoodie with a pink-and-burgundy plaid lining in the hood, matching plaid trim on the pocket and the PKS script on the chest.",
-    sizes: [], // TODO: confirm sizes
+    sizes: ["S", "M", "L", "XL", "2XL"], // TODO: assumed to match the range; confirm with Peak Side
     colorways: [{ name: "Black / Pink Plaid", swatch: "#B4487C", images: ["winter-hoodie-pink-front"] }],
   },
   {
@@ -90,7 +92,7 @@ export const products: Product[] = [
     comingSoon: true,
     summary:
       "Washed black pullover hoodie with a grey-and-black plaid lining in the hood, matching plaid trim on the pocket and the PKS script on the chest.",
-    sizes: [],
+    sizes: ["S", "M", "L", "XL", "2XL"],
     colorways: [{ name: "Black / Grey Plaid", swatch: "#9C9C98", images: ["winter-hoodie-grey-front"] }],
   },
   {
@@ -104,7 +106,7 @@ export const products: Product[] = [
     comingSoon: true,
     summary:
       "Washed black sweatpants with grey plaid panels down both legs, a plaid back pocket, a drawstring waist and the PKS script on the front.",
-    sizes: [],
+    sizes: ["S", "M", "L", "XL", "2XL"],
     colorways: [
       {
         name: "Black / Grey Plaid",
@@ -125,7 +127,7 @@ export const products: Product[] = [
     comingSoon: true,
     summary:
       "Washed black sweatpants with pink plaid panels down both legs, a plaid back pocket, a drawstring waist and the PKS script on the front.",
-    sizes: [],
+    sizes: ["S", "M", "L", "XL", "2XL"],
     colorways: [
       {
         name: "Black / Pink Plaid",

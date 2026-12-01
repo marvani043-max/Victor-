@@ -83,7 +83,7 @@ export default function Footer() {
 
         <div className="mt-20 flex flex-col gap-4 border-t border-bone/15 pt-6 text-mist sm:flex-row sm:items-center sm:justify-between">
           <p className="label">© {new Date().getFullYear()} Peak Side</p>
-          <p className="label">Secure checkout via the Peak Side store · PayPal Pay in 4 available</p>
+          <p className="label">Shop and check out right here</p>
           <a href={`mailto:${site.email}`} className="label link-u">
             {site.email}
           </a>

@@ -10,6 +10,9 @@ declare module "react" {
       "ps-showcase": CustomEl;
       "ps-fit": CustomEl;
       "ps-petals": CustomEl & { snow?: string };
+      "ps-bag": CustomEl & { "checkout-href"?: string; "shop-href"?: string };
+      "ps-buy": CustomEl & { slug?: string; colour?: string };
+      "ps-checkout": CustomEl & { "shop-href"?: string; "policy-href"?: string };
     }
   }
 }

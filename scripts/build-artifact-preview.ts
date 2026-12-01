@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { products, CATEGORIES, SHOP_GROUPS, groupOf, groupLabel, bestSellers, relatedTo, formatPrice, categoryLabel, getProduct, winterDrop, featuredRank, sortablePrice, type Product } from "../src/data/products";
-import { site, storeProductUrl, restockMailto, STORE_URL } from "../src/data/site";
+import { site, restockMailto } from "../src/data/site";
+import { buildCatalog } from "../src/data/catalog";
 import { FAQ } from "../src/data/faq";
 import manifestJson from "../src/data/image-manifest.json";
 import { fitFinderData, jsonForScript } from "../src/data/interactive";
@@ -93,7 +94,7 @@ const NAV = [
 const chrome = `
 <div class="preview-bar bg-bloom text-ink">
   <div class="wrap flex min-h-8 flex-wrap items-center justify-center gap-x-3 py-1.5 text-center">
-    <p class="label text-[10px] sm:text-[11px]"><strong class="font-medium">Design preview by Marvani<span class="hidden sm:inline"> for Peak Side</span></strong> · Not the official store<span class="hidden sm:inline"> · Buy buttons open the live Peak Side store</span></p>
+    <p class="label text-[10px] sm:text-[11px]"><strong class="font-medium">Preview by Marvani<span class="hidden sm:inline"> for Peak Side</span></strong> · Payments not connected yet<span class="hidden sm:inline"> · No card is charged</span></p>
   </div>
 </div>
 <div class="bg-ink text-bone">
@@ -113,7 +114,11 @@ const chrome = `
     </nav>
     <div class="flex items-center gap-4">
       <a href="${site.instagram.url}" ${ext} aria-label="Peak Side on Instagram" class="hidden transition-opacity hover:opacity-60 sm:block">${ig()}</a>
-      <a href="#shop" class="hdr-cta hidden px-4 py-2.5 font-mono text-[11px] uppercase tracking-label transition-colors sm:inline-flex">Shop now</a>
+      <a href="#shop" class="label link-u hidden pb-0.5 sm:inline-block lg:hidden">Shop</a>
+      <button type="button" data-bag-open class="hdr-cta inline-flex h-10 items-center gap-2 px-3.5 font-mono text-[11px] uppercase tracking-label transition-colors sm:px-4" aria-label="Open bag, 0 items">
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" class="h-3.5 w-3.5"><path d="M2.5 5.5h11l-1 9h-9l-1-9z" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 5.5V4a2.5 2.5 0 015 0v1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+        <span class="hidden sm:inline">Bag</span><span data-bag-count class="bag-n">0</span>
+      </button>
       <button type="button" id="menu-btn" class="label flex h-10 items-center gap-2 lg:hidden" aria-expanded="false" aria-controls="mobile-menu">
         <span id="menu-label">Menu</span>
         <span aria-hidden="true" class="relative block h-2.5 w-5"><span class="bar1 absolute left-0 top-0 h-px w-full bg-current transition-transform duration-300"></span><span class="bar2 absolute bottom-0 left-0 h-px w-full bg-current transition-transform duration-300"></span></span>
@@ -156,7 +161,7 @@ const footer = `
     </div>
     <div class="mt-20 flex flex-col gap-4 border-t border-bone/15 pt-6 text-mist sm:flex-row sm:items-center sm:justify-between">
       <p class="label">© 2026 Peak Side · Preview by Marvani</p>
-      <p class="label">Secure checkout via the Peak Side store · PayPal Pay in 4 available</p>
+      <p class="label">Shop and check out right here · Payments being connected</p>
       <p class="label select-all">${site.email}</p>
     </div>
   </div>
@@ -267,10 +272,14 @@ const home = `
       </div>
       <div class="max-w-sm">
         <p class="text-[16px] leading-relaxed text-bone/80">Plaid-lined hoodies and plaid-panel sweatpants in washed black, in pink or grey plaid, finished with the PKS script.</p>
-        <a href="#shop" class="btn-bone mt-6">Shop the Winter Drop ${arrow}</a>
+        <a href="#shop-winter" class="btn-bone mt-6">Shop the Winter Drop ${arrow}</a>
       </div>
     </div>
     <ul class="mt-12 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4">${winterDrop().map((p) => `<li>${card(p, false)}</li>`).join("")}</ul>
+    <div class="mt-14 flex flex-col gap-4 border-t border-bone/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      <p class="flex flex-wrap items-baseline gap-x-4 gap-y-1"><span class="label text-sakura">Next up · December</span><span class="display text-4xl sm:text-5xl">Stay hesh. Ski pants are coming.</span></p>
+      <a href="${site.instagram.url}" ${ext} class="label link-u inline-flex items-center gap-2 self-start pb-0.5 text-bone/80 sm:self-auto">${ig()} Get the drop on ${site.instagram.handle} ${arrowUR}</a>
+    </div>
   </div>
 </section>
 
@@ -296,7 +305,7 @@ ${[0, 1, 2, 3]
         `Free shipping with code ${site.promo.code}`,
         `Ships in ${site.policies.processing}`,
         `${site.policies.returnWindow} returns & exchanges`,
-        "PayPal Pay in 4 at checkout",
+        "Stay hesh: ski pants coming December",
         "Sizes S to 3XL",
       ]
         .map((t) => `<span class="flex items-center"><span class="label whitespace-nowrap px-6 text-[12px]">${esc(t)}</span>${ridge("h-2.5 w-10 opacity-50")}</span>`)
@@ -435,12 +444,13 @@ const shop = `
 <div class="wrap pb-28 pt-10 sm:pt-16">
   <div class="flex flex-col gap-4 pb-8 sm:flex-row sm:items-end sm:justify-between">
     <h1 class="display text-[22vw] sm:text-[9rem] lg:text-[11rem]">The shop</h1>
-    <p class="max-w-xs pb-3 text-[15px] leading-relaxed text-ink/70">Every piece in the current range. Pick a product to see colours and sizes, then check out securely on the Peak Side store.</p>
+    <p class="max-w-xs pb-3 text-[15px] leading-relaxed text-ink/70">Every piece in the current range. Pick your colour and size, add it to your bag and check out right here.</p>
   </div>
   <div class="filters sticky z-20 -mx-4 border-y border-ink/10 bg-bone/95 px-4 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10" style="top:calc(env(safe-area-inset-top,0px) + var(--header-h))">
     <div class="flex flex-col gap-3 py-3 lg:flex-row lg:items-center lg:justify-between">
       <div role="group" aria-label="Filter by category" class="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1">
         ${[{ id: "all", plural: "All", n: products.length }, ...SHOP_GROUPS.map((g) => ({ id: g.id, plural: g.label, n: products.filter((p) => groupOf(p.category) === g.id).length }))]
+          .concat([{ id: "winter", plural: "Winter Drop", n: winterDrop().length }])
           .map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === "all"}" class="cat-btn label shrink-0 whitespace-nowrap px-3.5 py-2.5 transition-colors">${c.plural} <span class="cat-n">${c.n}</span></button>`)
           .join("")}
       </div>
@@ -457,7 +467,7 @@ const shop = `
   <ul id="shop-grid" class="mt-4 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-4 lg:gap-y-14">
   ${[...products]
     .sort((a, b) => featuredRank(a) - featuredRank(b))
-    .map((p, i) => `<li class="shop-item" data-cat="${p.category}" data-group="${groupOf(p.category)}" data-price="${sortablePrice(p)}" data-stock="${p.inStock || p.comingSoon ? 1 : 0}" data-order="${i}">${card(p)}</li>`)
+    .map((p, i) => `<li class="shop-item" data-cat="${p.category}" data-group="${groupOf(p.category)}" data-price="${sortablePrice(p)}" data-stock="${p.inStock || p.comingSoon ? 1 : 0}" data-winter="${p.collection === "Winter Drop" ? 1 : 0}" data-order="${i}">${card(p)}</li>`)
     .join("")}
   </ul>
 </div>`;
@@ -496,11 +506,12 @@ const productView = (p: Product) => {
     })
     .join("");
 
+  const canBuy = (p.inStock || !!p.comingSoon) && p.price !== null && p.sizes.length > 0;
   const primary = (compact: boolean) =>
-    p.comingSoon
-      ? `<a href="${p.storeSlug ? storeProductUrl(p.storeSlug) : `${STORE_URL}/`}" ${ext} class="btn-ink w-full ${compact ? "py-3.5" : "py-5"}">Pre-order <span class="opacity-60">·</span> ${p.price === null ? "Peak Side store" : formatPrice(p.price)} ${arrowUR}</a>`
-      : p.inStock
-      ? `<a href="${storeProductUrl(p.storeSlug)}" ${ext} class="btn-ink w-full ${compact ? "py-3.5" : "py-5"}">Choose size &amp; checkout <span class="opacity-60">·</span> ${formatPrice(p.price)} ${arrowUR}</a>`
+    canBuy
+      ? compact
+        ? `<button type="button" data-buy-submit="${p.slug}" class="btn-ink w-full py-3.5">${p.comingSoon ? "Pre-order" : "Add to bag"} <span class="opacity-60">·</span> ${formatPrice(p.price)} ${arrow}</button>`
+        : `<ps-buy slug="${p.slug}" colour="0"></ps-buy>`
       : `<a href="${restockMailto(p.name)}" class="btn-ink w-full ${compact ? "py-3.5" : "py-5"}">Email me when it's back ${arrow}</a>`;
 
   return `
@@ -515,28 +526,24 @@ const productView = (p: Product) => {
         <p class="font-mono text-xl ${p.inStock || p.comingSoon ? "" : "text-granite line-through"}">${formatPrice(p.price)}</p>
         ${p.comingSoon ? `<span class="label bg-sakura px-2 py-1 text-ink">Pre-order</span>` : ""}${!p.inStock && !p.comingSoon ? `<span class="label bg-ink px-2 py-1 text-bone">Sold out</span>` : ""}${p.badge ? `<span class="label bg-sakura px-2 py-1">${p.badge}</span>` : ""}
       </div>
-      ${(p.inStock || p.comingSoon) && p.price !== null ? `<p class="mt-2 text-[13px] text-granite">Or 4 interest-free payments of ${formatPrice(Math.ceil((p.price / 4) * 100) / 100)} with PayPal at checkout.</p>` : ""}
+      ${canBuy ? `<p class="mt-2 text-[13px] text-granite">${site.promo.label} with code <span class="font-mono text-ink">${site.promo.code}</span> · Ships in ${site.policies.processing}</p>` : ""}
       <p class="mt-6 max-w-md text-[16px] leading-relaxed">${esc(p.description ?? p.summary)}</p>
       <fieldset class="mt-8"><legend class="label">Colour <span class="text-granite">— <span class="cw-name">${p.colorways[0].name}</span></span></legend>
         <div class="mt-3 flex flex-wrap gap-2">${p.colorways
           .map((c, ci) => `<button type="button" data-swatch="${ci}" data-name="${esc(c.name)}" aria-pressed="${ci === 0}" aria-label="${esc(c.name)}" class="swatch flex items-center gap-2 border px-3 py-2 transition-colors"><span class="h-4 w-4 rounded-full ring-1 ring-ink/20" style="background:${c.swatch}"></span><span class="text-[13px]">${esc(c.name)}</span></button>`)
           .join("")}</div></fieldset>
-      ${
-        p.sizes.length
-          ? `<div class="mt-7"><p class="label">Available sizes</p><ul class="mt-3 flex flex-wrap gap-2" aria-label="Available sizes">${p.sizes.map((s) => `<li class="flex h-11 min-w-[3rem] items-center justify-center border border-ink/15 px-3 font-mono text-[13px]">${s}</li>`).join("")}</ul>${p.fit ? `<p class="mt-3 text-[13px] font-medium">Fit note: ${p.fit}</p>` : ""}</div>`
-          : ""
-      }
-      <div class="buy-cta mt-8">${primary(false)}
+      <div class="buy-cta mt-7">${primary(false)}
+        ${p.fit ? `<p class="mt-3 text-[13px] font-medium">Fit note: ${p.fit}</p>` : ""}
         <p class="mt-3 text-[12px] leading-relaxed text-granite">${
           p.comingSoon
-            ? `Part of the new Winter Drop, available to pre-order. Opens the official Peak Side store, where you pick your size and pay. Use code <span class="font-mono text-ink">${site.promo.code}</span> for free shipping.`
-            : p.inStock
-            ? `Opens the official Peak Side store, where you pick your size and pay. Use code <span class="font-mono text-ink">${site.promo.code}</span> for free shipping.`
+            ? `Part of the new Winter Drop, available to pre-order now. Adds to your bag; you check out here on the Peak Side site.`
+            : canBuy
+            ? `${site.policies.returnWindow} returns and exchanges on unworn pieces with tags. Checkout happens right here.`
             : `Opens an email to Peak Side (<span class="select-all">${site.email}</span>) asking about the restock. Or follow <a class="underline" href="${site.instagram.url}" ${ext}>${site.instagram.handle}</a> for drops.`
         }</p></div>
       <div class="mt-8 border-t border-ink/15">
         ${accordion("Details", `<p>${esc(p.summary)}</p>${note(`${p.comingSoon && p.price === null ? "Price, sizes, fabric and care instructions" : "Fabric, weight and care instructions"}: to be supplied by Peak Side.`)}`, true)}
-        ${accordion("Fit &amp; sizing", `<p>${esc(p.fit ?? "See the size chart on the checkout page for measurements.")}</p>${note("Measured size chart (chest, length, sleeve in inches): to be supplied by Peak Side.")}`)}
+        ${accordion("Fit &amp; sizing", `<p>${esc(p.fit ?? "Pick your usual size.")}</p>${note("Measured size chart (chest, length, sleeve in inches): to be supplied by Peak Side.")}`)}
         ${accordion("Shipping &amp; returns", `<p>Orders are processed within ${site.policies.processing}, with tracking emailed when your order ships. Returns and exchanges are accepted within ${site.policies.returnWindow} of delivery on unworn, unwashed items with tags attached.</p><a href="#shipping" class="link-u mt-3 inline-flex items-center gap-1.5 font-medium">Full policy ${arrowUR}</a>`)}
       </div>
     </div></div>
@@ -608,9 +615,16 @@ const shipping = `
     <div class="lg:col-span-4"><h2 class="display text-6xl sm:text-8xl">FAQ</h2>
       <p class="mt-4 max-w-xs text-[15px] leading-relaxed text-ink/70">Can't find your answer? Email Peak Side at <span class="select-all font-medium text-ink">${site.email}</span>.</p>
       <button type="button" id="copy-email" class="btn-ink mt-6">Copy email address</button></div>
-    <div class="border-t border-ink/15 lg:col-span-8">${FAQ.map((f) => accordion(esc(f.q), `<p>${esc(f.a)}</p>`)).join("")}</div>
+    <div class="border-t border-ink/15 lg:col-span-8">${FAQ.filter((f) => !/paypal/i.test(f.a)).map((f) => accordion(esc(f.q), `<p>${esc(f.a)}</p>`)).join("")}</div>
   </section>
 </div>`;
+
+// ---------- checkout ----------
+const checkout = `
+<div class="wrap pb-28 pt-8 sm:pt-12">
+  <ps-checkout shop-href="#shop" policy-href="#shipping"></ps-checkout>
+</div>`;
+const catalog = buildCatalog((p) => `#product-${p.slug}`, (name) => pick(name, 480));
 
 // ---------- assemble ----------
 const views = [
@@ -618,6 +632,7 @@ const views = [
   ["shop", shop],
   ["story", story],
   ["shipping", shipping],
+  ["checkout", checkout],
   ...products.map((p) => [`product-${p.slug}`, productView(p)]),
 ];
 
@@ -625,7 +640,9 @@ const body = `${chrome}
 <main id="main">
 ${views.map(([id, html]) => `<div class="view" data-view="${id}"${id === "home" ? "" : " hidden"}>${html}</div>`).join("\n")}
 </main>
-${footer}`;
+${footer}
+<ps-bag checkout-href="#checkout" shop-href="#shop"></ps-bag>
+<script type="application/json" id="ps-catalog">${jsonForScript(catalog)}</script>`;
 
 const script = `
 (function(){
@@ -660,6 +677,7 @@ const script = `
     if (h.indexOf('shop-')===0 && (GROUPS.indexOf(h.slice(5))>-1 || CATS.indexOf(h.slice(5))>-1)){ target='shop'; cat=h.slice(5); }
     else if (h==='shop'){ cat='all'; }
     else if (h==='faq'){ target='shipping'; anchor='faq-anchor'; }
+    else if (h==='shop-winter'){ target='shop'; cat='winter'; }
     var el = document.querySelector('.view[data-view="'+target+'"]');
     if(!el){ target='home'; el=document.querySelector('.view[data-view="home"]'); }
     views.forEach(function(v){ v.hidden = v!==el; });
@@ -669,6 +687,7 @@ const script = `
     if(anchor){ var a=document.getElementById(anchor); a && setTimeout(function(){ a.scrollIntoView(); },0); }
     else if(prev!==target || cat) window.scrollTo(0,0);
     el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
+    if(target==='checkout'){ var co=el.querySelector('ps-checkout'); co && co.reset && co.reset(); }
     updateHeader(); watchBuy();
   }
   window.addEventListener('hashchange', route);
@@ -699,7 +718,7 @@ const script = `
   var items = Array.prototype.slice.call(grid.children);
   function setCat(c){ state.cat=c; applyShop(); }
   function applyShop(){
-    var chip = GROUP_OF[state.cat] || state.cat;
+    var chip = state.cat==='winter' ? 'winter' : (GROUP_OF[state.cat] || state.cat);
     document.querySelectorAll('.cat-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.cat===chip); });
     var list = items.slice();
     if(state.sort==='price-asc') list.sort(function(a,b){ return a.dataset.price-b.dataset.price; });
@@ -707,7 +726,7 @@ const script = `
     else list.sort(function(a,b){ return a.dataset.order-b.dataset.order; });
     var n=0;
     list.forEach(function(li){
-      var show = (state.cat==='all'||li.dataset.group===state.cat||li.dataset.cat===state.cat) && (!state.instock||li.dataset.stock==='1');
+      var show = (state.cat==='all'||li.dataset.group===state.cat||li.dataset.cat===state.cat||(state.cat==='winter'&&li.dataset.winter==='1')) && (!state.instock||li.dataset.stock==='1');
       li.hidden=!show; if(show) n++; grid.appendChild(li);
     });
     document.getElementById('shop-count').textContent = n + (n===1?' product':' products');
@@ -724,6 +743,7 @@ const script = `
         v.querySelectorAll('.swatch').forEach(function(x){ x.setAttribute('aria-pressed', x===s); });
         v.querySelectorAll('[data-cw]').forEach(function(g){ g.hidden = g.dataset.cw!==i; });
         v.querySelector('.cw-name').textContent = s.dataset.name;
+        var buy=v.querySelector('ps-buy'); if(buy) buy.setAttribute('colour', i);
       });
     });
     v.querySelectorAll('[data-cw]').forEach(function(g){
@@ -760,6 +780,7 @@ const script = `
 })();`;
 
 const extraCss = `
+[hidden]{display:none!important}
 :root{--header-h:64px;--bars-h:4.25rem}
 body{background:#F3F0EA;color:#11110F}
 .wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -792,6 +813,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .view.enter{animation:enter .5s cubic-bezier(.22,1,.36,1)}
 [data-look].enter .look-item{animation:fadeUp .8s cubic-bezier(.22,1,.36,1) calc(var(--i)*70ms) both}
 .preview-bar strong{font-weight:500}
+.bag-n{display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 .3rem;background:#F2A3C4;color:#11110F;font-size:10px;letter-spacing:0;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+[data-bag-open]:not([data-has-items]) .bag-n{background:transparent;color:inherit;outline:1px solid currentColor;outline-offset:-1px;opacity:.7}
+ps-bag{position:fixed}ps-buy{display:block}
 `;
 
 const interactiveJs = buildSync({ entryPoints: ["src/interactive/index.ts"], bundle: true, format: "iife", minify: true, write: false, target: "es2020" })

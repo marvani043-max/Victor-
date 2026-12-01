@@ -5,7 +5,8 @@ import Img, { imageMeta } from "./Img";
 import Accordion from "./Accordion";
 import { Arrow, ArrowUpRight } from "./Icons";
 import { type Product, formatPrice, categoryLabel } from "@/data/products";
-import { site, storeProductUrl, restockMailto, STORE_URL } from "@/data/site";
+import { site, restockMailto } from "@/data/site";
+import { buyable } from "@/data/catalog";
 import Link from "next/link";
 import { imageSrc } from "./Img";
 
@@ -52,20 +53,20 @@ export default function ProductDetail({ product }: { product: Product }) {
     setSlide(Math.round(el.scrollLeft / el.clientWidth));
   };
 
-  const buyHref = storeProductUrl(product.storeSlug);
   const alt = (name: string, i: number) =>
     `${product.name} in ${colorway.name}${imageMeta(name)?.kind === "studio" ? (i === 1 ? ", back view" : ", product view") : ", worn"}`;
 
+  const canBuy = buyable(product);
+  // Size picker + "Add to bag" is the framework-free <ps-buy> (src/interactive/cart.ts), shared with the preview.
   const Primary = ({ compact = false }: { compact?: boolean }) =>
-    product.comingSoon ? (
-      <a href={product.storeSlug ? buyHref : `${STORE_URL}/`} className={`btn-ink w-full ${compact ? "py-3.5" : "py-5"}`}>
-        Pre-order <span className="opacity-60">·</span> {product.price === null ? "Peak Side store" : formatPrice(product.price)} <ArrowUpRight />
-      </a>
-    ) : product.inStock ? (
-      <a href={buyHref} className={`btn-ink w-full ${compact ? "py-3.5" : "py-5"}`}>
-        Choose size &amp; checkout <span className="opacity-60">·</span> {formatPrice(product.price)}
-        <Arrow />
-      </a>
+    canBuy ? (
+      compact ? (
+        <button type="button" data-buy-submit={product.slug} className="btn-ink w-full py-3.5">
+          {product.comingSoon ? "Pre-order" : "Add to bag"} <span className="opacity-60">·</span> {formatPrice(product.price)} <Arrow />
+        </button>
+      ) : (
+        <ps-buy slug={product.slug} colour={String(ci)} />
+      )
     ) : (
       <a href={restockMailto(product.name)} className={`btn-ink w-full ${compact ? "py-3.5" : "py-5"}`}>
         Email me when it&apos;s back <Arrow />
@@ -157,9 +158,9 @@ export default function ProductDetail({ product }: { product: Product }) {
               {!product.inStock && !product.comingSoon && <span className="label bg-ink px-2 py-1 text-bone">Sold out</span>}
               {product.badge && <span className="label bg-sakura px-2 py-1">{product.badge}</span>}
             </div>
-            {(product.inStock || product.comingSoon) && product.price !== null && (
+            {canBuy && (
               <p className="mt-2 text-[13px] text-granite">
-                Or 4 interest-free payments of {formatPrice(Math.ceil((product.price / 4) * 100) / 100)} with PayPal at checkout.
+                {site.promo.label} with code <span className="font-mono text-ink">{site.promo.code}</span> · Ships in {site.policies.processing}
               </p>
             )}
 
@@ -187,34 +188,14 @@ export default function ProductDetail({ product }: { product: Product }) {
               </div>
             </fieldset>
 
-            {/* Sizes */}
-            {product.sizes.length > 0 && (
-              <div className="mt-7">
-                <p className="label">Available sizes</p>
-                <ul className="mt-3 flex flex-wrap gap-2" aria-label="Available sizes">
-                  {product.sizes.map((s) => (
-                    <li key={s} className="flex h-11 min-w-[3rem] items-center justify-center border border-ink/15 px-3 font-mono text-[13px]">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-                {product.fit && <p className="mt-3 text-[13px] font-medium">Fit note: {product.fit}</p>}
-              </div>
-            )}
-
-            <div ref={cta} className="mt-8">
+            <div ref={cta} className="mt-7">
               <Primary />
+              {product.fit && <p className="mt-3 text-[13px] font-medium">Fit note: {product.fit}</p>}
               <p className="mt-3 text-[12px] leading-relaxed text-granite">
                 {product.comingSoon ? (
-                  <>
-                    Part of the new Winter Drop, available to pre-order. Opens the official Peak Side store, where you pick your size and pay. Use code{" "}
-                    <span className="font-mono text-ink">{site.promo.code}</span> for free shipping.
-                  </>
-                ) : product.inStock ? (
-                  <>
-                    You&apos;ll pick your size and pay on the official Peak Side store. Use code{" "}
-                    <span className="font-mono text-ink">{site.promo.code}</span> for free shipping.
-                  </>
+                  <>Part of the new Winter Drop, available to pre-order now. Adds to your bag; you check out here on the Peak Side site.</>
+                ) : canBuy ? (
+                  <>{site.policies.returnWindow} returns and exchanges on unworn pieces with tags. Checkout happens right here.</>
                 ) : (
                   <>
                     This opens an email to Peak Side asking to be told about the restock. Or follow{" "}
@@ -236,7 +217,7 @@ export default function ProductDetail({ product }: { product: Product }) {
                 </p>
               </Accordion>
               <Accordion title="Fit & sizing">
-                <p>{product.fit ?? "See the size chart on the checkout page for measurements."}</p>
+                <p>{product.fit ?? "Pick your usual size."}</p>
                 <p className="mt-3 border-l-2 border-sakura pl-3 text-[13px] text-granite">
                   Measured size chart (chest, length, sleeve in inches): to be supplied by Peak Side.
                 </p>
