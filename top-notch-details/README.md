@@ -11,6 +11,7 @@ A one-page site for **Top Notch Details**, a mobile car detailing business servi
 | `js/site.js` | Page interactions: hero slider, motion, carousel, services, quote builder, lightbox |
 | `js/viewer.js` | 360° 3D car viewer (three.js, loaded only when the visitor gets near it) |
 | `models/car.glb`, `models/car-shadow.png` | 3D car model (meshopt-compressed) and its soft floor shadow |
+| `models/car.txt` | The same model as base64 text, which the page actually loads, because the Claude artifact host doesn't serve `.glb` files. After changing the model, rebuild it with `base64 -w0 models/car.glb > models/car.txt` and update `MODEL_TXT_BYTES` in `js/viewer.js`. |
 | `images/` | The business's own photos as WebP, at 720 and 1400 px plus wide hero crops |
 
 ## Where the content came from
@@ -50,7 +51,7 @@ Tested in Chromium with Playwright at 1440 × 900, at 720 px (artifact side pane
 Plain HTML, CSS and JavaScript with no build step. Libraries load from public CDNs:
 
 - **GSAP 3.12.5 + ScrollTrigger** (cdnjs) for scroll and timeline animation
-- **three.js r147** (jsDelivr) with GLTFLoader, OrbitControls, RoomEnvironment and the meshopt decoder for the 3D viewer. It loads only when the visitor scrolls near the viewer, so the first screen stays fast. The model is 2.4 MB (about 1.5 MB gzipped).
+- **three.js r147** (jsDelivr) with GLTFLoader, OrbitControls, RoomEnvironment and the meshopt decoder for the 3D viewer. It loads only when the visitor scrolls near the viewer, so the first screen stays fast. The model download is 3.2 MB as base64 text (about 1.8 MB gzipped). On a normal host, loading `car.glb` directly saves about a third.
 - Google Fonts (Archivo)
 
 A one-page local-service site doesn't need React or Next.js. The site stays easy to host anywhere and quick to load: the hero image is preloaded, other slides load on demand, and everything below the fold lazy-loads.
@@ -64,7 +65,7 @@ A one-page local-service site doesn't need React or Next.js. The site stays easy
 ## Assets
 
 - **Used:** 10 job photos from the Google profile, and the 3D model "Ferrari 458 Italia" by vicent091036 on Sketchfab (https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6), as distributed with the three.js examples and credited in the footer.
-- **Model licence still to confirm:** check the licence on the Sketchfab page before launch. For a commercial site it is safer to buy or commission a generic (unbranded) car model. To swap it, replace `models/car.glb`; the viewer uses the node names `body`, `glass`, `trim`, `rim_*`, `wheel_fl`/`wheel_fr`, `lights` and `steering_wheel` for materials and hotspots.
+- **Model licence still to confirm:** check the licence on the Sketchfab page before launch. For a commercial site it is safer to buy or commission a generic (unbranded) car model. To swap it, replace `models/car.glb` and rebuild `car.txt`; the viewer uses the node names `body`, `glass`, `trim`, `rim_*`, `wheel_fl`/`wheel_fr`, `lights` and `steering_wheel` for materials and hotspots.
 - **Not generated:** no image or video generation tool (Higgsfield or similar) was available, so there are no AI visuals. The prompts from v1 still apply if the client wants a hero video later.
 
 ## Still needed from the business

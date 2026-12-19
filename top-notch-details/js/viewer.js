@@ -7,7 +7,9 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const CDN = 'https://cdn.jsdelivr.net/npm/three@0.147.0/';
   const LIBS = ['examples/js/loaders/GLTFLoader.js', 'examples/js/controls/OrbitControls.js', 'examples/js/environments/RoomEnvironment.js', 'examples/js/libs/meshopt_decoder.js'];
-  const MODEL_BYTES = 2365640;
+  // The model is models/car.glb stored as base64 text (car.txt), because the artifact host serves text but not .glb.
+  // On a normal host you can load car.glb directly with loader.load('models/car.glb', ...).
+  const MODEL_URL = 'models/car.txt', MODEL_TXT_BYTES = 3154188;
   const load = $('spLoad'), ring = $('spRing'), pct = $('spPct'), msgEl = $('spMsg');
   const fin = $('fin'), card = $('hcard'), hots = Array.from(document.querySelectorAll('.hot'));
   const HOT = {
@@ -41,6 +43,29 @@
       s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src));
       document.head.appendChild(s);
     });
+  }
+
+  async function fetchModel(url, onProg) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Model request failed: ' + res.status);
+    let text;
+    if (res.body && res.body.getReader) {
+      const reader = res.body.getReader(), chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value); got += value.length;
+        onProg(Math.min(1, got / MODEL_TXT_BYTES));
+      }
+      const all = new Uint8Array(got);
+      let o = 0;
+      for (const c of chunks) { all.set(c, o); o += c.length; }
+      text = new TextDecoder().decode(all);
+    } else text = await res.text();
+    const bin = atob(text.trim()), out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out.buffer;
   }
 
   let started = false;
@@ -104,7 +129,8 @@
     const loader = new T.GLTFLoader();
     loader.setMeshoptDecoder(window.MeshoptDecoder);
     setMsg('Loading the car…');
-    const gltf = await new Promise((res, rej) => loader.load('models/car.glb', res, x => setPct(0.06 + 0.9 * (x.loaded / (x.total || MODEL_BYTES))), rej));
+    const buf = await fetchModel(MODEL_URL, p => setPct(0.06 + 0.88 * p));
+    const gltf = await new Promise((res, rej) => loader.parse(buf, '', res, rej));
     const car = gltf.scene.children[0];
 
     // Materials
