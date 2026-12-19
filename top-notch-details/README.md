@@ -25,7 +25,7 @@ Nothing was invented: no prices, years in business, team size, guarantees, award
 - **Colour balance.** Dark graphite carries the page (hero, cars, 360°, booking, footer). A warm stone band for the reviews breaks it up so it never feels like one long black page. Red (#e5322d) appears only on calls to action, small markers and progress, never as a background block.
 - **Type.** Archivo at 125% width for headings, with an automotive-badge feel, and normal width for reading text.
 - **Cars only.** The client asked for nothing that isn't a car and no "luxury" or "supercar" labels, so the page shows the business's three best jobs as plain cars: Ferrari F8, Lamborghini Urus and Porsche 911. The everyday-car photos (Lexus, Acura, Subaru) and truck photos are no longer used. The Google profile itself also lists trucks, SUVs, motorcycles, boats and planes; the site leaves them out at the client's request. Four of the five Google reviews are shown word for word; the fifth is about a truck, so it is left out (it is still on Google, and the 5.0 from 5 reviews figure is unchanged).
-- **Page order:** hero, service marquee, cars, 360° view, reviews, booking, footer.
+- **Page order:** hero, service marquee, cars, 360° view, booking, Google reviews, footer.
 - **360° view.** No customer car was photographed from every angle, so the 360° view uses a real-time 3D model instead of generated images. It is labelled on the page as an illustration, not a customer's car, and the before/after finish is labelled as a simulation. Maker badges on the model are hidden.
 - **Photography.** Only the business's own photos: no stock photos and no AI images.
 - **Wordmark.** A placeholder mark (a red badge with a notch) until the business supplies a logo.
