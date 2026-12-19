@@ -14,7 +14,7 @@
   const fin = $('fin'), card = $('hcard'), hots = Array.from(document.querySelectorAll('.hot'));
   const HOT = {
     paint: { k: 'Exterior', t: 'Paint & wax', d: 'A full body wash lifts off the road film, then wax brings back the depth and gloss and protects the paint between washes.', svc: 'wax' },
-    wheels: { k: 'Exterior', t: 'Wheels & tires', d: 'Wheels and tires washed and the grime cleaned off the rims, so the car looks finished from the ground up.', svc: 'wash' },
+    wheels: { k: 'Exterior', t: 'Wheels & tires', d: 'Wheels and tires washed and the grime cleaned off the rims, so the car looks finished from the ground up.', svc: 'exterior' },
     lights: { k: 'Exterior', t: 'Headlights', d: 'Cloudy, yellowed lenses polished back to clear: a sharper looking car and better light on the road at night.', svc: 'lights' },
     interior: { k: 'Interior', t: 'Seats, carpets & cabin', d: 'Carpets, mats, seats and panels vacuumed and cleaned, so the inside feels as good as the outside looks.', svc: 'interior' }
   };
