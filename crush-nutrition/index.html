@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crush Nutrition Reno</title>
+<meta name="claude:search" content="A colorful one-page website for a protein shake and energy tea shop, with the full menu, prices and macros. Visitors browse 25 shake flavors and 20 layered energy teas, build a drink and see its price, calories, protein and caffeine, compare protein per calorie, and get directions. Royal blue and hot pink with photos of the real drinks, like a modern smoothie or nutrition club site.">
+<meta name="description" content="Crush Nutrition Reno: protein shakes, energy teas, protein coffee and protein waffles in South Reno. 25 shake flavors, 20 energy teas, and more protein for fewer calories.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2b3ba6">
+<meta property="og:title" content="Crush Nutrition Reno">
+<meta property="og:description" content="Protein shakes, energy teas and protein waffles in South Reno. More protein, fewer calories.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Crush Nutrition Reno","description":"Protein shakes, energy teas, protein coffee, protein waffles and donuts.","servesCuisine":["Protein shakes","Energy teas","Protein coffee"],"priceRange":"$1–20","address":{"@type":"PostalAddress","addressLocality":"Reno","addressRegion":"NV","addressCountry":"US"},"hasMenu":"#menu"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="concept">A website concept by Marvani for Crush Nutrition Reno</div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Crush Nutrition, back to top">
+      <span class="word">CRUSH</span>
+      <span class="tag">Energy · Protein · Nutrition</span>
+    </a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#build">Build a drink</a>
+      <a href="#protein">Protein math</a>
+      <a href="#combos">Combos</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn pink nav-cta" href="https://www.google.com/maps/search/?api=1&amp;query=Crush%20Nutrition%20Reno" target="_blank" rel="noopener">Get directions</a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="links" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <svg class="swirl" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M-50 520 C 180 380 320 640 560 500 S 900 300 1260 430" />
+    <path d="M-50 600 C 220 470 380 720 640 580 S 980 400 1260 520" />
+    <path d="M-50 140 C 160 60 300 260 520 170 S 880 0 1260 90" />
+  </svg>
+  <div class="hero-in">
+    <div class="hero-copy">
+      <p class="where">South Reno · Shakes, teas and protein treats</p>
+      <h1>Crush cravings, not your macros.</h1>
+      <p class="lede">Shakes that taste like dessert, energy teas layered in 20 flavors, and protein waffles. More protein for fewer calories, mixed to order.</p>
+      <div class="ctas">
+        <a class="btn pink big" href="#build">Build your drink</a>
+        <a class="btn ghost big" href="#menu">See the menu</a>
+      </div>
+      <ul class="proof">
+        <li><b>15 g</b><span>protein in a 70&#8209;calorie tea</span></li>
+        <li><b>24</b><span>vitamins and minerals in every shake</span></li>
+        <li><b>4.9 ★</b><span>from 86 Google reviews</span></li>
+      </ul>
+    </div>
+    <div class="stage" id="stage">
+      <div class="wall" id="heroWall" role="tablist" aria-label="Featured drinks"></div>
+      <div class="info" id="heroInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Some of our flavors">
+  <div class="track" id="marquee"></div>
+</div>
+
+<section class="band math" id="protein">
+  <div class="wrap">
+    <div class="head">
+      <h2>More protein. Fewer calories. Here's the math.</h2>
+      <p>Every figure below is straight off the Crush menu board. Switch the view to see what you get per calorie, or per dollar.</p>
+    </div>
+    <div class="math-grid">
+      <div class="chart-card">
+        <div class="seg" role="radiogroup" aria-label="Compare protein">
+          <button type="button" role="radio" aria-checked="true" data-m="cal" id="m-cal">Per 100 calories</button>
+          <button type="button" role="radio" aria-checked="false" data-m="usd" id="m-usd">Per dollar</button>
+        </div>
+        <ol class="bars" id="bars"></ol>
+        <p class="fine">Shake figures are for the size shown. Donut and waffle macros are before toppings.</p>
+      </div>
+      <aside class="facts">
+        <div class="fact hero-fact">
+          <b>21 g</b>
+          <p>of protein per 100 calories in a protein tea: 15 g of protein for 70 calories, with 0 g of sugar.</p>
+        </div>
+        <div class="fact"><b>5 cal</b><p>in a Refresher energy tea, with 85 mg of caffeine.</p></div>
+        <div class="fact"><b>33 g</b><p>of protein in a Post Workout shake, with whey, casein, BCAAs and L&#8209;glutamine.</p></div>
+        <div class="fact"><b>0 g</b><p>of sugar in protein teas and protein coffee.</p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band menu" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>The menu</h2>
+      <p>25 shakes, 20 energy teas, protein coffee and protein treats. Tap any flavor to build it and see the price.</p>
+    </div>
+    <div class="tabs scroll" role="tablist" aria-label="Menu sections" id="tabs">
+      <button role="tab" id="t-shakes" aria-controls="p-shakes" aria-selected="true">Protein shakes</button>
+      <button role="tab" id="t-teas" aria-controls="p-teas" aria-selected="false" tabindex="-1">Energy teas</button>
+      <button role="tab" id="t-ptea" aria-controls="p-ptea" aria-selected="false" tabindex="-1">Protein teas</button>
+      <button role="tab" id="t-coffee" aria-controls="p-coffee" aria-selected="false" tabindex="-1">Protein coffee</button>
+      <button role="tab" id="t-treats" aria-controls="p-treats" aria-selected="false" tabindex="-1">Waffles, donuts &amp; shots</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-shakes" aria-labelledby="t-shakes">
+      <div class="sizes" id="shakeSizes"></div>
+      <p class="every"><b>Every shake</b> comes with 24 vitamins and minerals. Upgrade any 24 oz shake to 32 oz for $1.</p>
+      <div class="filter">
+        <div class="chips" id="shakeChips" role="group" aria-label="Filter shakes"></div>
+        <label class="search"><span class="sr">Search shakes</span><input id="shakeSearch" type="search" placeholder="Search shakes" autocomplete="off"></label>
+      </div>
+      <ul class="flavors" id="shakeGrid"></ul>
+      <p class="empty" id="shakeEmpty" hidden>No shakes match that. Try another word.</p>
+      <h3 class="sub">Boost your shake</h3>
+      <ul class="addons" id="shakeBoosts"></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-teas" aria-labelledby="t-teas" hidden>
+      <h3 class="sub first">Pick your energy level</h3>
+      <ul class="levels" id="teaLevels"></ul>
+      <div class="filter">
+        <p class="count" id="teaCount">20 flavors</p>
+        <label class="search"><span class="sr">Search teas by flavor or fruit</span><input id="teaSearch" type="search" placeholder="Try mango, cherry, blue…" autocomplete="off"></label>
+      </div>
+      <ul class="flavors teas" id="teaGrid"></ul>
+      <p class="empty" id="teaEmpty" hidden>No teas match that. Try another fruit.</p>
+      <h3 class="sub">Add-ons</h3>
+      <ul class="addons" id="teaAdds"></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-ptea" aria-labelledby="t-ptea" hidden>
+      <div class="macro-banner">
+        <div><b>70</b><span>calories</span></div>
+        <div><b>15 g</b><span>protein</span></div>
+        <div><b>3 g</b><span>carbs</span></div>
+        <div><b>0 g</b><span>sugar</span></div>
+      </div>
+      <h3 class="sub">Pick your flavor</h3>
+      <ul class="flavors five" id="pteaGrid"></ul>
+      <h3 class="sub">Pick your energy level</h3>
+      <ul class="levels" id="pteaLevels"></ul>
+      <h3 class="sub">Add-ons</h3>
+      <ul class="addons" id="pteaAdds"></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-coffee" aria-labelledby="t-coffee" hidden>
+      <div class="coffee">
+        <div class="coffee-art" id="coffeeArt"></div>
+        <div>
+          <p class="price-big">$7.39</p>
+          <div class="macro-banner small">
+            <div><b>100</b><span>calories</span></div>
+            <div><b>15 g</b><span>protein</span></div>
+            <div><b>80 mg</b><span>caffeine</span></div>
+            <div><b>0 g</b><span>sugar</span></div>
+          </div>
+          <h3 class="sub">Choose your base</h3>
+          <ul class="pills" id="coffeeBases"></ul>
+          <h3 class="sub">Choose up to 2 flavors</h3>
+          <ul class="pills" id="coffeeFlavors"></ul>
+          <p class="fine">Each extra flavor is $0.50.</p>
+        </div>
+      </div>
+      <h3 class="sub">Add-ons</h3>
+      <ul class="addons" id="coffeeAdds"></ul>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-treats" aria-labelledby="t-treats" hidden>
+      <div class="treats" id="treats"></div>
+      <h3 class="sub">Bases and toppings</h3>
+      <p class="treat-opts"><b>Bases:</b> <span id="bakeBases"></span></p>
+      <p class="treat-opts"><b>Toppings, 3 included:</b> <span id="bakeTops"></span>. Each extra topping $0.50. Gluten-free option available.</p>
+      <div class="two">
+        <div>
+          <h3 class="sub">Protein snacks</h3>
+          <ul class="addons" id="snacks"></ul>
+        </div>
+        <div>
+          <h3 class="sub">Immunity boosters</h3>
+          <ul class="addons" id="immunity"></ul>
+        </div>
+      </div>
+    </div>
+    <p class="fine menu-note">Prices and nutrition from Crush's posted menu. Prices may change and don't include tax.</p>
+  </div>
+</section>
+
+<section class="band build" id="build">
+  <div class="wrap">
+    <div class="head light">
+      <h2>Build your drink</h2>
+      <p>Pick it, boost it, and see the price, calories, protein and caffeine before you get to the counter.</p>
+    </div>
+    <div class="modes scroll" role="radiogroup" aria-label="What are you having?" id="modes"></div>
+    <div class="builder">
+      <div class="controls" id="controls"></div>
+      <div class="preview-col">
+        <div class="preview" id="preview">
+          <div class="pv-art" id="pvArt"></div>
+          <div class="pv-body">
+            <p class="pv-title" id="pvTitle"></p>
+            <p class="pv-lines" id="pvLines"></p>
+            <dl class="pv-macros" id="pvMacros"></dl>
+            <p class="pv-note" id="pvNote"></p>
+            <div class="pv-foot">
+              <p class="pv-price" id="pvPrice"></p>
+              <button type="button" class="btn pink" id="addBtn">Add to my order</button>
+            </div>
+          </div>
+        </div>
+        <div class="order" id="order">
+          <div class="order-head">
+            <h3>Your order</h3>
+            <button type="button" class="link-btn" id="clearBtn">Clear</button>
+          </div>
+          <ul id="orderList"></ul>
+          <p class="order-empty" id="orderEmpty">Nothing yet. Build a drink and add it here.</p>
+          <div class="order-foot" id="orderFoot" hidden>
+            <p class="total"><span>Total before tax</span><b id="orderTotal"></b></p>
+            <p class="fine" id="orderHint"></p>
+            <div class="order-btns">
+              <button type="button" class="btn pink" id="showBtn">Show at the counter</button>
+              <button type="button" class="btn outline" id="copyBtn">Copy order</button>
+            </div>
+          </div>
+          <p class="fine">Order and pay in the shop. This list stays on your device.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band combos" id="combos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Shake + tea = combo</h2>
+      <p>Pair an energy tea with a protein shake and pay less than ordering them on their own.</p>
+    </div>
+    <div class="seg" role="radiogroup" aria-label="Shake size">
+      <button type="button" role="radio" aria-checked="false" data-s="16" id="cs-16">16 oz shake</button>
+      <button type="button" role="radio" aria-checked="true" data-s="24" id="cs-24">24 oz shake</button>
+    </div>
+    <ul class="combo-list" id="comboList"></ul>
+    <p class="fine">Savings compared with buying the tea and a Small (16 oz) or Regular (24 oz) shake separately. Upgrade a 16 oz Cooler or Refresher to 24 oz for $1. Protein donuts and waffles are $1.50 off with any tea.</p>
+  </div>
+</section>
+
+<section class="band visit" id="visit">
+  <div class="wrap visit-grid">
+    <figure class="shop">
+      <img src="images/storefront.webp" width="492" height="430" alt="The Crush storefront in South Reno: a white CRUSH sign reading Energy, Protein, Nutrition above glass doors with drink posters in the windows">
+      <figcaption>Look for the CRUSH sign under the red tile roof.</figcaption>
+    </figure>
+    <div class="visit-copy">
+      <h2>Find us in South Reno</h2>
+      <p class="lede-dark">Near Round Table Pizza, with parking out front and seating outside when the weather's good.</p>
+      <div class="rating">
+        <div class="score"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><span>86 Google reviews</span></div>
+        <div>
+          <p class="mention-title">What reviewers mention most</p>
+          <ul class="mentions">
+            <li>Friendly, helpful staff</li>
+            <li>A clean shop</li>
+            <li>Quick service</li>
+            <li>Easy parking</li>
+            <li>Outdoor seating</li>
+            <li>Lots of creative flavors</li>
+            <li>The Banana Bread shake</li>
+          </ul>
+          <p class="fine">From Google's summary of Crush Nutrition Reno reviews.</p>
+        </div>
+      </div>
+      <div class="ctas">
+        <a class="btn pink big" href="https://www.google.com/maps/search/?api=1&amp;query=Crush%20Nutrition%20Reno" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn outline big" href="https://www.google.com/maps/search/?api=1&amp;query=Crush%20Nutrition%20Reno" target="_blank" rel="noopener">Hours and reviews on Google</a>
+      </div>
+      <ul class="perks">
+        <li>Wheelchair-accessible entrance</li>
+        <li>Typically $1–20 per person</li>
+        <li>Kids' sizes and caffeine-free teas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band faq" id="faq">
+  <div class="wrap faq-wrap">
+    <h2>Good to know</h2>
+    <div class="qs">
+      <details>
+        <summary>Are the shakes made with milk?</summary>
+        <p>No. Shakes are blended with water rather than milk. A 24 oz Regular is 170 calories with 17 g of protein.</p>
+      </details>
+      <details>
+        <summary>Can I get it gluten-free?</summary>
+        <p>Every shake can be made gluten-free except Cookies &amp; Cream. Protein donuts and waffles come in a gluten-free option too.</p>
+      </details>
+      <details>
+        <summary>Which shakes contain peanuts?</summary>
+        <p>Banana Peanut Butter, Payday, Snickers, Peanut Butter Cookie and Peanut Butter Cup. The Extra PB boost adds peanut butter to any shake.</p>
+      </details>
+      <details>
+        <summary>How much caffeine is in each drink?</summary>
+        <ul class="caf" id="cafList"></ul>
+      </details>
+      <details>
+        <summary>What's in every shake?</summary>
+        <p>24 vitamins and minerals, including vitamins A, C, E, K, B6 and B12, calcium, iron, potassium, magnesium, zinc, copper, thiamin, riboflavin, niacin and folic acid.</p>
+      </details>
+      <details>
+        <summary>Is there something for kids?</summary>
+        <p>The Small/Kids shake is 16 oz for $6.47 with 12 g of protein. The Kids Cooler is caffeine-free, from $3.65 for 16 oz.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="word big">CRUSH</p>
+      <p>Energy · Protein · Nutrition<br>South Reno, Nevada</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#menu">Menu</a>
+      <a href="#build">Build a drink</a>
+      <a href="#protein">Protein math</a>
+      <a href="#combos">Combos</a>
+      <a href="#visit">Visit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="fine">Menu, prices and nutrition figures from Crush's posted menu. Prices may change. Website concept by Marvani, not yet published by Crush Nutrition.</p>
+  </div>
+</footer>
+
+<div class="mobile-order" id="mobileOrder" hidden>
+  <span id="moText"></span>
+  <button type="button" class="btn pink" id="moShow">View order</button>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-card">
+    <div class="sheet-head">
+      <p class="word">CRUSH</p>
+      <button type="button" class="close" id="sheetClose" aria-label="Close">×</button>
+    </div>
+    <h2 id="sheetTitle">My order</h2>
+    <ol class="sheet-list" id="sheetList"></ol>
+    <p class="sheet-total"><span>Total before tax</span><b id="sheetTotal"></b></p>
+    <p class="fine" id="sheetHint"></p>
+    <div class="order-btns">
+      <button type="button" class="btn pink" id="sheetCopy">Copy order</button>
+      <button type="button" class="btn outline" id="sheetDone">Done</button>
+    </div>
+    <p class="copied" id="copied" role="status"></p>
+  </div>
+</div>
+
+<script src="js/site.js"></script>
+</body>
+</html>
