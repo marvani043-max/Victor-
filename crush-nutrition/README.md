@@ -4,31 +4,38 @@ A concept site for Crush Nutrition in South Reno: protein shakes, energy teas, p
 
 Every page shows "A website concept by Marvani" and is set to `noindex` until the shop approves it.
 
+The site is for browsing and learning only. It has no ordering or checkout.
+
 ## What's on the page
 
-- **Hero.** A wall of real drink photos. Tap one to see its calories, protein and price.
-- **Protein math.** A chart of protein per 100 calories or per dollar, using the menu's own numbers.
-- **Menu.** Five tabs: shakes, energy teas, protein teas, coffee and treats. You can filter and search, and tapping a drink opens it in the builder.
-- **Build a drink.** Pick a size, flavor and boosts. The price, calories, protein and caffeine update as you go. Drinks go into an order list you show at the counter. The list stays on the device and doesn't take payment.
-- **Combos.** Tea plus shake pairings with what you save compared with buying them separately.
-- **Visit and FAQ.** Directions, the Google rating, and answers taken from the menu.
+- **Hero.** "More protein. Fewer calories." over a lineup of real Crush drinks.
+- **Body and brain.** What the protein, vitamins, fiber, caffeine, B vitamins and electrolytes on the menu do for you.
+- **Find a drink for your goal.** Nine goals: energy, muscle, staying full, gut health, hydration, immune support, skin and joints, kids, and something sweet. Each goal shows what to order, what to add and why it helps.
+- **Know what's in your cup.** Two charts: protein per 100 calories and caffeine per drink. There's also a calculator that shows how much protein someone needs a day.
+- **Menu.** Shakes, energy teas, protein teas, coffee, treats and snacks, and immunity drinks, with sizes, nutrition, add-ons and combos. Tap any drink for its details.
+- **Visit and FAQ.** The storefront photo, the Google rating, review themes, directions and common questions.
 
 ## Where the content came from
 
-- **Menu, prices and nutrition:** Crush's Instagram menu-board stories (the shake and energy board, the coffee, teas and treats board, and the combos board).
+- **Menu, prices, nutrition and ingredients:** Crush's Instagram menu-board stories.
 - **Rating, review themes, price range, accessibility and storefront photo:** the Google Maps listing for "Crush Nutrition Reno" (4.9 stars, 86 reviews).
-- **Drink and treat photos** (`images/drinks/`): cut from those same menu boards by `tools/cut-photos.py`. Because they come from phone screenshots, they're soft.
+- **Health explanations:** general, widely accepted guidance with sources named on the page:
+  - FDA (caffeine and sodium)
+  - National Academies and the International Society of Sports Nutrition (protein)
+  - Dietary Guidelines for Americans (fiber)
+  - American Academy of Pediatrics (caffeine for kids)
+- **Drink and treat photos** (`images/drinks/`): cut from the menu boards by `tools/cut-photos.py`. The script upscales them 4x with the EDSR model and removes the board background.
+- **Logo** (`images/logo.png`): cut from the storefront sign by `tools/logo.py`.
 
 No testimonials, numbers or business facts were made up.
 
 ## Needed from the shop before launch
 
+- [ ] Original drink photos and the logo file. The current ones come from phone screenshots, so they can only be so sharp.
 - [ ] Street address, phone number and weekly hours. Google showed only "Opens 8 AM Sat".
 - [ ] Instagram handle and any other social links.
-- [ ] Logo files.
-- [ ] Original high-resolution drink photos to replace the screenshot crops.
 - [ ] Permission to use the storefront photo, which comes from Google Maps.
-- [ ] Confirmation that shakes are made with water, not milk.
 - [ ] Current prices. The menu story was dated Feb 5.
-- [ ] Combo pricing confirmed.
+- [ ] What "contains peanuts $.75" on the shake board means. The site just shows "Contains peanuts".
+- [ ] Sign-off on the health wording in the goals and body-and-brain sections.
 - [ ] A domain. On approval, remove the concept bar, the footer notice and `noindex`.

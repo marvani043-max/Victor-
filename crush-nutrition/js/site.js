@@ -1,50 +1,33 @@
 {
-/* Crush Nutrition Reno: menu data, drawn drinks, builder and order list.
-   All prices and nutrition figures are copied from Crush's posted menu boards. */
+/* Crush Nutrition Reno: menu data, goals, nutrition charts and the protein calculator.
+   Every price and nutrition figure is copied from Crush's posted menu boards. */
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const money = n => '$' + n.toFixed(2);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => '$' + n.toFixed(2);
 const slug = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const MAPS = 'https://www.google.com/maps/search/?api=1&query=Crush%20Nutrition%20Reno';
+
+/* ---------------- photos: transparent cut-outs from the menu boards ---------------- */
+const SIZE = {"coffee":[323,467],"donuts":[886,323],"ptea-cherry-nerds":[148,230],"ptea-fruit-punch":[151,234],"ptea-peach-ring":[154,242],"ptea-ranch-water":[148,235],"ptea-tropical-coconut":[154,238],"shake-apple-pie-brulee":[159,262],"shake-banana-bread":[152,250],"shake-banana-peanut-butter":[153,251],"shake-banana-split":[163,252],"shake-blueberry-muffin":[159,258],"shake-chocolate-caramel-cheesecake":[160,262],"shake-cinnamon-toast-crunch":[159,261],"shake-cookies-cream":[152,250],"shake-dole-whip":[161,260],"shake-dutch-chocolate-brownie":[157,257],"shake-fruity-pebbles":[160,262],"shake-funfetti":[152,250],"shake-java-chip":[162,251],"shake-lemon-pound-cake":[163,254],"shake-mint-chip":[159,264],"shake-payday":[158,251],"shake-peanut-butter-cookie":[158,255],"shake-peanut-butter-cup":[154,258],"shake-pina-colada":[156,260],"shake-salted-caramel-cookie-dough":[153,254],"shake-salted-caramel-latte":[154,251],"shake-snickers":[159,261],"shake-strawberry-banana":[154,255],"shake-strawberry-cheesecake":[157,254],"shake-white-chocolate-raspberry-cheesecake":[155,256],"snack-cake-pop-bites":[191,261],"snack-protein-balls":[237,200],"snack-protein-cookie-dough":[203,248],"tea-aloha-sunset":[182,303],"tea-bahama-mama":[184,307],"tea-berry-crush":[184,302],"tea-cherry-nerds":[176,296],"tea-cucumber-lime":[182,304],"tea-huckleberry":[184,301],"tea-hulk-smash":[184,305],"tea-iron-man":[189,315],"tea-island-breeze":[180,302],"tea-jolly-rancher":[185,308],"tea-lemon-lagoon":[178,308],"tea-margarita":[184,307],"tea-orange-crush":[190,318],"tea-otter-pop":[192,308],"tea-peachy-peach":[176,298],"tea-shirley-temple":[190,309],"tea-spiderman":[185,308],"tea-strawberry-blast":[190,310],"tea-taste-the-rainbow":[193,314],"tea-tropicolada":[179,301],"waffles":[818,332]};
+const KIND = { shake: 'protein shake', tea: 'energy tea', ptea: 'protein tea' };
+// key is "shake:Banana Bread", "tea:Spiderman", "coffee", "donuts" ...
+function pic(key, alt) {
+  const [k, n] = key.split(':');
+  const f = n ? `${k}-${slug(n)}` : k;
+  const [w, h] = SIZE[f];
+  const a = alt != null ? alt : n ? `${n} ${KIND[k]}` : '';
+  return `<img src="images/drinks/${f}.webp" width="${w}" height="${h}" alt="${esc(a)}" decoding="async">`;
+}
 
 /* ---------------- menu data ---------------- */
-
-const TEAS = [
-  ['Aloha Sunset', ['Orange', 'Peach', 'Raspberry']],
-  ['Island Breeze', ['Tropical Fruit', 'Mango', 'Peach', 'Blueberry']],
-  ['Spiderman', ['Blue Blast', 'Cherry', 'Rainbow Candy', 'Pomegranate']],
-  ['Jolly Rancher', ['Green Apple', 'Watermelon', 'Rainbow Candy']],
-  ['Cucumber Lime', ['Cucumber', 'Watermelon', 'Lemon-Lime']],
-  ['Huckleberry', ['Strawberry', 'Huckleberry', 'Pomegranate']],
-  ['Hulk Smash', ['Green Apple', 'Grape', 'Lemon-Lime']],
-  ['Tropicolada', ['Tropical', 'Piña Colada', 'Pineapple', 'Coconut']],
-  ['Lemon Lagoon', ['Blue Blast', 'Strawberry', 'Pink Lemonade', 'Lemon-Lime']],
-  ['Cherry Nerds', ['Cherry', 'Blue Raspberry', 'Pomegranate']],
-  ['Bahama Mama', ['Watermelon', 'Pineapple', 'Coconut', 'Tropical Fruit']],
-  ['Margarita', ['Cucumber Lime', 'Margarita', 'Lemon-Lime']],
-  ['Strawberry Blast', ['Strawberry', 'Pomegranate']],
-  ['Berry Crush', ['Blackberry', 'Strawberry Kiwi', 'Pomegranate', 'Grape']],
-  ['Peachy Peach', ['Peach', 'Mandarin', 'Tropical Fruit']],
-  ['Shirley Temple', ['Cherry', 'Strawberry', 'Pomegranate']],
-  ['Otter Pop', ['Green Apple', 'Blue Blast', 'Lime']],
-  ['Orange Crush', ['Orange', 'Melon', 'Pineapple']],
-  ['Taste the Rainbow', ['Blue Blast', 'Pineapple', 'Mango', 'Rainbow Candy']],
-  ['Iron Man', ['Mango', 'Strawberry', 'Orange']]
-].map(([n, f]) => ({ n, f }));
-
-// Protein tea flavors, from the protein tea board
-const PTEAS = ['Ranch Water', 'Cherry Nerds', 'Tropical Coconut', 'Fruit Punch', 'Peach Ring'].map(n => ({ n }));
-
-// Shakes: n name, t tags, note
 const SHAKES = [
-  { n: 'Cookies & Cream', t: ['dessert'], note: 'The one shake that can’t be made gluten-free' },
-  { n: 'Banana Peanut Butter', t: ['pb', 'fruity'], note: 'Vanilla or chocolate base' },
+  { n: 'Cookies & Cream', t: ['dessert'], note: 'The one shake that can’t be made gluten-free.' },
+  { n: 'Banana Peanut Butter', t: ['pb', 'fruity'], note: 'Vanilla or chocolate base.' },
   { n: 'Strawberry Cheesecake', t: ['fruity', 'dessert'] },
   { n: 'Java Chip', t: ['coffee'] },
   { n: 'Salted Caramel Latte', t: ['coffee'] },
-  { n: 'Banana Bread', t: ['dessert', 'fruity'], star: 'Reviewers’ pick', note: 'The shake Google reviewers mention most' },
+  { n: 'Banana Bread', t: ['dessert', 'fruity'], star: 'Reviewers’ pick', note: 'The shake Google reviewers mention most.' },
   { n: 'Payday', t: ['pb'] },
   { n: 'Salted Caramel Cookie Dough', t: ['dessert'] },
   { n: 'Cinnamon Toast Crunch', t: ['dessert'] },
@@ -56,553 +39,373 @@ const SHAKES = [
   { n: 'Dole Whip', t: ['fruity'] },
   { n: 'Funfetti', t: ['dessert'] },
   { n: 'Peanut Butter Cookie', t: ['pb', 'dessert'] },
-  { n: 'Piña Colada', t: ['fruity'], note: 'Add strawberry to make it a Lava Flow' },
+  { n: 'Piña Colada', t: ['fruity'], note: 'Add strawberry to make it a Lava Flow.' },
   { n: 'Dutch Chocolate Brownie', t: ['dessert'] },
   { n: 'Blueberry Muffin', t: ['fruity', 'dessert'] },
   { n: 'White Chocolate Raspberry Cheesecake', t: ['fruity', 'dessert'] },
-  { n: 'Peanut Butter Cup', t: ['pb'], note: 'Vanilla or chocolate base' },
+  { n: 'Peanut Butter Cup', t: ['pb'], note: 'Vanilla or chocolate base.' },
   { n: 'Mint Chip', t: ['dessert'] },
   { n: 'Lemon Pound Cake', t: ['dessert', 'fruity'] },
   { n: 'Banana Split', t: ['fruity', 'dessert'] }
 ];
-
 const SIZES = [
-  { id: 's16', n: 'Small / Kids', oz: 16, price: 6.47, cal: 100, p: 12, carbs: 8, fiber: 1.5, fat: 2.25 },
-  { id: 'r24', n: 'Regular', oz: 24, price: 8.49, cal: 170, p: 17, carbs: 13, fiber: 3, fat: 3 },
-  { id: 'x24', n: 'Extra Protein', oz: 24, price: 10.12, cal: 210, p: 24, carbs: 16, fiber: 3.5, fat: 4.5 },
-  { id: 'pw24', n: 'Post Workout', oz: 24, price: 12.00, cal: 300, p: 33, carbs: 27, fiber: 4, fat: 3.5, extra: 'Whey + casein + BCAAs + L-glutamine' }
+  { n: 'Small / Kids', oz: 16, price: 6.47, cal: 100, p: 12, carbs: 8, fiber: 1.5, fat: 2.25 },
+  { n: 'Regular', oz: 24, price: 8.49, cal: 170, p: 17, carbs: 13, fiber: 3, fat: 3 },
+  { n: 'Extra Protein', oz: 24, price: 10.12, cal: 210, p: 24, carbs: 16, fiber: 3.5, fat: 4.5 },
+  { n: 'Post Workout', oz: 24, price: 12.00, cal: 300, p: 33, carbs: 27, fiber: 4, fat: 3.5, extra: 'Whey, casein, BCAAs and L-glutamine' }
 ];
-
 const BOOSTS = [
-  { id: 'fiber', n: 'Fiber', d: '5 g', price: 2.00 },
-  { id: 'probiotic', n: 'Probiotic', price: 1.50 },
-  { id: 'creatine', n: 'Creatine', d: '5 g creatine monohydrate', price: 2.00 },
-  { id: 'pb', n: 'Extra PB', d: '60 cal, 6 g protein', price: 0.75, cal: 60, p: 6 },
-  { id: 'collagen', n: 'Collagen', price: 3.00 },
-  { id: 'coffee', n: 'Coffee', d: '0 cal, 80 mg caffeine', price: 1.00, caf: 80 },
-  { id: 'donut', n: 'Donut Hole Shot', d: 'Fat reducer', price: 5.00 }
+  { n: 'Fiber', s: '5 g', d: 'Keeps digestion regular and helps you stay full.', price: 2.00 },
+  { n: 'Probiotic', d: 'Adds helpful bacteria that support gut health.', price: 1.50 },
+  { n: 'Creatine', s: '5 g creatine monohydrate', d: 'One of the most researched supplements for strength and power when you train.', price: 2.00 },
+  { n: 'Extra PB', s: '60 cal, 6 g protein', d: 'More protein and more peanut butter flavor.', price: 0.75 },
+  { n: 'Collagen', d: 'Studied for skin hydration, elasticity and joint comfort.', price: 3.00 },
+  { n: 'Coffee', s: '0 cal, 85 mg caffeine', d: 'About a cup of coffee’s worth of caffeine.', price: 1.00 },
+  { n: 'Donut Hole Shot', s: 'Listed on the menu as a fat reducer', d: '', price: 5.00 }
 ];
-
+const TEAS = [
+  ['Aloha Sunset', 'Orange, peach, raspberry'], ['Island Breeze', 'Tropical fruit, mango, peach, blueberry'],
+  ['Spiderman', 'Blue blast, cherry, rainbow candy, pomegranate'], ['Jolly Rancher', 'Green apple, watermelon, rainbow candy'],
+  ['Cucumber Lime', 'Cucumber, watermelon, lemon-lime'], ['Huckleberry', 'Strawberry, huckleberry, pomegranate'],
+  ['Hulk Smash', 'Green apple, grape, lemon-lime'], ['Tropicolada', 'Tropical, piña colada, pineapple, coconut'],
+  ['Lemon Lagoon', 'Blue blast, strawberry, pink lemonade, lemon-lime'], ['Cherry Nerds', 'Cherry, blue raspberry, pomegranate'],
+  ['Bahama Mama', 'Watermelon, pineapple, coconut, tropical fruit'], ['Margarita', 'Cucumber lime, margarita, lemon-lime'],
+  ['Strawberry Blast', 'Strawberry, pomegranate'], ['Berry Crush', 'Blackberry, strawberry kiwi, pomegranate, grape'],
+  ['Peachy Peach', 'Peach, mandarin, tropical fruit'], ['Shirley Temple', 'Cherry, strawberry, pomegranate'],
+  ['Otter Pop', 'Green apple, blue blast, lime'], ['Orange Crush', 'Orange, melon, pineapple'],
+  ['Taste the Rainbow', 'Blue blast, pineapple, mango, rainbow candy'], ['Iron Man', 'Mango, strawberry, orange']
+].map(([n, f]) => ({ n, f }));
+const PTEAS = [
+  ['Ranch Water', 'Peach mango, cucumber lime, margarita, watermelon'], ['Cherry Nerds', 'Wild berry, cherry, raspberry, blue raspberry, blue blast'],
+  ['Tropical Coconut', 'Peach mango, piña colada, coconut, pineapple'], ['Fruit Punch', 'Wild berry, cherry limeade, fruit punch, lime'],
+  ['Peach Ring', 'Peach mango, white grape, peach']
+].map(([n, f]) => ({ n, f }));
 const LEVELS = [
-  { id: 'cooler', n: 'Cooler', alt: 'Kids Cooler', k: 'Caffeine free. Aloe vera and sugar-free stevia flavors.', caf: 0, cal: null, sizes: [[16, 3.65], [24, 4.59]] },
-  { id: 'refresher', n: 'Refresher', k: 'Herbal tea, aloe vera and sugar-free stevia flavors.', caf: 85, cal: 5, sizes: [[16, 5.49], [24, 6.39]] },
-  { id: 'energizer', n: 'Energizer', k: 'B-vitamin energy drink, guarana, ginseng, aloe vera and sugar-free stevia flavors.', caf: 85, cal: 15, sizes: [[24, 7.37], [32, 8.26]] },
-  { id: 'power', n: 'Power Tea', k: 'Herbal tea plus the Energizer: metabolism-boosting B-vitamin energy drink, guarana, ginseng and aloe vera.', caf: 170, cal: 20, sizes: [[24, 8.28], [32, 9.18]] }
+  { n: 'Cooler', also: 'Kids Cooler', caf: 0, cal: null, k: 'Caffeine free. Aloe vera and sugar-free stevia flavors.', sizes: [[16, 3.65], [24, 4.59]] },
+  { n: 'Refresher', caf: 85, cal: 5, k: 'Herbal tea, aloe vera and sugar-free stevia flavors.', sizes: [[16, 5.49], [24, 6.39]] },
+  { n: 'Energizer', caf: 85, cal: 15, k: 'B-vitamin energy drink, guarana, ginseng, aloe vera and sugar-free stevia flavors.', sizes: [[24, 7.37], [32, 8.26]] },
+  { n: 'Power Tea', caf: 170, cal: 20, k: 'Herbal tea plus the Energizer: B-vitamin energy drink, guarana, ginseng and aloe vera.', sizes: [[24, 8.28], [32, 9.18]], tag: 'Most popular' }
 ];
-
 const PLEVELS = [
-  { id: 'pcooler', n: 'Protein Cooler', k: 'Caffeine free. Aloe vera and sugar-free stevia flavors.', caf: 0, sizes: [[24, 7.09], [32, 7.95]] },
-  { id: 'prefresher', n: 'Protein Refresher', k: 'Herbal tea, aloe vera and sugar-free stevia flavors.', caf: 85, sizes: [[24, 8.39], [32, 9.27]] },
-  { id: 'penergizer', n: 'Protein Energizer', k: 'B-vitamin energy drink, guarana, ginseng and aloe vera.', caf: 85, sizes: [[24, 10.49], [32, 11.38]] },
-  { id: 'ppower', n: 'Protein Power Tea', k: 'Herbal tea plus the Energizer, with guarana and ginseng.', caf: 170, sizes: [[24, 11.99], [32, 12.88]] }
+  { n: 'Protein Cooler', caf: 0, sizes: [7.09, 7.95] },
+  { n: 'Protein Refresher', caf: 85, sizes: [8.39, 9.27] },
+  { n: 'Protein Energizer', caf: 85, sizes: [10.49, 11.38] },
+  { n: 'Protein Power Tea', caf: 170, sizes: [11.99, 12.88] }
 ];
-
 const TEA_ADDS = [
-  { id: 'collagen', n: 'Collagen', price: 3.00 },
-  { id: 'probiotic', n: 'Probiotic', price: 1.50 },
-  { id: 'guarana', n: 'Guarana', d: '+40 mg caffeine, for energy and focus', price: 1.50, caf: 40 },
-  { id: 'immune', n: 'Immune Booster', d: 'Vitamin C, echinacea and zinc. Orange flavor.', price: 2.00 },
-  { id: 'electrolyte', n: 'Electrolyte Booster', d: '5 cal, 1000 mg sodium, 200 mg potassium, 60 mg magnesium', price: 2.50, cal: 5 }
+  { n: 'Collagen', d: 'Studied for skin hydration, elasticity and joint comfort.', price: 3.00 },
+  { n: 'Probiotic', d: 'Adds helpful bacteria that support gut health.', price: 1.50 },
+  { n: 'Guarana', s: '+40 mg caffeine', d: 'Extra energy and focus.', price: 1.50 },
+  { n: 'Immune Booster', s: 'Vitamin C, echinacea and zinc', d: 'Orange flavor.', price: 2.00 },
+  { n: 'Electrolyte Booster', s: '5 cal, 1,000 mg sodium, 200 mg potassium, 60 mg magnesium', d: 'Helps you rehydrate after a workout or a hot day.', price: 2.50 }
 ];
-const PTEA_ADDS = [{ id: 'xprotein', n: 'Extra Protein', d: '35 cal, 7.5 g protein', price: 2.00, cal: 35, p: 7.5 }, ...TEA_ADDS];
-
-const COFFEE_BASES = [
-  { n: 'Mocha Latte' }, { n: 'Caramel Macchiato' }, { n: 'Caramel Latte' }
-];
-const COFFEE_FLAVORS = ['Peppermint', 'Salted Caramel', 'White Chocolate', 'Toffee', 'Hazelnut', 'Butter Rum'];
+const PTEA_ADDS = [{ n: 'Extra Protein', s: '35 cal, 7.5 g protein, 1.5 g fat', d: '', price: 2.00 }, ...TEA_ADDS];
 const COFFEE_ADDS = [
-  { id: 'xcoffee', n: 'Extra Coffee', d: '0 cal, 85 mg caffeine', price: 1.00, caf: 85 },
-  { id: 'collagen', n: 'Collagen', price: 3.00 },
-  { id: 'xpcoffee', n: 'Extra Protein Coffee', d: '50 cal, 7.5 g protein, 40 mg caffeine', price: 2.50, cal: 50, p: 7.5, caf: 40 },
-  { id: 'xpvc', n: 'Extra Protein, vanilla or chocolate', d: '55 cal, 7 g protein, 1.5 g carbs, 1.75 g fat', price: 2.00, cal: 55, p: 7 },
-  { id: 'burner', n: 'Fat Burner', price: 5.00 }
+  { n: 'Extra Coffee', s: '0 cal, 85 mg caffeine', d: '', price: 1.00 },
+  { n: 'Collagen', d: 'Studied for skin hydration, elasticity and joint comfort.', price: 3.00 },
+  { n: 'Extra Protein Coffee', s: '50 cal, 7.5 g protein, 40 mg caffeine', d: '', price: 2.50 },
+  { n: 'Extra Protein, vanilla or chocolate', s: '55 cal, 7 g protein, 1.5 g carbs, 1.75 g fat', d: '', price: 2.00 },
+  { n: 'Fat Burner', d: '', price: 5.00 }
 ];
-
-const BAKE = {
-  donut: { n: 'Protein Donuts', price: 10.49 },
-  waffle: { n: 'Protein Waffle', price: 12.79 }
-};
-const BAKE_BASES = ['Vanilla', 'Cookies & Cream', 'Chocolate', 'Banana', 'Caramel', 'Berry'];
-const TOPS = ['Strawberries', 'Banana', 'Peanut Butter Drizzle', 'Oreo', 'Heath Bar', 'Chocolate Drizzle', 'White Chocolate Drizzle', 'Caramel Drizzle', 'Chocolate Chips', 'Peanut Butter Chips', 'Butterfinger Pieces', 'Rainbow Sprinkles', 'Chocolate Sprinkles'];
-
+const COMBOS = [
+  { n: 'Cooler', oz: 16, tea: 3.65, c16: 8.39, c24: 10.14 },
+  { n: 'Refresher', oz: 16, tea: 5.49, c16: 10.23, c24: 11.98 },
+  { n: 'Energizer', oz: 24, tea: 7.37, c16: 12.25, c24: 13.78 },
+  { n: 'Power Tea', oz: 24, tea: 8.28, c16: 13.39, c24: 14.49 }
+];
+const BAKE = [
+  { n: 'Protein donuts', img: 'donuts', alt: 'Protein donuts with chocolate drizzle and Oreo, and a box of sprinkle donuts', price: 10.49 },
+  { n: 'Protein waffle', img: 'waffles', alt: 'Protein waffles with chocolate and Oreo, and a waffle topped with strawberries and banana', price: 12.79 }
+];
 const SNACKS = [
-  { n: 'Cake Pop Bites', d: '50 cal, 5 g protein, 4 g carbs, 1 g fat', price: 3.29 },
-  { n: 'Protein Cookie Dough', d: '150 cal, 21 g protein, 13 g carbs, 2.3 g fiber, 8.7 g fat', price: 8.00 },
-  { n: 'Protein Balls', d: '100 cal, 5 g protein, 8 g carbs, 8 g fat per ball', price: 8.00 }
+  { n: 'Cake Pop Bites', img: 'snack-cake-pop-bites', d: '50 cal, 5 g protein, 4 g carbs, 1 g fat', price: 3.29 },
+  { n: 'Protein Cookie Dough', img: 'snack-protein-cookie-dough', d: '150 cal, 21 g protein, 13 g carbs, 2.3 g fiber, 8.7 g fat', price: 8.00 },
+  { n: 'Protein Balls', img: 'snack-protein-balls', d: '100 cal, 5 g protein, 8 g carbs, 8 g fat per ball', price: 8.00 }
 ];
-const IMMUNITY = [
-  { n: 'Immunity Shot', d: 'Vitamins C and D, echinacea, Epicor and zinc', price: 4.50 },
-  { n: 'Super Greens Shot', d: '40 cal. Organic fruit and vegetable blend with spirulina, chlorella, moringa, barley grass, wheatgrass, turmeric and ashwagandha', price: 4.00 },
-  { n: 'Immunity Lemonade, caffeine free', d: 'Vitamins C and D, echinacea, Epicor, zinc and aloe vera. Hot or cold.', price: 7.37 },
-  { n: 'Immunity Lemonade, caffeinated', d: '85 mg caffeine, with vitamins C and D, echinacea, Epicor, zinc and aloe vera. Hot or cold.', price: 8.69 }
+const SHOTS = [
+  { n: 'Immunity Shot', d: 'Vitamins C and D, echinacea, Epicor and zinc.', price: '$4.50' },
+  { n: 'Super Greens Shot', d: '40 cal, 5 g carbs, 1 g protein. An organic blend of fruits, vegetables and herbs with spirulina, chlorella, moringa, barley grass and wheatgrass, plus organic turmeric and ashwagandha.', price: '$4.00' },
+  { n: 'Immunity Lemonade, caffeine free', d: 'Vitamins C and D, echinacea, Epicor, zinc and aloe vera. Hot or cold.', price: '$7.37' },
+  { n: 'Immunity Lemonade, caffeinated', d: '85 mg caffeine with vitamins C and D, echinacea, Epicor, zinc and aloe vera. Hot or cold.', price: '$8.69' }
 ];
 
-/* ---------------- photos ----------------
-   Real photos of Crush's drinks, cut from the shop's own menu boards (see tools/cut-photos.py).
-   Each sits on the colour of the board it came from. */
-
-const P = 'images/drinks/';
-const PH = {
-  shake: n => ({ src: `${P}shake-${slug(n)}.webp`, w: 132, h: 182, bg: 'b', alt: `${n} protein shake` }),
-  tea: n => ({ src: `${P}tea-${slug(n)}.webp`, w: 156, h: 210, bg: 'w', alt: `${n} energy tea` }),
-  ptea: n => ({ src: `${P}ptea-${slug(n)}.webp`, w: 126, h: 162, bg: 'w', alt: `${n} protein tea` }),
-  coffee: () => ({ src: `${P}coffee.webp`, w: 208, h: 336, bg: 't', alt: 'Two iced protein coffees in Crush cups' }),
-  donut: () => ({ src: `${P}donuts.webp`, w: 620, h: 214, bg: 'p', alt: 'Protein donuts with chocolate drizzle and Oreo, next to a box of sprinkle donuts' }),
-  waffle: () => ({ src: `${P}waffles.webp`, w: 592, h: 218, bg: 'y', alt: 'Protein waffles with chocolate drizzle and Oreo, next to a waffle topped with strawberries and banana' })
-};
-const img = (p, lazy = true) => `<img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(p.alt)}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
-const tile = (p, lazy, cls = '') => `<span class="ph ${p.bg}${cls ? ' ' + cls : ''}">${img(p, lazy)}</span>`;
-const thumb = p => `<span class="tn ph ${p.bg}"><img src="${p.src}" alt="" loading="lazy" decoding="async"></span>`;
-
-/* ---------------- hero ---------------- */
-
-const teaStats = [['0–20', 'calories'], ['0–170 mg', 'caffeine'], ['0 g', 'sugar']];
-const HERO = [
-  { k: 'tea', n: 'Taste the Rainbow' }, { k: 'tea', n: 'Spiderman' }, { k: 'tea', n: 'Otter Pop' }, { k: 'tea', n: 'Aloha Sunset' },
-  { k: 'shake', n: 'Banana Bread' }, { k: 'shake', n: 'Java Chip' }, { k: 'shake', n: 'Funfetti' }, { k: 'shake', n: 'Strawberry Banana' }
-].map(h => h.k === 'tea'
-  ? { ...h, title: `${h.n} energy tea`, tag: TEAS.find(t => t.n === h.n).f.join(', '), st: teaStats, pr: 'From $3.65', go: { mode: 'tea', flavor: h.n } }
-  : { ...h, title: `${h.n} shake`, tag: h.n === 'Banana Bread' ? 'The shake Google reviewers mention most' : 'Protein shake, made with water', st: [['170', 'calories'], ['17 g', 'protein'], ['24', 'vitamins & minerals']], pr: '$8.49 · Regular 24 oz', go: { mode: 'shake', flavor: h.n } });
-let heroSel = 4;
-function renderHero() {
-  $('#heroWall').innerHTML = HERO.map((h, i) => `<button class="wt" role="tab" id="hc${i}" aria-selected="${i === heroSel}" aria-controls="heroInfo" tabindex="${i === heroSel ? 0 : -1}">${tile(PH[h.k](h.n), false)}<span>${esc(h.n)}</span></button>`).join('');
-  heroInfo();
-}
-function heroInfo() {
-  const h = HERO[heroSel];
-  $('#heroInfo').innerHTML = `<p class="nm">${esc(h.title)}</p><p class="tagline">${esc(h.tag)}</p>
-    <div class="st">${h.st.map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
-    <div class="row"><span class="pr">${esc(h.pr)}</span><button type="button" class="btn pink" id="heroGo">Build this one</button></div>`;
-}
-function pickHero(i) {
-  heroSel = (i + HERO.length) % HERO.length;
-  $$('.wt').forEach((b, j) => { b.setAttribute('aria-selected', j === heroSel); b.tabIndex = j === heroSel ? 0 : -1; });
-  heroInfo();
-}
-
-/* ---------------- marquee ---------------- */
-
-function renderMarquee() {
-  const names = [];
-  for (let i = 0; i < 12; i++) { names.push(SHAKES[(i * 2 + 5) % SHAKES.length].n); names.push(TEAS[(i * 3 + 18) % TEAS.length].n); }
-  const one = names.map(n => `<span>${esc(n)}</span>`).join('');
-  $('#marquee').innerHTML = one + one.replace(/<span>/g, '<span class="dup" aria-hidden="true">');
-}
-
-/* ---------------- protein math ---------------- */
-
-const MATH = [
-  { n: 'Protein tea', d: '24 oz Protein Cooler', cal: 70, p: 15, price: 7.09 },
-  { n: 'Protein coffee', d: 'Any base, 2 flavors', cal: 100, p: 15, price: 7.39 },
-  { n: 'Protein cookie dough', d: 'Protein snack', cal: 150, p: 21, price: 8.00 },
-  { n: 'Small shake', d: '16 oz', cal: 100, p: 12, price: 6.47 },
-  { n: 'Extra Protein shake', d: '24 oz', cal: 210, p: 24, price: 10.12 },
-  { n: 'Post Workout shake', d: '24 oz', cal: 300, p: 33, price: 12.00 },
-  { n: 'Regular shake', d: '24 oz', cal: 170, p: 17, price: 8.49 },
-  { n: 'Protein donuts', d: 'Before toppings', cal: 250, p: 25, price: 10.49 },
-  { n: 'Protein waffle', d: 'Before toppings', cal: 250, p: 25, price: 12.79 },
-  { n: 'Cake pop bites', d: 'Protein snack', cal: 50, p: 5, price: 3.29 }
+/* ---------------- goals ---------------- */
+const GOALS = [
+  { id: 'energy', n: 'Energy and focus',
+    why: 'Caffeine blocks the brain signal that makes you feel tired, so you feel more alert and can focus longer. The Energizer and Power Tea add guarana, a plant that’s naturally high in caffeine, plus ginseng and B vitamins, with 15 to 20 calories and no sugar, so there’s no sugar crash later.',
+    picks: [['tea:Spiderman', 'Energizer, any flavor', '85 mg caffeine · 15 cal · from $7.37'], ['tea:Iron Man', 'Power Tea, any flavor', '170 mg caffeine · 20 cal · from $8.28'], ['coffee', 'Protein coffee', '80 mg caffeine · 15 g protein · $7.39']],
+    adds: [TEA_ADDS[2]], src: 'Most healthy adults can have up to 400 mg of caffeine a day (U.S. Food and Drug Administration).' },
+  { id: 'muscle', n: 'Build muscle and recover',
+    why: 'Your muscles repair and grow with protein after you train, and sports nutrition research supports 20 to 40 g within a couple of hours of a workout. The Post Workout shake has 33 g from whey, which your body absorbs fast, and casein, which it absorbs slowly, plus BCAAs and L-glutamine.',
+    picks: [['shake:Java Chip', 'Post Workout shake, any flavor', '33 g protein · 300 cal · $12.00'], ['shake:Peanut Butter Cup', 'Extra Protein shake', '24 g protein · 210 cal · $10.12'], ['snack-protein-cookie-dough', 'Protein cookie dough', '21 g protein · 150 cal · $8.00']],
+    adds: [BOOSTS[2], BOOSTS[3]], src: 'Protein guidance from the International Society of Sports Nutrition.' },
+  { id: 'full', n: 'Stay full on fewer calories',
+    why: 'Protein and fiber keep you full the longest, which makes it easier to stick to your calorie goals. A Regular shake gives you 17 g of protein and 3 g of fiber for 170 calories, and a protein tea gives you 15 g of protein for 70.',
+    picks: [['shake:Strawberry Banana', 'Regular shake', '17 g protein · 3 g fiber · 170 cal · $8.49'], ['ptea:Peach Ring', 'Protein tea', '15 g protein · 70 cal · 0 g sugar · from $7.09'], ['coffee', 'Protein coffee', '15 g protein · 100 cal · $7.39']],
+    adds: [BOOSTS[0], PTEA_ADDS[0]] },
+  { id: 'gut', n: 'Gut health',
+    why: 'Fiber feeds the helpful bacteria in your gut and keeps digestion regular, yet most adults get less than the 25 to 34 g a day that U.S. dietary guidelines recommend. A probiotic adds live, helpful bacteria. You can put both in any shake.',
+    picks: [['shake:Blueberry Muffin', 'Regular shake with fiber and probiotic', '8 g fiber · 17 g protein · $11.99'], ['shake:Banana Bread', 'Post Workout shake with fiber', '9 g fiber · 33 g protein · $14.00'], [null, 'Super Greens Shot', 'Spirulina, chlorella, moringa, barley grass and wheatgrass · $4.00']],
+    adds: [BOOSTS[0], BOOSTS[1]], src: 'Fiber guidance from the Dietary Guidelines for Americans.' },
+  { id: 'hydrate', n: 'Hydration',
+    why: 'Reno’s dry, high-desert air pulls water out of you faster than you notice. The Electrolyte Booster adds sodium, potassium and magnesium to any tea, which helps your body hold on to the fluid you drink. It’s a good pick after a workout, a hike or a hot day. It has 1,000 mg of sodium, about 43% of a day’s limit, so skip it if you’re watching salt.',
+    picks: [['tea:Otter Pop', 'Cooler with electrolytes', 'Caffeine free · from $6.15'], ['tea:Cucumber Lime', 'Refresher with electrolytes', '85 mg caffeine · 10 cal · from $7.99']],
+    adds: [TEA_ADDS[4]], src: 'Daily sodium limit of 2,300 mg from the U.S. Food and Drug Administration.' },
+  { id: 'immune', n: 'Immune support',
+    why: 'Vitamin C, vitamin D and zinc each play a part in normal immune function. The Immunity Shot and Immunity Lemonade combine all three with echinacea and Epicor, and the Immune Booster adds vitamin C, echinacea and zinc to any tea.',
+    picks: [[null, 'Immunity Shot', 'Vitamins C and D, echinacea, Epicor, zinc · $4.50'], [null, 'Immunity Lemonade', 'Hot or cold · caffeine free $7.37, caffeinated $8.69'], [null, 'Super Greens Shot', 'Greens, turmeric and ashwagandha · $4.00']],
+    adds: [TEA_ADDS[3]] },
+  { id: 'skin', n: 'Skin, hair and joints',
+    why: 'Collagen is the protein that gives your skin its structure and cushions your joints. Studies of collagen supplements suggest they may help skin hydration and elasticity and ease joint discomfort. You can add it to any shake, tea or protein coffee.',
+    picks: [['shake:White Chocolate Raspberry Cheesecake', 'Any shake with collagen', 'Regular from $11.49'], ['tea:Huckleberry', 'Any tea with collagen', 'Cooler from $6.65'], ['coffee', 'Protein coffee with collagen', '$10.39']],
+    adds: [BOOSTS[4]] },
+  { id: 'kids', n: 'Caffeine-free and kids',
+    why: 'Pediatricians recommend that kids skip caffeine and energy drinks. Every Cooler is caffeine free, and a Small/Kids shake has 12 g of protein and 24 vitamins and minerals in 100 calories.',
+    picks: [['tea:Taste the Rainbow', 'Kids Cooler', '0 mg caffeine · 16 oz $3.65'], ['shake:Funfetti', 'Small/Kids shake', '12 g protein · 100 cal · $6.47'], ['ptea:Tropical Coconut', 'Protein Cooler', '0 mg caffeine · 15 g protein · from $7.09']],
+    adds: [], src: 'Caffeine guidance from the American Academy of Pediatrics.' },
+  { id: 'sweet', n: 'Something sweet',
+    why: 'Dessert flavors without the dessert. A Regular Banana Bread, Funfetti or Cookies & Cream shake has 170 calories and 17 g of protein, and the protein donuts and waffles have 25 g of protein and 5 g of fiber before toppings.',
+    picks: [['shake:Banana Bread', 'Banana Bread shake', 'Reviewers’ pick · 17 g protein · 170 cal'], ['donuts', 'Protein donuts', '25 g protein · 250 cal · $10.49'], ['waffles', 'Protein waffle', '25 g protein · 250 cal · $12.79']],
+    adds: [], src: 'Get $1.50 off donuts or a waffle when you add any tea.' }
 ];
-let mathMode = 'cal';
-function renderBars() {
-  const val = m => mathMode === 'cal' ? m.p / m.cal * 100 : m.p / m.price;
-  const rows = MATH.map(m => ({ m, v: val(m) })).sort((a, b) => b.v - a.v);
-  const max = rows[0].v;
-  const list = $('#bars');
-  if (!list.children.length) list.innerHTML = MATH.map((m, i) => `<li data-i="${i}"><div class="lb"><b>${esc(m.n)}</b><small></small></div><div class="tr"><div class="fill" style="width:0%"><span></span></div></div></li>`).join('');
-  rows.forEach(({ m, v }, order) => {
-    const li = list.querySelector(`[data-i="${MATH.indexOf(m)}"]`);
-    li.querySelector('small').textContent = mathMode === 'cal' ? `${m.p} g protein · ${m.cal} cal` : `${m.p} g protein · ${money(m.price)}`;
-    li.querySelector('.fill span').textContent = mathMode === 'cal' ? `${v.toFixed(1).replace(/\.0$/, '')} g` : `${v.toFixed(2)} g per $1`;
-    li.querySelector('.fill').style.width = (v / max * 100).toFixed(1) + '%';
-    list.appendChild(li);
-  });
+
+/* ---------------- state ---------------- */
+let st = { tab: 't-shakes', goal: 'energy', chip: 'all' };
+const snap = () => ({ ...st, wt: $('#wt').value, act: $('#act-low').checked ? 'low' : 'high' });
+
+/* ---------------- hero and picture groups ---------------- */
+const LINEUP = [ // key, centre x %, bottom %, height %, layer
+  ['tea:Hulk Smash', 26, 31, 44, 1], ['shake:Java Chip', 50, 33, 43, 1], ['tea:Orange Crush', 74, 31, 44, 1],
+  ['tea:Aloha Sunset', 13, 5, 54, 2], ['shake:Banana Bread', 37.5, 3, 55, 3], ['tea:Taste the Rainbow', 62.5, 3, 58, 3], ['shake:Strawberry Banana', 87, 5, 53, 2]
+];
+function renderPictures() {
+  $('#lineup').innerHTML = LINEUP.map(([k, x, b, h, z]) => `<div class="cup" style="left:${x}%;bottom:${b}%;height:${h}%;z-index:${z}">${pic(k, '')}</div>`).join('');
+  $('#bodyPics').innerHTML = ['shake:Strawberry Banana', 'shake:Banana Bread', 'shake:Java Chip'].map(k => pic(k, '')).join('');
+  $('#brainPics').innerHTML = ['tea:Aloha Sunset', 'tea:Taste the Rainbow', 'tea:Spiderman'].map(k => pic(k, '')).join('');
+}
+
+/* ---------------- goals ---------------- */
+function addRows(list) {
+  return list.map(a => `<li><div><b>${esc(a.n)}</b>${a.s || a.d ? `<small>${esc([a.s, a.d].filter(Boolean).join('. '))}</small>` : ''}</div><span class="pr">+${money(a.price)}</span></li>`).join('');
+}
+function renderGoals() {
+  $('#glist').innerHTML = GOALS.map(g => `<button type="button" role="tab" id="g-${g.id}" aria-controls="gpanel" aria-selected="${g.id === st.goal}" tabindex="${g.id === st.goal ? 0 : -1}">${esc(g.n)}</button>`).join('');
+  const g = GOALS.find(x => x.id === st.goal);
+  $('#gpanel').setAttribute('aria-labelledby', 'g-' + g.id);
+  $('#gpanel').innerHTML = `<h3>${esc(g.n)}</h3><p class="why">${esc(g.why)}</p>
+    <h4>What to order</h4>
+    <div class="picks">${g.picks.map(([k, n, line]) => `<div class="pick">${k ? `<span class="ph${/donuts|waffles/.test(k) ? ' wide' : ''}">${pic(k, n)}</span>` : '<span class="ph none">Shot</span>'}<div><b>${esc(n)}</b><span>${esc(line)}</span></div></div>`).join('')}</div>
+    ${g.adds.length ? `<h4>Ask to add</h4><ul class="addrow">${addRows(g.adds)}</ul>` : ''}
+    ${g.src ? `<p class="src">${esc(g.src)}</p>` : ''}`;
+}
+function pickGoal(id, focus) {
+  st.goal = id; renderGoals();
+  if (focus) $('#g-' + id).focus();
+}
+
+/* ---------------- nutrition charts ---------------- */
+const PROT = [
+  ['Protein tea', '70 cal, 15 g', 70, 15], ['Protein coffee', '100 cal, 15 g', 100, 15], ['Protein cookie dough', '150 cal, 21 g', 150, 21],
+  ['Small shake', '100 cal, 12 g', 100, 12], ['Extra Protein shake', '210 cal, 24 g', 210, 24], ['Post Workout shake', '300 cal, 33 g', 300, 33],
+  ['Regular shake', '170 cal, 17 g', 170, 17], ['Protein donuts', '250 cal, 25 g', 250, 25], ['Protein waffle', '250 cal, 25 g', 250, 25], ['Protein balls', '100 cal, 5 g', 100, 5]
+].map(([n, d, cal, p]) => ({ n, d, v: p / cal * 100 })).sort((a, b) => b.v - a.v);
+const CAF = [
+  ['Cooler', 'Energy or protein tea', 0], ['Protein coffee', '', 80], ['Refresher', '', 85], ['Energizer', '', 85],
+  ['Immunity Lemonade', 'Caffeinated', 85], ['Power Tea', '', 170], ['Power Tea + guarana', '', 210]
+];
+function bar(n, d, pct, val, top) {
+  return `<li${top ? ' class="top"' : ''}><span class="lb">${esc(n)}${d ? `<small>${esc(d)}</small>` : ''}</span><span class="tr"><span class="fill" style="width:${pct}%"></span></span><span class="v">${val}</span></li>`;
+}
+function renderCharts() {
+  const max = PROT[0].v;
+  $('#protBars').innerHTML = PROT.map((m, i) => bar(m.n, m.d, (m.v / max * 100).toFixed(1), (Math.round(m.v * 10) / 10) + ' g', i === 0)).join('');
+  $('#cafBars').innerHTML = CAF.map(([n, d, mg]) => bar(n, d, (mg / 400 * 100).toFixed(1), mg + ' mg', n === 'Power Tea')).join('');
+}
+
+/* ---------------- protein calculator ---------------- */
+const COVER = [['Post Workout shake', 33], ['Extra Protein shake', 24], ['Protein cookie dough', 21], ['Regular shake', 17], ['Protein tea or coffee', 15]];
+function calc() {
+  const lb = parseFloat($('#wt').value);
+  const ok = lb >= 60 && lb <= 500;
+  if (!ok) { $('#needG').textContent = '–'; $('#needTxt').textContent = 'Enter a weight between 60 and 500 pounds.'; $('#cover').innerHTML = ''; return; }
+  const kg = lb * 0.4536;
+  const low = $('#act-low').checked;
+  const a = Math.round(kg * (low ? 0.8 : 1.4)), b = Math.round(kg * 2.0);
+  $('#needG').textContent = low ? `${a} g a day` : `${a}–${b} g a day`;
+  $('#needTxt').textContent = low
+    ? `That’s about ${Math.round(a / 3)} g at each of three meals. Here’s how much of your day each item covers:`
+    : `Spread over three meals, that’s about ${Math.round(a / 3)}–${Math.round(b / 3)} g each. Here’s how much of your low end each item covers:`;
+  $('#cover').innerHTML = COVER.map(([n, g]) => {
+    const pct = Math.min(100, g / a * 100);
+    return `<li><span>${esc(n)} <small>(${g} g)</small></span><span class="tr"><span class="fill" style="width:${pct.toFixed(1)}%"></span></span><span class="v">${Math.round(g / a * 100)}%</span></li>`;
+  }).join('');
 }
 
 /* ---------------- menu ---------------- */
+const td = (l, v) => `<td data-l="${esc(l)}">${v}</td>`;
+const addTable = list => list.map(a => `<tr><td><b>${esc(a.n)}</b>${a.s ? `<small>${esc(a.s)}</small>` : ''}</td><td class="d">${esc(a.d || '')}</td><td>+${money(a.price)}</td></tr>`).join('');
+const TAGS = [['all', 'All 25'], ['fruity', 'Fruity'], ['dessert', 'Dessert'], ['coffee', 'Coffee'], ['pb', 'Peanut butter'], ['nopb', 'No peanuts']];
 
-const TAGS = { fruity: 'Fruity', dessert: 'Dessert', coffee: 'Coffee', pb: 'Peanuts' };
+function card(kind, i, item) {
+  const sub = kind === 'shake'
+    ? (item.star ? `<span class="tag">${esc(item.star)}</span>` : item.t.includes('pb') ? '<small>Contains peanuts</small>' : '')
+    : `<small>${esc(item.f)}</small>`;
+  return `<button type="button" class="fl" data-k="${kind}" data-i="${i}" aria-haspopup="dialog"><span class="ph">${pic(`${kind}:${item.n}`)}</span><b>${esc(item.n)}</b>${sub}</button>`;
+}
 function renderMenu() {
-  $('#shakeSizes').innerHTML = SIZES.map(s => `<div class="size${s.id === 'pw24' ? ' pw' : ''}"><div class="top"><h4>${esc(s.n)}</h4><span class="oz">${s.oz} oz</span></div>
-    <p class="p">${money(s.price)}</p><p class="mac"><b>${s.cal} cal · ${s.p} g protein</b><br>${s.carbs} g carbs, ${s.fiber} g fiber, ${s.fat} g fat${s.extra ? '<br>' + esc(s.extra) : ''}</p></div>`).join('');
+  $('#sizeTable tbody').innerHTML = SIZES.map(s => `<tr>${td('Size', `<b>${esc(s.n)}</b><small>${s.oz} oz${s.extra ? '. ' + esc(s.extra) : ''}</small>`)}${td('Calories', s.cal)}${td('Protein', s.p + ' g')}${td('Carbs', s.carbs + ' g')}${td('Fiber', s.fiber + ' g')}${td('Fat', s.fat + ' g')}${td('Price', money(s.price))}</tr>`).join('');
+  $('#shakeChips').innerHTML = TAGS.map(([k, l]) => `<button type="button" data-chip="${k}" aria-pressed="${k === st.chip}">${l}</button>`).join('');
+  $('#shakeGrid').innerHTML = SHAKES.map((s, i) => card('shake', i, s)).join('');
+  $('#boostTable tbody').innerHTML = addTable(BOOSTS);
 
-  const chips = [['all', 'All 25'], ['fruity', 'Fruity'], ['dessert', 'Dessert & bakery'], ['coffee', 'Coffee'], ['pb', 'Peanut butter'], ['nopb', 'Peanut-free']];
-  $('#shakeChips').innerHTML = chips.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${l}</button>`).join('');
-  $('#shakeGrid').innerHTML = SHAKES.map(s => `<li class="fl" data-tags="${s.t.join(' ')}" data-q="${esc(s.n.toLowerCase())}"><button type="button" data-go="shake" data-v="${esc(s.n)}" aria-label="Build a ${esc(s.n)} shake">
-    ${tile(PH.shake(s.n))}<span class="n">${esc(s.n)}</span>${s.note ? `<span class="d">${esc(s.note)}</span>` : ''}
-    <span class="tg">${s.star ? `<i class="star">${esc(s.star)}</i>` : ''}${s.t.map(t => `<i class="${t === 'pb' ? 'pk' : ''}">${TAGS[t]}</i>`).join('')}</span></button></li>`).join('');
-  $('#shakeBoosts').innerHTML = BOOSTS.map(addRow).join('');
+  $('#levels').innerHTML = LEVELS.map(l => `<div class="lvl"><h4>${esc(l.n)}${l.tag ? ` <span class="tagx">· ${esc(l.tag)}</span>` : ''}</h4>
+    <p class="mg">${l.caf} mg <span>caffeine${l.cal != null ? `, ${l.cal} cal` : ''}</span></p>
+    <div class="meter" aria-hidden="true"><i style="width:${l.caf / 170 * 100}%"></i></div>
+    <p>${esc(l.k)}</p><p class="pz">${l.sizes.map(([oz, p]) => `${oz} oz ${money(p)}`).join(' · ')}</p></div>`).join('');
+  $('#teaGrid').innerHTML = TEAS.map((t, i) => card('tea', i, t)).join('');
+  $('#teaAdds tbody').innerHTML = addTable(TEA_ADDS);
+  $('#combos tbody').innerHTML = COMBOS.map(c => {
+    const s16 = c.tea + 6.47 - c.c16, s24 = c.tea + 8.49 - c.c24;
+    return `<tr><td><b>${esc(c.n)}</b><small>${c.oz} oz tea</small></td><td>${money(c.c16)}<small>Save ${money(s16)}</small></td><td>${money(c.c24)}<small>Save ${money(s24)}</small></td></tr>`;
+  }).join('');
 
-  $('#teaLevels').innerHTML = LEVELS.map(levelCard).join('');
-  $('#teaGrid').innerHTML = TEAS.map(t => `<li class="fl" data-q="${esc((t.n + ' ' + t.f.join(' ')).toLowerCase())}"><button type="button" data-go="tea" data-v="${esc(t.n)}" aria-label="Build a ${esc(t.n)} energy tea">
-    ${tile(PH.tea(t.n))}<span class="n">${esc(t.n)}</span><span class="d">${esc(t.f.join(', '))}</span></button></li>`).join('');
-  $('#teaAdds').innerHTML = TEA_ADDS.map(addRow).join('');
+  $('#pteaGrid').innerHTML = PTEAS.map((t, i) => card('ptea', i, t)).join('');
+  $('#pLevels tbody').innerHTML = PLEVELS.map(l => `<tr>${td('Level', `<b>${esc(l.n)}</b>`)}${td('Caffeine', l.caf + ' mg')}${td('24 oz', money(l.sizes[0]))}${td('32 oz', money(l.sizes[1]))}</tr>`).join('');
+  $('#pteaAdds tbody').innerHTML = addTable(PTEA_ADDS);
 
-  $('#pteaGrid').innerHTML = PTEAS.map(t => `<li class="fl"><button type="button" data-go="ptea" data-v="${esc(t.n)}" aria-label="Build a ${esc(t.n)} protein tea">${tile(PH.ptea(t.n))}<span class="n">${esc(t.n)}</span></button></li>`).join('');
-  $('#pteaLevels').innerHTML = PLEVELS.map(levelCard).join('');
-  $('#pteaAdds').innerHTML = PTEA_ADDS.map(addRow).join('');
+  $('#coffeeImg').innerHTML = pic('coffee', 'Two iced protein coffees in Crush cups');
+  $('#coffeeAdds tbody').innerHTML = addTable(COFFEE_ADDS);
 
-  $('#coffeeArt').innerHTML = tile(PH.coffee());
-  $('#coffeeBases').innerHTML = COFFEE_BASES.map(b => `<li>${esc(b.n)}</li>`).join('');
-  $('#coffeeFlavors').innerHTML = COFFEE_FLAVORS.map(f => `<li>${esc(f)}</li>`).join('');
-  $('#coffeeAdds').innerHTML = COFFEE_ADDS.map(addRow).join('');
+  $('#bake').innerHTML = BAKE.map(b => `<div class="bk"><div class="ph">${pic(b.img, b.alt)}</div>
+    <div class="row"><h4>${esc(b.n)}</h4><span class="pz">${money(b.price)}</span></div>
+    <div class="facts"><div><b>250</b><span>calories</span></div><div><b>25 g</b><span>protein</span></div><div><b>5 g</b><span>fiber</span></div><div><b>18 g</b><span>carbs</span></div><div><b>8 g</b><span>fat</span></div></div>
+    <p class="note">13 g net carbs. Figures are before toppings.</p></div>`).join('');
+  $('#snacks').innerHTML = SNACKS.map(s => `<div class="sn"><div class="ph">${pic(s.img, s.n)}</div><div><h4>${esc(s.n)}</h4><p>${esc(s.d)}</p><p class="pz">${money(s.price)}</p></div></div>`).join('');
+  $('#shots').innerHTML = SHOTS.map(s => `<div class="shot"><div class="row"><h4>${esc(s.n)}</h4><span class="pz">${s.price}</span></div><p>${esc(s.d)}</p></div>`).join('');
 
-  $('#treats').innerHTML = ['donut', 'waffle'].map(k => `<div class="treat ${k}">${img(PH[k]())}
-    <div class="tx"><div><h4>${BAKE[k].n}</h4><p class="mac">250 cal · 25 g protein · 13 g net carbs</p><p class="mac">8 g fat, 5 g fiber, before toppings</p></div>
-    <div class="tr"><p class="p">${money(BAKE[k].price)}</p><button type="button" class="btn" data-go="bakery" data-v="${k}">Build ${k === 'donut' ? 'donuts' : 'a waffle'}</button></div></div></div>`).join('');
-  $('#bakeBases').textContent = BAKE_BASES.join(', ');
-  $('#bakeTops').textContent = TOPS.join(', ');
-  $('#snacks').innerHTML = SNACKS.map(x => `<li class="snack">${tile({ src: `${P}snack-${slug(x.n)}.webp`, w: 168, h: 170, bg: 's', alt: x.n })}<div><b>${esc(x.n)}</b><small>${esc(x.d)}</small></div><span class="pr">${money(x.price)}</span></li>`).join('');
-  $('#immunity').innerHTML = IMMUNITY.map(addRow).join('');
-
-  const caf = [['Cooler', 0], ['Refresher', 85], ['Energizer', 85], ['Power Tea', 170], ['Protein coffee', 80], ['Guarana add-on', 40]];
-  $('#cafList').innerHTML = caf.map(([n, v]) => `<li><span>${n}</span><span class="bar" style="width:${Math.max(2, v / 170 * 100)}%;${v ? '' : 'opacity:.25'}"></span><b>${v} mg</b></li>`).join('');
+  $('#pbList').textContent = SHAKES.filter(s => s.t.includes('pb')).map(s => s.n).join(', ') + '. The Extra PB boost adds peanut butter to any shake.';
 }
-function addRow(a) { return `<li><div><b>${esc(a.n)}</b>${a.d ? `<small>${esc(a.d)}</small>` : ''}</div><span class="pr">${a.price < 1 ? '+$' + a.price.toFixed(2).slice(1) : (a.id ? '+' : '') + money(a.price)}</span></li>`; }
-function levelCard(l) {
-  const col = { 0: '#7fd0f7', 85: '#ff8db0', 170: '#d81e6c' }[l.caf];
-  return `<li class="lv"><h4>${esc(l.n)}</h4><p class="k">${esc(l.k)}</p>
-    <div class="meter" aria-hidden="true"><i style="width:${Math.max(4, l.caf / 170 * 100)}%;background:${col}"></i></div>
-    <p class="cf">${l.caf ? l.caf + ' mg caffeine' : 'No caffeine'}${l.cal != null ? ' · ' + l.cal + ' cal' : ''}</p>
-    <div class="ps">${l.sizes.map(([oz, p]) => `<span>${oz} oz<b>${money(p)}</b></span>`).join('')}</div></li>`;
-}
-
 function filterShakes() {
-  const k = $('#shakeChips [aria-pressed=true]').dataset.k;
   const q = $('#shakeSearch').value.trim().toLowerCase();
   let shown = 0;
-  $$('#shakeGrid .fl').forEach(li => {
-    const tags = li.dataset.tags.split(' ');
-    const okTag = k === 'all' || (k === 'nopb' ? !tags.includes('pb') : tags.includes(k));
-    const ok = okTag && (!q || li.dataset.q.includes(q));
-    li.hidden = !ok; if (ok) shown++;
+  $$('#shakeGrid .fl').forEach(b => {
+    const s = SHAKES[b.dataset.i];
+    const tagOk = st.chip === 'all' || (st.chip === 'nopb' ? !s.t.includes('pb') : s.t.includes(st.chip));
+    const ok = tagOk && (!q || s.n.toLowerCase().includes(q));
+    b.hidden = !ok; if (ok) shown++;
   });
-  $('#shakeEmpty').hidden = shown > 0;
+  $('#shakeCount').textContent = shown === SHAKES.length ? 'Showing all 25 flavors' : `Showing ${shown} of 25 flavors`;
 }
 function filterTeas() {
   const q = $('#teaSearch').value.trim().toLowerCase();
   let shown = 0;
-  $$('#teaGrid .fl').forEach(li => { const ok = !q || li.dataset.q.includes(q); li.hidden = !ok; if (ok) shown++; });
-  $('#teaEmpty').hidden = shown > 0;
-  $('#teaCount').textContent = q ? `${shown} of 20 flavors` : '20 flavors';
-}
-
-function selectTab(btn, focus) {
-  $$('#tabs [role=tab]').forEach(b => {
-    const on = b === btn;
-    b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
-    $('#' + b.getAttribute('aria-controls')).hidden = !on;
+  $$('#teaGrid .fl').forEach(b => {
+    const t = TEAS[b.dataset.i];
+    const ok = !q || (t.n + ' ' + t.f).toLowerCase().includes(q);
+    b.hidden = !ok; if (ok) shown++;
   });
+  $('#teaCount').textContent = shown === TEAS.length ? 'Showing all 20 flavors' : `Showing ${shown} of 20 flavors`;
+}
+function selectTab(btn, focus) {
+  $$('#tabs [role=tab]').forEach(t => {
+    const on = t === btn;
+    t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+    $('#' + t.getAttribute('aria-controls')).hidden = !on;
+  });
+  st.tab = btn.id;
   if (focus) btn.focus();
-  btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 
-/* ---------------- builder ---------------- */
-
-const MODES = [['shake', 'Protein shake'], ['tea', 'Energy tea'], ['ptea', 'Protein tea'], ['coffee', 'Protein coffee'], ['bakery', 'Waffle or donuts']];
-const DEFAULTS = () => ({
-  mode: 'shake',
-  shake: { flavor: 'Banana Bread', size: 'r24', big: false, boosts: [] },
-  tea: { flavor: 'Taste the Rainbow', level: 'energizer', oz: 24, adds: [] },
-  ptea: { flavor: 'Cherry Nerds', level: 'prefresher', oz: 24, adds: [] },
-  coffee: { base: 'Caramel Macchiato', flavors: ['Salted Caramel'], adds: [] },
-  bakery: { item: 'waffle', base: 'Vanilla', tops: ['Strawberries', 'Banana', 'Chocolate Drizzle'], gf: false },
-  order: []
-});
-let st = DEFAULTS();
-const KEY = 'crush-order-v1';
-function save() { try { localStorage.setItem(KEY, JSON.stringify(st.order)); } catch (e) { /* storage may be unavailable */ } }
-
-const sum = (list, ids, f) => list.filter(a => ids.includes(a.id)).reduce((t, a) => t + (a[f] || 0), 0);
-const names = (list, ids) => list.filter(a => ids.includes(a.id)).map(a => a.n);
-
-function compute() {
-  const m = st.mode;
-  if (m === 'shake') {
-    const s = st.shake, z = SIZES.find(x => x.id === s.size), f = SHAKES.find(x => x.n === s.flavor);
-    const big = s.big && z.oz === 24;
-    return {
-      kind: 'shake', title: `${f.n} shake`,
-      lines: [`${z.n}, ${big ? 32 : z.oz} oz`, ...names(BOOSTS, s.boosts)],
-      price: z.price + (big ? 1 : 0) + sum(BOOSTS, s.boosts, 'price'),
-      cal: z.cal + sum(BOOSTS, s.boosts, 'cal'), p: z.p + sum(BOOSTS, s.boosts, 'p'), caf: sum(BOOSTS, s.boosts, 'caf'),
-      note: big ? 'Nutrition shown for the 24 oz cup.' : (f.note || 'Every shake has 24 vitamins and minerals.'),
-      art: PH.shake(f.n)
-    };
-  }
-  if (m === 'tea' || m === 'ptea') {
-    const s = st[m], levels = m === 'tea' ? LEVELS : PLEVELS, adds = m === 'tea' ? TEA_ADDS : PTEA_ADDS;
-    const l = levels.find(x => x.id === s.level), size = l.sizes.find(x => x[0] === s.oz) || l.sizes[0];
-    const f = (m === 'tea' ? TEAS : PTEAS).find(x => x.n === s.flavor);
-    const baseCal = m === 'tea' ? l.cal : 70;
-    return {
-      kind: 'tea', title: `${f.n} ${l.n}`,
-      lines: [`${size[0]} oz`, ...names(adds, s.adds)],
-      price: size[1] + sum(adds, s.adds, 'price'),
-      cal: baseCal == null ? null : baseCal + sum(adds, s.adds, 'cal'),
-      p: (m === 'ptea' ? 15 : 0) + sum(adds, s.adds, 'p'),
-      caf: l.caf + sum(adds, s.adds, 'caf'),
-      note: m === 'ptea' ? 'Protein teas: 3 g carbs and 0 g sugar.' : (baseCal == null ? 'The Cooler is caffeine-free with sugar-free stevia flavors.' : 'Sugar-free stevia flavors.'),
-      art: m === 'tea' ? PH.tea(f.n) : PH.ptea(f.n)
-    };
-  }
-  if (m === 'coffee') {
-    const s = st.coffee, b = COFFEE_BASES.find(x => x.n === s.base);
-    const extra = Math.max(0, s.flavors.length - 2);
-    return {
-      kind: 'coffee', title: `${b.n} protein coffee`,
-      lines: [s.flavors.length ? s.flavors.join(' + ') : 'No added flavor', ...names(COFFEE_ADDS, s.adds)],
-      price: 7.39 + extra * 0.5 + sum(COFFEE_ADDS, s.adds, 'price'),
-      cal: 100 + sum(COFFEE_ADDS, s.adds, 'cal'), p: 15 + sum(COFFEE_ADDS, s.adds, 'p'), caf: 80 + sum(COFFEE_ADDS, s.adds, 'caf'),
-      note: extra ? `${extra} extra flavor${extra > 1 ? 's' : ''} at $0.50 each.` : '2 flavors included. 0 g sugar.',
-      art: PH.coffee()
-    };
-  }
-  const s = st.bakery, it = BAKE[s.item];
-  const extra = Math.max(0, s.tops.length - 3);
-  return {
-    kind: 'bakery', title: `${s.base} ${it.n.toLowerCase()}`,
-    lines: [s.tops.length ? s.tops.join(', ') : 'No toppings', ...(s.gf ? ['Gluten-free'] : [])],
-    price: it.price + extra * 0.5, cal: 250, p: 25, caf: 0,
-    note: (extra ? `${extra} extra topping${extra > 1 ? 's' : ''} at $0.50 each. ` : '3 toppings included. ') + 'Macros before toppings.',
-    art: PH[s.item]()
-  };
-}
-
-const opt = (type, name, val, label, checked, small, pic) => {
-  const id = `b-${name}-${slug(val)}`;
-  return `<label class="opt"><input type="${type}" name="${name}" id="${id}" value="${esc(val)}"${checked ? ' checked' : ''}><span>${pic ? thumb(pic) : ''}<em>${esc(label)}${small ? `<small>${esc(small)}</small>` : ''}</em></span></label>`;
-};
-const grp = (title, help, body, cls = '') => `<div class="grp"><h3>${title}</h3>${help ? `<p class="gh">${help}</p>` : ''}<div class="opts ${cls}">${body}</div></div>`;
-
-function renderControls() {
-  const m = st.mode;
-  $('#modes').innerHTML = MODES.map(([k, l]) => `<button type="button" role="radio" data-mode="${k}" id="mode-${k}" aria-checked="${k === m}" tabindex="${k === m ? 0 : -1}">${l}</button>`).join('');
-  let h = '';
-  if (m === 'shake') {
-    const s = st.shake, z = SIZES.find(x => x.id === s.size);
-    h += grp('Flavor', '25 flavors. All can be made gluten-free except Cookies &amp; Cream.', SHAKES.map(f => opt('radio', 'flavor', f.n, f.n, f.n === s.flavor, '', PH.shake(f.n))).join(''), 'pics');
-    h += grp('Size', '', SIZES.map(x => opt('radio', 'size', x.id, `${x.n} · ${money(x.price)}`, x.id === s.size, `${x.oz} oz · ${x.cal} cal · ${x.p} g protein`)).join(''));
-    if (z.oz === 24) h += grp('Go bigger', '', opt('checkbox', 'big', '32', 'Upgrade to 32 oz · +$1.00', s.big));
-    h += grp('Boost it', 'Optional.', BOOSTS.map(b => opt('checkbox', 'boost', b.id, `${b.n} · +${money(b.price)}`, s.boosts.includes(b.id), b.d)).join(''));
-  } else if (m === 'tea' || m === 'ptea') {
-    const s = st[m], levels = m === 'tea' ? LEVELS : PLEVELS, adds = m === 'tea' ? TEA_ADDS : PTEA_ADDS, l = levels.find(x => x.id === s.level);
-    const fl = m === 'tea' ? TEAS : PTEAS;
-    h += grp('Flavor', m === 'tea' ? '20 flavors, all sugar-free.' : '5 protein tea flavors.', fl.map(f => opt('radio', 'flavor', f.n, f.n, f.n === s.flavor, m === 'tea' ? f.f.join(', ') : '', m === 'tea' ? PH.tea(f.n) : PH.ptea(f.n))).join(''), 'pics');
-    h += grp('Energy level', '', levels.map(x => opt('radio', 'level', x.id, x.n, x.id === s.level, x.caf ? `${x.caf} mg caffeine` : 'No caffeine')).join(''));
-    h += grp('Size', '', l.sizes.map(([oz, p]) => opt('radio', 'oz', String(oz), `${oz} oz · ${money(p)}`, oz === s.oz)).join(''));
-    h += grp('Add-ons', 'Optional.', adds.map(a => opt('checkbox', 'add', a.id, `${a.n} · +${money(a.price)}`, s.adds.includes(a.id), a.d)).join(''));
-    h += `<p class="hint">Getting a protein shake too? Pair them as a combo and save up to $2.28. <a href="#combos">See combos</a></p>`;
-  } else if (m === 'coffee') {
-    const s = st.coffee;
-    h += grp('Base', '', COFFEE_BASES.map(b => opt('radio', 'base', b.n, b.n, b.n === s.base)).join(''));
-    h += grp('Flavors', 'Up to 2 included. Each extra flavor is $0.50.', COFFEE_FLAVORS.map(f => opt('checkbox', 'cflavor', f, f, s.flavors.includes(f))).join(''));
-    h += grp('Add-ons', 'Optional.', COFFEE_ADDS.map(a => opt('checkbox', 'add', a.id, `${a.n} · +${money(a.price)}`, s.adds.includes(a.id), a.d)).join(''));
+/* ---------------- detail dialog ---------------- */
+const dlg = $('#dlg');
+function openDetail(kind, i) {
+  const it = kind === 'shake' ? SHAKES[i] : kind === 'tea' ? TEAS[i] : PTEAS[i];
+  let table = '', good = [], extra = '';
+  if (kind === 'shake') {
+    table = `<table><thead><tr><th>Size</th><th>Calories</th><th>Protein</th><th>Price</th></tr></thead><tbody>${SIZES.map(s => `<tr><td>${esc(s.n)} <small>${s.oz} oz</small></td><td>${s.cal}</td><td>${s.p} g</td><td>${money(s.price)}</td></tr>`).join('')}</tbody></table>`;
+    extra = [it.star && `<p class="flav"><b>${esc(it.star)}.</b> ${esc(it.note || '')}</p>`, !it.star && it.note && `<p class="flav">${esc(it.note)}</p>`, it.t.includes('pb') && '<p class="flav">Contains peanuts.</p>'].filter(Boolean).join('');
+    good = ['muscle', 'full', 'gut'].concat(it.t.includes('dessert') ? ['sweet'] : []);
+  } else if (kind === 'tea') {
+    extra = `<p class="flav">${esc(it.f)}</p>`;
+    table = `<table><thead><tr><th>Level</th><th>Caffeine</th><th>Price</th></tr></thead><tbody>${LEVELS.map(l => `<tr><td>${esc(l.n)}</td><td>${l.caf} mg</td><td>${l.sizes.map(([oz, p]) => `${oz} oz ${money(p)}`).join('<br>')}</td></tr>`).join('')}</tbody></table>`;
+    good = ['energy', 'hydrate', 'kids'];
   } else {
-    const s = st.bakery;
-    h += grp('Pick one', '250 calories and 25 g protein before toppings.', Object.entries(BAKE).map(([k, v]) => opt('radio', 'item', k, `${v.n} · ${money(v.price)}`, k === s.item)).join(''));
-    h += grp('Base', '', BAKE_BASES.map(n => opt('radio', 'bbase', n, n, n === s.base)).join(''));
-    h += grp('Toppings', '3 included. Each extra topping is $0.50.', TOPS.map(t => opt('checkbox', 'top', t, t, s.tops.includes(t))).join(''));
-    h += grp('Gluten-free', '', opt('checkbox', 'gf', 'gf', 'Make it gluten-free', s.gf));
-    h += `<p class="hint">Add any tea to your order and this is $1.50 off at the counter.</p>`;
+    extra = `<p class="flav">${esc(it.f)}</p><p class="flav">70 calories, 15 g protein, 3 g carbs, 0 g sugar.</p>`;
+    table = `<table><thead><tr><th>Level</th><th>Caffeine</th><th>24 oz</th><th>32 oz</th></tr></thead><tbody>${PLEVELS.map(l => `<tr><td>${esc(l.n)}</td><td>${l.caf} mg</td><td>${money(l.sizes[0])}</td><td>${money(l.sizes[1])}</td></tr>`).join('')}</tbody></table>`;
+    good = ['full', 'energy', 'kids'];
   }
-  const had = document.activeElement && document.activeElement.id;
-  $('#controls').innerHTML = h;
-  if (had && had.startsWith('b-')) { const el = document.getElementById(had); if (el) el.focus({ preventScroll: true }); }
+  $('#dlgBody').innerHTML = `<div class="dl"><div class="ph">${pic(`${kind}:${it.n}`)}</div><div class="bd">
+    <h2 id="dlgTitle">${esc(it.n)}</h2><p class="kind">${kind === 'shake' ? 'Protein shake' : kind === 'tea' ? 'Energy tea' : 'Protein tea'}</p>${extra}
+    <h4>${kind === 'shake' ? 'Sizes' : 'Energy levels'}</h4><div class="scroll">${table}</div>
+    <h4>Good for</h4><ul class="good">${good.map(id => `<li><button type="button" data-goal="${id}">${esc(GOALS.find(g => g.id === id).n)}</button></li>`).join('')}</ul></div></div>`;
+  dlg.showModal();
 }
 
-function renderPreview() {
-  const r = compute();
-  const art = $('#pvArt');
-  art.className = 'pv-art ph ' + r.art.bg + (r.kind === 'bakery' ? ' wide' : '');
-  if (art.dataset.src !== r.art.src) { art.innerHTML = img(r.art, false); art.dataset.src = r.art.src; }
-  $('#pvTitle').textContent = r.title;
-  $('#pvLines').textContent = r.lines.join(' · ');
-  const tiles = [['Calories', r.cal == null ? '—' : String(Math.round(r.cal))], ['Protein', (r.p ? +r.p.toFixed(1) : 0) + ' g'], ['Caffeine', r.caf + ' mg']];
-  $('#pvMacros').innerHTML = tiles.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
-  $('#pvNote').textContent = r.note;
-  $('#pvPrice').textContent = money(r.price);
-}
-
-function onControl(e) {
-  const t = e.target; if (!t.name) return;
-  const m = st.mode, s = st[m];
-  const toggle = (arr, v) => t.checked ? (arr.includes(v) ? arr : [...arr, v]) : arr.filter(x => x !== v);
-  if (t.name === 'flavor') s.flavor = t.value;
-  if (t.name === 'size') { s.size = t.value; if (!SIZES.find(x => x.id === t.value && x.oz === 24)) s.big = false; }
-  if (t.name === 'big') s.big = t.checked;
-  if (t.name === 'boost') s.boosts = toggle(s.boosts, t.value);
-  if (t.name === 'level') { s.level = t.value; const l = (m === 'tea' ? LEVELS : PLEVELS).find(x => x.id === t.value); if (!l.sizes.some(x => x[0] === s.oz)) s.oz = l.sizes[0][0]; }
-  if (t.name === 'oz') s.oz = +t.value;
-  if (t.name === 'add') s.adds = toggle(s.adds, t.value);
-  if (t.name === 'base') s.base = t.value;
-  if (t.name === 'cflavor') s.flavors = toggle(s.flavors, t.value);
-  if (t.name === 'item') s.item = t.value;
-  if (t.name === 'bbase') s.base = t.value;
-  if (t.name === 'top') s.tops = toggle(s.tops, t.value);
-  if (t.name === 'gf') s.gf = t.checked;
-  if (['size', 'level'].includes(t.name)) renderControls();
-  renderPreview();
-}
-
-function setMode(mode, focus) {
-  st.mode = mode;
-  renderControls(); renderPreview();
-  if (focus) $('#mode-' + mode).focus();
-}
-
-function goBuild(mode, v) {
-  if (mode === 'shake' && v) st.shake.flavor = v;
-  if (mode === 'tea' && v) st.tea.flavor = v;
-  if (mode === 'ptea' && v) st.ptea.flavor = v;
-  if (mode === 'bakery' && v) st.bakery.item = v;
-  setMode(mode);
-  $('#build').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-}
-
-/* order */
-function orderTotal() { return st.order.reduce((t, i) => t + i.price, 0); }
-function orderHint() {
-  const k = st.order.map(i => i.kind);
-  const tea = k.includes('tea'), shake = k.includes('shake'), bake = k.includes('bakery');
-  if (tea && bake) return 'Waffles and donuts are $1.50 off with a tea. Combo savings come off at the counter.';
-  if (tea && shake) return 'A tea and a shake can ring up as a combo for less. Ask at the counter.';
-  return '';
-}
-function orderText() {
-  return ['Crush Nutrition order', ...st.order.map(i => `- ${i.title} (${i.lines.join(', ')}): ${money(i.price)}`), `Total before tax: ${money(orderTotal())}`].join('\n');
-}
-function renderOrder() {
-  const n = st.order.length;
-  $('#orderList').innerHTML = st.order.map((i, x) => `<li><div class="oi"><b>${esc(i.title)}</b><small>${esc(i.lines.join(' · '))}</small></div><span class="op">${money(i.price)}</span><button type="button" class="x" data-rm="${x}" aria-label="Remove ${esc(i.title)}">×</button></li>`).join('');
-  $('#orderEmpty').hidden = n > 0;
-  $('#orderFoot').hidden = n === 0;
-  $('#clearBtn').hidden = n === 0;
-  $('#orderTotal').textContent = money(orderTotal());
-  $('#orderHint').textContent = orderHint();
-  $('#mobileOrder').hidden = n === 0;
-  $('#moText').textContent = `${n} item${n > 1 ? 's' : ''} · ${money(orderTotal())}`;
-}
-function addToOrder() {
-  const r = compute();
-  st.order.push({ kind: r.kind, title: r.title, lines: r.lines, price: Math.round(r.price * 100) / 100 });
-  save(); renderOrder();
-  const b = $('#addBtn'); b.textContent = 'Added ✓';
-  clearTimeout(addToOrder.t); addToOrder.t = setTimeout(() => { b.textContent = 'Add to my order'; }, 1400);
-}
-
-let lastFocus = null;
-function openSheet() {
-  lastFocus = document.activeElement;
-  $('#sheetList').innerHTML = st.order.map(i => `<li><div><b>${esc(i.title)}</b><small>${esc(i.lines.join(' · '))}</small></div><span class="sp">${money(i.price)}</span></li>`).join('');
-  $('#sheetTotal').textContent = money(orderTotal());
-  $('#sheetHint').textContent = orderHint();
-  $('#copied').textContent = '';
-  $('#sheet').hidden = false;
-  document.body.style.overflow = 'hidden';
-  $('#sheetClose').focus();
-}
-function closeSheet() {
-  $('#sheet').hidden = true;
-  document.body.style.overflow = '';
-  if (lastFocus) lastFocus.focus();
-}
-async function copyOrder(out) {
-  try { await navigator.clipboard.writeText(orderText()); if (out) out.textContent = 'Copied. Paste it in a text or note.'; }
-  catch (e) { if (out) out.textContent = 'Copy isn’t available here. Show this screen at the counter instead.'; }
-}
-
-/* ---------------- combos ---------------- */
-
-const COMBOS = [
-  { n: 'Cooler', oz: 16, tea: 3.65, c16: 8.39, c24: 10.14, pic: 'Otter Pop', sh: 'Funfetti' },
-  { n: 'Refresher', oz: 16, tea: 5.49, c16: 10.23, c24: 11.98, pic: 'Strawberry Blast', sh: 'Banana Bread' },
-  { n: 'Energizer', oz: 24, tea: 7.37, c16: 12.25, c24: 13.78, pic: 'Orange Crush', sh: 'Java Chip' },
-  { n: 'Power Tea', oz: 24, tea: 8.28, c16: 13.39, c24: 14.49, pic: 'Bahama Mama', sh: 'Strawberry Banana' }
-];
-let comboSize = 24;
-function renderCombos() {
-  const shake = comboSize === 16 ? 6.47 : 8.49;
-  const max = Math.max(...COMBOS.map(c => c.tea + shake));
-  $('#comboList').innerHTML = COMBOS.map(c => {
-    const combo = comboSize === 16 ? c.c16 : c.c24, sep = c.tea + shake;
-    return `<li class="combo"><div class="pair">${tile(PH.tea(c.pic))}<span class="plus">+</span>${tile(PH.shake(c.sh))}
-      <div><h3>${c.n}</h3><p class="what">${c.oz} oz ${c.n} + ${comboSize} oz shake</p></div></div>
-      <div class="cmp"><div><span>Separately</span><span class="bar" style="width:${(sep / max * 100).toFixed(1)}%"></span><b>${money(sep)}</b></div>
-      <div><span>As a combo</span><span class="bar c" style="width:${(combo / max * 100).toFixed(1)}%"></span><b>${money(combo)}</b></div></div>
-      <div class="save"><small>You save</small><b>${money(sep - combo)}</b></div></li>`;
-  }).join('');
-}
-
-/* ---------------- boot ---------------- */
-
-function start(data) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
-    if (Array.isArray(saved)) st.order = saved.filter(i => i && typeof i.title === 'string' && typeof i.price === 'number' && Array.isArray(i.lines));
-  } catch (e) { /* ignore */ }
-  if (data && data.st && typeof data.st === 'object') {
-    const d = DEFAULTS();
-    for (const k of Object.keys(d)) if (data.st[k] != null) st[k] = data.st[k];
-  }
-  if (data && data.heroSel != null) heroSel = data.heroSel;
-  renderHero(); renderMarquee(); renderBars(); renderMenu(); renderCombos();
-  renderControls(); renderPreview(); renderOrder();
-  window.claude?.hot?.snapshot?.(() => ({ st, heroSel }));
-}
-
-// events
+/* ---------------- events ---------------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('button, a'); if (!t) return;
-  if (t.matches('.wt')) pickHero(+t.id.slice(2));
-  else if (t.id === 'heroGo') {
-    const g = HERO[heroSel].go;
-    goBuild(g.mode, g.flavor);
-  }
-  else if (t.dataset.go) goBuild(t.dataset.go, t.dataset.v);
-  else if (t.dataset.mode) setMode(t.dataset.mode);
-  else if (t.dataset.m) { mathMode = t.dataset.m; $$('[data-m]').forEach(b => b.setAttribute('aria-checked', b === t)); renderBars(); }
-  else if (t.dataset.s) { comboSize = +t.dataset.s; $$('[data-s]').forEach(b => b.setAttribute('aria-checked', b === t)); renderCombos(); }
-  else if (t.dataset.k) { $$('#shakeChips button').forEach(b => b.setAttribute('aria-pressed', b === t)); filterShakes(); }
-  else if (t.getAttribute('role') === 'tab' && t.closest('#tabs')) selectTab(t);
-  else if (t.dataset.rm != null) { st.order.splice(+t.dataset.rm, 1); save(); renderOrder(); }
-  else if (t.id === 'addBtn') addToOrder();
-  else if (t.id === 'clearBtn') { st.order = []; save(); renderOrder(); }
-  else if (t.id === 'showBtn' || t.id === 'moShow') openSheet();
-  else if (t.id === 'copyBtn') copyOrder(null).then(() => { const b = $('#copyBtn'); b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy order'; }, 1400); });
-  else if (t.id === 'sheetCopy') copyOrder($('#copied'));
-  else if (t.id === 'sheetClose' || t.id === 'sheetDone') closeSheet();
-  else if (t.id === 'burger') {
-    const open = t.getAttribute('aria-expanded') !== 'true';
-    t.setAttribute('aria-expanded', open); t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    $('#links').classList.toggle('open', open);
-  }
-  else if (t.closest('#links')) { $('#links').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false'); $('#burger').setAttribute('aria-label', 'Open menu'); }
-});
-$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#sheet').hidden) closeSheet();
-  const arrow = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-  if (!arrow) return;
   const t = e.target;
-  if (t.closest && t.closest('#tabs') && t.getAttribute('role') === 'tab') {
-    const tabs = $$('#tabs [role=tab]'); e.preventDefault();
-    selectTab(tabs[(tabs.indexOf(t) + arrow + tabs.length) % tabs.length], true);
-  } else if (t.matches && t.matches('.wt')) {
-    e.preventDefault(); pickHero(heroSel + arrow); $('#hc' + heroSel).focus();
-  } else if (t.dataset && t.dataset.mode) {
-    e.preventDefault(); const i = MODES.findIndex(([k]) => k === st.mode);
-    setMode(MODES[(i + arrow + MODES.length) % MODES.length][0], true);
+  const g = t.closest('#glist [role=tab]');
+  if (g) return pickGoal(g.id.slice(2));
+  const tab = t.closest('#tabs [role=tab]');
+  if (tab) return selectTab(tab);
+  const chip = t.closest('#shakeChips button');
+  if (chip) {
+    st.chip = chip.dataset.chip;
+    $$('#shakeChips button').forEach(b => b.setAttribute('aria-pressed', b === chip));
+    return filterShakes();
+  }
+  const fl = t.closest('.fl');
+  if (fl) return openDetail(fl.dataset.k, +fl.dataset.i);
+  const gb = t.closest('#dlg [data-goal]');
+  if (gb) { dlg.close(); pickGoal(gb.dataset.goal); $('#goals').scrollIntoView(); return; }
+  if (t.id === 'dlgClose' || t === dlg) return dlg.close();
+  if (t.closest('#burger')) {
+    const open = $('#links').classList.toggle('open');
+    $('#burger').setAttribute('aria-expanded', open);
+    return;
+  }
+  if (t.closest('#links a')) { $('#links').classList.remove('open'); $('#burger').setAttribute('aria-expanded', false); }
+});
+function arrows(list, cur, e, vertical) {
+  const keys = vertical ? ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'] : ['ArrowLeft', 'ArrowRight'];
+  if (!keys.includes(e.key) && e.key !== 'Home' && e.key !== 'End') return null;
+  e.preventDefault();
+  const i = list.indexOf(cur), n = list.length;
+  if (e.key === 'Home') return list[0];
+  if (e.key === 'End') return list[n - 1];
+  return list[(i + (/Down|Right/.test(e.key) ? 1 : -1) + n) % n];
+}
+document.addEventListener('keydown', e => {
+  if (e.target.closest('#glist [role=tab]')) {
+    const next = arrows($$('#glist [role=tab]'), e.target, e, true);
+    if (next) pickGoal(next.id.slice(2), true);
+  } else if (e.target.closest('#tabs [role=tab]')) {
+    const next = arrows($$('#tabs [role=tab]'), e.target, e, false);
+    if (next) selectTab(next, true);
   }
 });
-$('#controls').addEventListener('change', onControl);
 $('#shakeSearch').addEventListener('input', filterShakes);
 $('#teaSearch').addEventListener('input', filterTeas);
-
+$('#calc').addEventListener('input', () => { calc(); window.claude?.hot?.snapshot?.(snap); });
+$('#calc').addEventListener('submit', e => e.preventDefault());
 addEventListener('claude:export', e => {
-  e.detail?.setRows?.('#shakeGrid', SHAKES.map(s => ({ Shake: s.n, Type: s.t.map(t => TAGS[t]).join(', '), Note: s.note || '', 'Regular 24 oz': '$8.49' })));
-  e.detail?.setRows?.('#teaGrid', TEAS.map(t => ({ 'Energy tea': t.n, Flavors: t.f.join(', ') })));
+  e.detail.setRows('#shakeGrid', SHAKES.map(s => ({ Shake: s.n, Notes: [s.star, s.note, s.t.includes('pb') ? 'Contains peanuts' : ''].filter(Boolean).join(' ') })));
+  e.detail.setRows('#teaGrid', TEAS.map(t => ({ 'Energy tea': t.n, Flavors: t.f })));
 });
 
-if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data ?? {});
+/* ---------------- start ---------------- */
+function start(data) {
+  data = data || {};
+  if (data.goal && GOALS.some(g => g.id === data.goal)) st.goal = data.goal;
+  if (data.chip) st.chip = data.chip;
+  if (data.wt) $('#wt').value = data.wt;
+  if (data.act === 'low') $('#act-low').checked = true;
+  renderPictures(); renderGoals(); renderCharts(); renderMenu();
+  filterShakes(); filterTeas(); calc();
+  const tab = data.tab && $('#' + data.tab);
+  if (tab) selectTab(tab);
+  window.claude?.hot?.snapshot?.(snap);
+}
+if (window.claude?.hot?.ready) window.claude.hot.ready(start);
+else start(window.claude?.hot?.data);
 }
