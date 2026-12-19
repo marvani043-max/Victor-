@@ -4,20 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top Notch Details | Mobile Car Detailing in Reno &amp; Sparks, NV</title>
-<meta name="claude:search" content="A website for a mobile car detailing business in Reno and Sparks, Nevada: services, a gallery of detailed cars, verified customer reviews, booking steps, hours and a quote builder that writes a text message to the detailer. Graphite and white bands with a red accent, wide expanded headings and real job photos. A local service business landing page.">
-<meta name="description" content="Mobile car detailing at your home in Reno, Sparks and nearby. Washes, interiors and carpets, wax and headlight polishing for cars, trucks, SUVs, motorcycles, boats and planes. 5.0 on Google. Call or text (775) 400-3388.">
+<meta name="claude:search" content="A website for a mobile car detailing business in Reno and Sparks, Nevada, with separate parts for luxury and exotic cars, everyday cars, trucks and SUVs, and bikes, boats and planes. Visitors spin a 3D car in 360 degrees, tap hotspots, compare a before and after finish, read verified reviews and build a quote as a text message. Dark cinematic design with full-screen car photography and a red accent.">
+<meta name="description" content="Mobile car detailing at your home in Reno, Sparks and nearby. Exotic and luxury cars, daily drivers, trucks, SUVs, motorcycles, boats and planes. 5.0 on Google. Call or text (775) 400-3388.">
 <!-- Concept preview: remove this robots line when the site goes live on the client's domain -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111315">
+<meta name="theme-color" content="#0a0b0d">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Top Notch Details: mobile car detailing in Reno &amp; Sparks">
-<meta property="og:description" content="Washes, interiors, wax and headlight polishing at your home. Open 7 days, 9 AM to 5 PM. Call or text (775) 400-3388.">
+<meta property="og:title" content="Top Notch Details: mobile detailing in Reno &amp; Sparks">
+<meta property="og:description" content="Exotics, daily drivers, trucks, bikes, boats and planes, detailed where they're parked. Open 7 days, 9 AM to 5 PM.">
 <meta property="og:image" content="images/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
-<link rel="preload" as="image" href="images/urus-1400.webp" imagesrcset="images/urus-720.webp 720w, images/urus-1400.webp 1400w" imagesizes="(max-width: 860px) 100vw, 46vw" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap">
+<link rel="preload" as="image" href="images/urus-wide-1800.webp" imagesrcset="images/urus-wide-1100.webp 1100w, images/urus-wide-1800.webp 1660w" imagesizes="100vw" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/urus-720.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,841 +46,510 @@
   ]
 }
 </script>
-<style>
-:root{
-  color-scheme:light dark;
-  --paper:light-dark(#ffffff,#141618);
-  --soft:light-dark(#f2f3f4,#1b1e21);
-  --ink:light-dark(#111315,#eef0f2);
-  --muted:light-dark(#575e66,#a6acb3);
-  --line:light-dark(#e1e3e6,#2b2f34);
-  --g:light-dark(#111315,#0a0b0c);
-  --g2:light-dark(#1b1e21,#15171a);
-  --gl:#2e3237;
-  --on:#f3f4f5;
-  --onm:#abb1b7;
-  --red:#e0251b;
-  --redh:#c21c13;
-  --redt:light-dark(#c9201a,#ff6257);
-  --band:light-dark(#d8231a,#a8170f);
-  --r:6px;
-  --head:"Archivo","Arial Narrow",Arial,sans-serif;
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Archivo",Arial,sans-serif;overflow-x:clip}
-img{max-width:100%;height:auto;display:block}
-a{color:inherit}
-h1,h2,h3{font-family:var(--head);font-stretch:118%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
-h1{font-size:clamp(34px,4.6vw,52px)}
-h2{font-size:clamp(28px,3.4vw,42px)}
-h3{font-size:19px;font-stretch:112%;line-height:1.2}
-p{margin:0}
-.wrap{max-width:1240px;margin-inline:auto}
-.band{padding-block:clamp(56px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.dark{background:var(--g);color:var(--on)}
-.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:var(--r);font:700 16px/1 var(--head);font-stretch:108%;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.red{background:var(--red);color:#fff}
-.btn.red:hover{background:var(--redh)}
-.btn.ghost{border-color:currentColor;background:transparent;color:inherit}
-.btn.ghost:hover{background:var(--on);color:var(--g);border-color:var(--on)}
-.btn.line{border-color:var(--line);background:var(--paper);color:var(--ink)}
-.btn.line:hover{border-color:var(--ink)}
-.btn:active{transform:translateY(1px)}
-
-/* Concept bar */
-.concept{background:#000;color:#c9cdd1;font-size:13px;text-align:center;padding:7px 16px;line-height:1.4}
-.concept b{color:#fff;font-weight:600}
-@media (max-width:600px){.concept .cx{display:none}.proof .dot{display:none}.proof{gap:6px 14px}}
-
-/* Header */
-header{position:sticky;top:0;z-index:30;background:var(--g);color:var(--on);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
-header.up{border-bottom-color:var(--gl);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.bar{display:flex;align-items:center;gap:20px;min-height:68px;padding-inline:max(5vw,16px)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;flex:none}
-.mark{width:30px;height:30px;flex:none}
-.word{font:800 18px/1 var(--head);font-stretch:122%;letter-spacing:-.01em}
-.word span{font-weight:500;color:var(--onm)}
-nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
-nav a{display:block;padding:10px 12px;text-decoration:none;font-size:15px;color:var(--onm);border-radius:4px;transition:color .2s}
-nav a:hover,nav a.on{color:var(--on)}
-nav a.on{box-shadow:inset 0 -2px 0 var(--red)}
-.hcall{font-weight:600;text-decoration:none;white-space:nowrap;font-size:15px}
-.hcall:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
-.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
-.menu{display:none;width:44px;height:44px;border:1px solid var(--gl);background:transparent;color:var(--on);border-radius:var(--r);cursor:pointer;align-items:center;justify-content:center}
-.menu svg{width:22px;height:22px}
-@media (max-width:1020px){.hcall{display:none}}
-@media (max-width:860px){
-  .menu{display:inline-flex}
-  .bar .btn{display:none}
-  nav{position:absolute;left:0;right:0;top:100%;background:var(--g);border-top:1px solid var(--gl);border-bottom:1px solid var(--gl);display:none;padding:8px max(5vw,16px) 18px}
-  nav.open{display:block}
-  nav ul{flex-direction:column}
-  nav a{padding:14px 4px;font-size:17px;border-bottom:1px solid var(--gl);border-radius:0}
-  nav a.on{box-shadow:none;color:var(--on)}
-}
-
-/* Hero */
-.hero{padding-top:clamp(36px,5vw,72px);padding-bottom:0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(28px,5vw,72px);align-items:center}
-.where{display:inline-flex;align-items:center;gap:10px;color:var(--onm);font-size:15px;margin-bottom:22px}
-.where i{width:8px;height:8px;border-radius:50%;background:var(--red);flex:none}
-.hero h1{max-width:13ch}
-.lede{font-size:18px;color:#d3d7db;max-width:52ch;margin-top:22px}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.proof{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:28px;color:var(--onm);font-size:15px}
-.proof a{color:var(--on);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-.proof a:hover{text-decoration:underline;text-underline-offset:4px}
-.stars{color:#ffb21e;letter-spacing:2px;font-size:15px}
-.proof b{color:var(--on);font-size:17px}
-.dot{width:4px;height:4px;border-radius:50%;background:var(--gl)}
-.pic{position:relative;margin:0;align-self:stretch;min-height:420px}
-.pic .main{position:relative;height:min(80vh,720px);border-radius:var(--r);overflow:hidden;background:#222}
-.pic .main img{width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-@media (prefers-reduced-motion:no-preference){.pic .main img{animation:settle 1.6s cubic-bezier(.2,.7,.2,1) both}}
-@keyframes settle{from{transform:scale(1.07)}to{transform:none}}
-.pic .inset{position:absolute;left:-14%;bottom:-36px;width:38%;border:6px solid var(--g);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.35)}
-.pic .inset img{aspect-ratio:4/5;object-fit:cover;object-position:50% 70%;width:100%}
-.pic figcaption{position:absolute;right:14px;bottom:14px;background:rgba(10,11,12,.78);backdrop-filter:blur(6px);color:var(--on);font-size:13px;padding:7px 12px;border-radius:4px}
-.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--gl)}
-.perks div{padding:26px 28px 34px 0}
-.perks div+div{padding-left:28px;border-left:1px solid var(--gl)}
-.perks h3{font-size:18px;margin-bottom:8px}
-.perks p{color:var(--onm);font-size:15.5px;max-width:34ch}
-@media (max-width:860px){
-  .hgrid{grid-template-columns:minmax(0,1fr)}
-  .pic{order:-1;min-height:0}
-  .pic .main{height:auto;aspect-ratio:4/3.4}
-  .pic .inset{display:none}
-  .hero h1{max-width:none}
-  .perks{grid-template-columns:minmax(0,1fr)}
-  .perks div,.perks div+div{padding:20px 0;border-left:0;border-bottom:1px solid var(--gl)}
-  .perks div:last-child{border-bottom:0}
-}
-
-/* Section heads */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 64px;align-items:end;margin-bottom:clamp(32px,4vw,56px)}
-.head p{color:var(--muted);font-size:17px;max-width:52ch}
-.dark .head p{color:var(--onm)}
-@media (max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
-
-/* Services */
-.svc{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:start}
-.svpic{position:sticky;top:100px;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--soft)}
-.svpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease}
-.svpic img.on{opacity:1}
-.svpic figcaption{position:absolute;left:14px;bottom:14px;background:rgba(10,11,12,.78);color:#f3f4f5;font-size:13px;padding:7px 12px;border-radius:4px}
-.rows{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;padding:26px 0 28px;border-bottom:1px solid var(--line);transition:background .25s}
-.row h3{font-size:clamp(20px,2vw,24px);display:flex;align-items:center;gap:12px}
-.row h3 i{width:10px;height:10px;border-radius:2px;background:var(--line);transition:background .25s;flex:none}
-.row.on h3 i{background:var(--red)}
-.row p{grid-column:1/-1;color:var(--muted);max-width:60ch}
-.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:2px 0 0;padding:0}
-.tags li{font-size:13.5px;padding:5px 11px;border-radius:30px;background:var(--soft);color:var(--ink)}
-.row blockquote{grid-column:1/-1;margin:6px 0 0;padding-left:16px;border-left:2px solid var(--red);font-size:15.5px;color:var(--ink)}
-.row blockquote span{color:var(--muted);white-space:nowrap}
-.add{align-self:start;min-height:44px;padding:0 16px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font:600 14.5px/1 "Archivo",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px;white-space:nowrap;transition:border-color .2s,background .2s,color .2s}
-.add:hover{border-color:var(--ink)}
-.add svg{width:16px;height:16px}
-.add[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.thumb{display:none}
-.more{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:16px}
-.more b{font-family:var(--head);font-stretch:112%}
-.more span{color:var(--muted)}
-@media (max-width:860px){
-  .svc{grid-template-columns:minmax(0,1fr)}
-  .svpic{display:none}
-  .thumb{display:block;grid-column:1/-1;border-radius:var(--r);aspect-ratio:16/10;object-fit:cover;width:100%;margin-bottom:6px}
-}
-@media (max-width:480px){.row{grid-template-columns:minmax(0,1fr)}.add{justify-self:start;order:9}}
-
-/* Gallery */
-.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:18px;scrollbar-width:thin;scrollbar-color:var(--gl) transparent;-webkit-overflow-scrolling:touch}
-.gal figure{flex:none;margin:0;scroll-snap-align:start;height:clamp(340px,56vh,520px);position:relative;border-radius:var(--r);overflow:hidden;background:#1d2023}
-.gal button{all:unset;cursor:zoom-in;display:block;height:100%}
-.gal button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
-.gal img{height:100%;width:auto;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.gal figure:hover img{transform:scale(1.035)}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;background:linear-gradient(transparent,rgba(0,0,0,.72));display:flex;justify-content:space-between;gap:10px;align-items:end;pointer-events:none}
-.gal figcaption b{font:700 16px/1.2 var(--head);font-stretch:110%}
-.gal figcaption span{font-size:13px;padding:3px 9px;border-radius:30px;background:rgba(255,255,255,.16);white-space:nowrap}
-.gal figcaption span.bf{background:var(--red)}
-.gnav{display:flex;align-items:center;gap:12px;margin-top:18px}
-.gnav button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--gl);background:transparent;color:var(--on);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
-.gnav button:hover:not(:disabled){background:var(--on);color:var(--g);border-color:var(--on)}
-.gnav button:disabled{opacity:.35;cursor:default}
-.gnav svg{width:20px;height:20px}
-.gnav output{color:var(--onm);font-size:15px;margin-left:6px;font-variant-numeric:tabular-nums}
-.gnav a{margin-left:auto;color:var(--on);font-size:15px;text-underline-offset:4px}
-.src{color:var(--onm);font-size:13.5px;margin-top:16px}
-
-/* Lightbox */
-dialog.lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:#fff}
-dialog.lb::backdrop{background:rgba(5,6,7,.94)}
-.lbin{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:12px;padding:14px max(16px,3vw)}
-.lbtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.lbtop p{font-size:15px;color:#c9cdd1}
-.lbtop b{color:#fff;font-family:var(--head);font-stretch:110%}
-.lbimg{display:flex;align-items:center;justify-content:center;min-height:0}
-.lbimg img{max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;border-radius:4px}
-.lbnav{display:flex;justify-content:center;gap:12px}
-.lb button{width:48px;height:48px;border-radius:50%;border:1.5px solid #3a3f45;background:rgba(255,255,255,.04);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-.lb button:hover{background:#fff;color:#111}
-.lb svg{width:20px;height:20px}
-
-/* Reviews */
-.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-.score{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-.score b{font:800 clamp(72px,10vw,128px)/.9 var(--head);font-stretch:118%;color:var(--redt)}
-.score .stars{font-size:22px}
-.score small{display:block;color:var(--muted);font-size:15px;letter-spacing:0;margin-top:4px}
-.feat{margin:36px 0 0;font:700 clamp(22px,2.4vw,30px)/1.3 var(--head);font-stretch:104%}
-.feat footer{font:500 15px/1.4 "Archivo",sans-serif;color:var(--muted);margin-top:14px}
-.rlinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.rev{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:2px solid var(--ink)}
-.rev li{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px}
-.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:800 16px/1 var(--head);color:var(--ink);grid-row:span 3}
-.rev .who{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
-.rev .who b{font-size:16px}
-.rev .who .stars{font-size:13px}
-.rev q{quotes:"\201C" "\201D";font-size:16.5px}
-.rev .svcs{font-size:13.5px;color:var(--muted)}
-@media (max-width:860px){.rgrid{grid-template-columns:minmax(0,1fr)}}
-
-/* Booking band */
-.redband{background:var(--band);color:#fff}
-.redband .head p{color:#fff}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:s}
-.steps li{position:relative;padding:28px 32px 8px 0;border-top:2px solid rgba(255,255,255,.9)}
-.steps li+li{padding-left:32px}
-.steps li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:#fff}
-.steps li+li::before{left:32px}
-.steps h3{font-size:clamp(20px,2vw,24px);margin-bottom:10px}
-.steps p{color:#fff;max-width:34ch}
-.steps a{color:#fff;font-weight:600}
-@media (max-width:760px){
-  .steps{grid-template-columns:minmax(0,1fr)}
-  .steps li,.steps li+li{padding:24px 0 26px 30px;border-top:0;border-left:2px solid rgba(255,255,255,.9)}
-  .steps li::before,.steps li+li::before{top:26px;left:-8px}
-  .steps li:last-child{border-left-color:transparent}
-}
-
-/* Quote */
-.qgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
-@media (min-width:861px){.qside{position:sticky;top:100px}}
-.qside p.lead{color:var(--onm);font-size:17px;margin-top:18px;max-width:44ch}
-.info{margin-top:36px;border-top:1px solid var(--gl)}
-.info div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--gl)}
-.info dt{color:var(--onm);font-size:15px}
-.info dd{margin:0}
-.info a{text-decoration:none;font-weight:600}
-.info a:hover{text-decoration:underline;text-underline-offset:4px}
-.open{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--onm);margin-top:6px}
-.open i{width:8px;height:8px;border-radius:50%;background:#6b7178}
-.open.yes i{background:#35c46a;box-shadow:0 0 0 4px rgba(53,196,106,.18)}
-.form{background:var(--paper);color:var(--ink);border-radius:10px;padding:clamp(20px,3vw,36px)}
-.form h3{font-size:22px;margin-bottom:4px}
-.form .sub{color:var(--muted);font-size:15px;margin-bottom:24px}
-.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-@media (max-width:560px){.f2{grid-template-columns:minmax(0,1fr)}}
-.fld{display:grid;gap:7px;margin-bottom:18px}
-.fld>label,.fld legend{font-weight:600;font-size:15px;padding:0}
-.fld legend{margin-bottom:9px}
-fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
-.opt{font-weight:400;color:var(--muted)}
-input[type=text],input[type=tel],select,textarea{width:100%;font:16px/1.4 "Archivo",sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:50px;transition:border-color .2s,box-shadow .2s}
-textarea{min-height:92px;resize:vertical}
-input:hover,select:hover,textarea:hover{border-color:var(--muted)}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 3px light-dark(rgba(17,19,21,.12),rgba(238,240,242,.16))}
-[aria-invalid=true]{border-color:var(--redt)!important}
-.err{color:var(--redt);font-size:14px;min-height:0}
-.err:empty{display:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative}
-.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 15px;border-radius:30px;border:1.5px solid var(--line);font-size:15px;cursor:pointer;transition:background .2s,border-color .2s,color .2s;user-select:none}
-.chip span::before{content:"";width:14px;height:14px;border-radius:50%;border:1.5px solid var(--muted);flex:none;transition:inherit}
-.chip input[type=checkbox]+span::before{border-radius:3px}
-.chip input:hover+span{border-color:var(--muted)}
-.chip input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.chip input:checked+span::before{background:var(--red);border-color:var(--red);box-shadow:inset 0 0 0 2px var(--ink)}
-.chip input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
-.msg{margin-top:8px;border-radius:10px;background:var(--soft);padding:18px}
-.msg>p{font-size:14px;color:var(--muted);margin-bottom:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.bubble{background:#2a7cf6;color:#fff;border-radius:18px 18px 4px 18px;padding:13px 16px;white-space:pre-wrap;font-size:15px;line-height:1.5;margin-left:auto;max-width:94%;width:fit-content;overflow-wrap:anywhere}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.acts .btn{flex:1 1 200px}
-.note{font-size:14px;color:var(--muted);margin-top:14px}
-.status{margin-top:14px;padding:12px 14px;border-radius:var(--r);background:light-dark(#eef7f0,#16261b);color:light-dark(#1d5b31,#a6e3b8);font-size:14.5px}
-.status:empty{display:none}
-.status.bad{background:light-dark(#fdeceb,#2c1513);color:var(--redt)}
-@media (max-width:860px){.qgrid{grid-template-columns:minmax(0,1fr)}}
-
-/* FAQ */
-.fgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px)}
-.fgrid .head{display:block;margin:0}
-.fgrid .head p{margin-top:16px}
-.faq{border-top:2px solid var(--ink)}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font:700 18px/1.3 var(--head);font-stretch:108%;min-height:44px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"";width:12px;height:12px;flex:none;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
-.faq details[open] summary::after{transform:rotate(-135deg)}
-.faq summary:hover{color:var(--redt)}
-.faq details p{padding:0 0 24px;color:var(--muted);max-width:62ch}
-.faq details a{color:var(--ink);font-weight:600}
-@media (max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr)}}
-
-/* Footer */
-.foot{background:var(--g);color:var(--on);padding-top:clamp(48px,6vw,80px);padding-bottom:28px}
-.fcols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:36px 56px}
-.foot p{color:var(--onm);font-size:15px;max-width:40ch;margin-top:16px}
-.foot h3{font-size:15px;font-stretch:108%;color:var(--onm);font-weight:600;margin-bottom:14px}
-.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.foot ul a{text-decoration:none;display:inline-block;padding:6px 0}
-.foot ul a:hover{text-decoration:underline;text-underline-offset:4px}
-.foot .big{font:800 22px/1.2 var(--head);font-stretch:112%;text-decoration:none}
-.legal{margin-top:48px;padding-top:22px;border-top:1px solid var(--gl);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--onm);font-size:13.5px}
-@media (max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
-
-/* Mobile action bar */
-.mbar{display:none}
-@media (max-width:760px){
-  .mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(17,19,21,.96);border-top:1px solid var(--gl);backdrop-filter:blur(8px)}
-  .mbar .btn{min-height:48px;font-size:15px;padding:0 12px}
-  .mbar .ghost{color:#fff}
-  body{padding-bottom:76px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
-</style>
 </head>
 <body>
 
-<div class="concept"><b>Website concept by Marvani</b><span class="cx"> for Top Notch Details</span> · preview, not yet live</div>
-
-<header id="hdr">
-  <div class="bar">
-    <a class="brand" href="#top" aria-label="Top Notch Details, back to top">
-      <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h8.5L15 10.5 18.5 5H27v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#e0251b"/><path d="M9 16.5l6 4 6-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span class="word">Top Notch <span>Details</span></span>
-    </a>
-    <nav id="nav" aria-label="Main">
-      <ul>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#booking">Booking</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-    </nav>
-    <a class="hcall" href="tel:+17754003388">(775) 400-3388</a>
-    <a class="btn red" href="#quote">Get a quote</a>
-    <button class="menu" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
+<div class="curtain" id="curtain" aria-hidden="true">
+  <div class="curtain-in">
+    <svg class="mark" viewBox="0 0 30 30"><path d="M3 5h8.5L15 10.5 18.5 5H27v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#e5322d"/><path d="M9 16.5l6 4 6-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Top Notch Details</span>
   </div>
+</div>
+
+<header class="hd" id="hd">
+  <a class="brand" href="#top" aria-label="Top Notch Details, back to top">
+    <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h8.5L15 10.5 18.5 5H27v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#e5322d"/><path d="M9 16.5l6 4 6-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="word">Top Notch <span>Details</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <ul>
+      <li><a href="#vehicles">Vehicles</a></li>
+      <li><a href="#spin">360° view</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#book">Booking</a></li>
+    </ul>
+    <a class="nav-call" href="tel:+17754003388">Call (775) 400-3388</a>
+  </nav>
+  <a class="hd-tel" href="tel:+17754003388">(775) 400-3388</a>
+  <a class="btn red sm mag hd-cta" href="#book">Get a quote</a>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open menu"><i></i><i></i></button>
 </header>
 
 <main id="top">
-  <section class="hero band dark" aria-labelledby="h1">
+
+  <!-- HERO -->
+  <section class="hero" id="hero" aria-labelledby="h1">
+    <div class="slides" id="slides">
+      <figure class="slide on">
+        <picture>
+          <source media="(max-width: 760px)" srcset="images/urus-720.webp 720w, images/urus-1400.webp 1400w" sizes="100vw">
+          <img src="images/urus-wide-1800.webp" srcset="images/urus-wide-1100.webp 1100w, images/urus-wide-1800.webp 1660w" sizes="100vw" width="1660" height="1037" alt="Satin olive Lamborghini Urus with bronze wheels on a freshly washed garage floor" fetchpriority="high">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 760px)" data-srcset="images/ferrari-720.webp 720w, images/ferrari-1400.webp 1400w" sizes="100vw">
+          <img data-srcset="images/ferrari-wide-1100.webp 1100w, images/ferrari-wide-1800.webp 1800w" sizes="100vw" width="1800" height="1125" alt="Red Ferrari F8 parked on a driveway under a cloudy sky after a detail">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 760px)" data-srcset="images/porsche-720.webp 720w, images/porsche-1400.webp 1400w" sizes="100vw">
+          <img data-srcset="images/porsche-wide-1100.webp 1100w, images/porsche-wide-1800.webp 1800w" sizes="100vw" width="1800" height="1125" alt="Silver Porsche 911 with gold wheels in a garage after a wash">
+        </picture>
+      </figure>
+      <figure class="slide">
+        <picture>
+          <source media="(max-width: 760px)" data-srcset="images/lexus-exterior-720.webp 720w, images/lexus-exterior-1400.webp 1400w" sizes="100vw">
+          <img data-srcset="images/lexus-exterior-wide-1100.webp 1100w, images/lexus-exterior-wide-1800.webp 1576w" sizes="100vw" width="1576" height="985" alt="Red Lexus ES on a wet driveway after a full detail">
+        </picture>
+      </figure>
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="concept">Website concept by Marvani · preview</p>
+      <p class="kicker"><i></i>Mobile car detailing · Reno &amp; Sparks, Nevada</p>
+      <h1 id="h1" class="d"><span class="ln"><span>The detail shop</span></span> <span class="ln"><span>comes to your <span class="rot" id="rot"><span class="rot-w">driveway.</span></span></span></span></h1>
+      <p class="lede">Exotics, daily drivers, trucks, bikes, boats and planes, washed, waxed and detailed inside and out right where they're parked. Seven days a week.</p>
+      <div class="ctas">
+        <a class="btn red mag" href="#book">Get a quote<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost mag" href="#spin">Spin the 360° view</a>
+      </div>
+    </div>
+
+    <div class="hero-bar">
+      <a class="rating" href="https://search.google.com/local/reviews?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI">
+        <b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><span>Google · 5 reviews</span>
+      </a>
+      <div class="dots" id="dots" role="group" aria-label="Choose a hero photo">
+        <button type="button" class="on" aria-pressed="true"><span>Lamborghini Urus</span><i></i></button>
+        <button type="button" aria-pressed="false"><span>Ferrari F8</span><i></i></button>
+        <button type="button" aria-pressed="false"><span>Porsche 911</span><i></i></button>
+        <button type="button" aria-pressed="false"><span>Lexus ES</span><i></i></button>
+      </div>
+      <a class="cue" href="#intro" aria-label="Scroll to content"><span></span></a>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="mq" aria-hidden="true">
+    <div class="mq-t" id="mq">
+      <span>Full detail</span><i></i><span class="o">Exterior wash</span><i></i><span>Wheels</span><i></i><span class="o">Interior &amp; carpets</span><i></i><span>Wax</span><i></i><span class="o">Headlight polishing</span><i></i>
+      <span>Full detail</span><i></i><span class="o">Exterior wash</span><i></i><span>Wheels</span><i></i><span class="o">Interior &amp; carpets</span><i></i><span>Wax</span><i></i><span class="o">Headlight polishing</span><i></i>
+    </div>
+  </div>
+
+  <!-- STATEMENT -->
+  <section class="sec intro" id="intro" aria-label="About Top Notch Details">
     <div class="wrap">
-      <div class="hgrid">
-        <div>
-          <p class="where"><i></i>Mobile car detailing · Reno &amp; Sparks, Nevada</p>
-          <h1 id="h1">The detail shop comes to your driveway.</h1>
-          <p class="lede">Washes, interiors and carpets, wax and headlight polishing, done at your home. No drop-off, no waiting room: your car gets the full treatment while you get on with your day.</p>
-          <div class="ctas">
-            <a class="btn red" href="#quote">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-              Get a quote by text
-            </a>
-            <a class="btn ghost" href="tel:+17754003388">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
-              Call (775) 400-3388
-            </a>
-          </div>
-          <div class="proof">
-            <a href="https://search.google.com/local/reviews?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI"><b>5.0</b><span class="stars" aria-hidden="true">★★★★★</span><span>on Google (5 reviews)</span></a>
-            <span class="dot" aria-hidden="true"></span>
-            <span>Open 7 days, 9 AM–5 PM</span>
-          </div>
+      <p class="say d" id="say">Exotic or everyday, your vehicle gets detailed where it already lives: your driveway, your garage. Inside and out, seven days a week, anywhere around Reno and Sparks.</p>
+      <dl class="nums">
+        <div><dt>Google rating, from every review</dt><dd><span class="count" data-to="5" data-dec="1">5.0</span><small>★</small></dd></div>
+        <div><dt>Days a week, 9 AM to 5 PM</dt><dd><span class="count" data-to="7">7</span></dd></div>
+        <div><dt>Kinds of vehicles, cars to planes</dt><dd><span class="count" data-to="6">6</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- VEHICLE CHOOSER -->
+  <section class="sec chooser" id="vehicles" aria-labelledby="vh-h">
+    <div class="wrap">
+      <div class="sh">
+        <h2 id="vh-h" class="d split">What are we detailing?</h2>
+        <p>Every vehicle gets its own approach. Pick yours to see the work, the services that fit and a quote that starts in the right place.</p>
+      </div>
+      <div class="tiles">
+        <a class="tile" href="#luxury" data-cursor="Explore">
+          <img src="images/urus-720.webp" width="720" height="963" alt="" loading="lazy">
+          <div class="tile-t"><span class="tile-k">Luxury &amp; exotic</span><b>Lamborghini, Ferrari, Porsche</b></div>
+        </a>
+        <a class="tile" href="#everyday" data-cursor="Explore">
+          <img src="images/lexus-exterior-720.webp" width="720" height="959" alt="" loading="lazy">
+          <div class="tile-t"><span class="tile-k">Everyday cars</span><b>Sedans, coupes, daily drivers</b></div>
+        </a>
+        <a class="tile" href="#trucks" data-cursor="Explore">
+          <img src="images/truck-before-720.webp" width="720" height="1280" alt="" loading="lazy">
+          <div class="tile-t"><span class="tile-k">Trucks &amp; SUVs</span><b>Work trucks, family haulers</b></div>
+        </a>
+        <a class="tile tile-art" href="#more" data-cursor="Explore">
+          <svg viewBox="0 0 240 150" aria-hidden="true"><use href="#ico-plane"/></svg>
+          <div class="tile-t"><span class="tile-k">Bikes, boats &amp; planes</span><b>Yes, planes too</b></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART: LUXURY -->
+  <section class="lux" id="luxury" aria-labelledby="lx-h">
+    <div class="lux-track" id="luxTrack">
+      <div class="lux-intro">
+        <p class="tag">Luxury &amp; exotic</p>
+        <h2 id="lx-h" class="d">Supercars stay home. We come to them.</h2>
+        <p>A Lamborghini or a Ferrari shouldn't have to sit in a shop lot. We detail it in your own garage or driveway, with the care the car and your property deserve.</p>
+        <blockquote class="pull"><p>“Great guy and very respectful of property. Very professional!”</p><cite>K N.O., Google review</cite></blockquote>
+        <ul class="chips"><li>Full detail</li><li>Exterior wash &amp; wheels</li><li>Wax</li><li>Headlight polishing</li><li>Interior</li></ul>
+        <p class="swipe-hint"><span class="desk-only">Keep scrolling to move through the cars</span><span class="mob-only">Swipe through the cars</span></p>
+      </div>
+      <figure class="lux-card">
+        <button type="button" class="lb-open" data-lb="urus" data-cursor="View"><img src="images/urus-1400.webp" srcset="images/urus-720.webp 720w, images/urus-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 36vw" width="1400" height="1872" alt="Satin olive Lamborghini Urus with bronze wheels on a freshly washed garage floor" loading="lazy"></button>
+        <figcaption><b>Lamborghini Urus</b><span>Exterior detail</span></figcaption>
+      </figure>
+      <figure class="lux-card">
+        <button type="button" class="lb-open" data-lb="ferrari" data-cursor="View"><img src="images/ferrari-1400.webp" srcset="images/ferrari-720.webp 720w, images/ferrari-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 36vw" width="1400" height="1867" alt="Red Ferrari F8 parked on a driveway with a white fence and pine trees" loading="lazy"></button>
+        <figcaption><b>Ferrari F8</b><span>Exterior detail</span></figcaption>
+      </figure>
+      <figure class="lux-card">
+        <button type="button" class="lb-open" data-lb="porsche" data-cursor="View"><img src="images/porsche-1400.webp" srcset="images/porsche-720.webp 720w, images/porsche-1400.webp 1400w" sizes="(max-width: 900px) 80vw, 36vw" width="1400" height="1867" alt="Silver Porsche 911 with gold wheels in a garage after a wash" loading="lazy"></button>
+        <figcaption><b>Porsche 911</b><span>Exterior detail</span></figcaption>
+      </figure>
+      <div class="lux-end">
+        <h3 class="d">Turn one all the way around.</h3>
+        <p>Spin a supercar in 3D, tap the paint, wheels, lights or cabin, and see what a detail changes.</p>
+        <div class="row">
+          <a class="btn red mag" href="#spin">Open the 360° view</a>
+          <a class="btn ghost" href="#book" data-class="lux">Quote my exotic</a>
         </div>
-        <figure class="pic">
-          <div class="main">
-            <img src="images/urus-1400.webp" srcset="images/urus-720.webp 720w, images/urus-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 46vw" width="1400" height="1872" alt="Satin olive Lamborghini Urus with bronze wheels on a freshly washed garage floor, pine trees outside the open door" fetchpriority="high">
-          </div>
-          <div class="inset">
-            <img src="images/lexus-interior-720.webp" width="720" height="1280" alt="Lexus cabin with a spotless cream leather seat and floor mats" loading="lazy">
-          </div>
-          <figcaption>Lamborghini Urus, detailed by Top Notch</figcaption>
-        </figure>
-      </div>
-      <div class="perks">
-        <div><h3>We come to you</h3><p>Home, driveway or garage anywhere around Reno, Sparks and the surrounding area.</p></div>
-        <div><h3>Any vehicle, any size</h3><p>Cars, trucks, SUVs, motorcycles, boats and even planes.</p></div>
-        <div><h3>Seven days a week</h3><p>Book a weekday or a weekend. We work 9 AM to 5 PM, Monday through Sunday.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="services" aria-labelledby="sv-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="sv-h">Everything your vehicle needs, done where it's parked.</h2>
-        <p>Pick what you need and add it to your quote. Pricing depends on the vehicle and its condition, so every job gets a quote before anything is booked.</p>
-      </div>
-      <div class="svc">
-        <figure class="svpic" id="svpic" aria-hidden="true"></figure>
-        <div>
-          <ul class="rows" id="rows"></ul>
-          <p class="more"><b>Not just cars.</b><span>Trucks · SUVs · Motorcycles · Boats · Planes</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band dark" id="work" aria-labelledby="wk-h">
-    <div class="wrap">
-      <div class="head">
-        <h2 id="wk-h">Recent work</h2>
-        <p>Exotics, daily drivers and family haulers, inside and out. Tap any photo to see it full size.</p>
-      </div>
-      <div class="gal" id="gal" tabindex="0" aria-label="Photo gallery, scroll sideways"></div>
-      <div class="gnav">
-        <button type="button" id="gprev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button type="button" id="gnext" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
-        <output id="gcount" aria-live="polite">1 of 10</output>
-        <a href="https://maps.app.goo.gl/oo3tBf7Zg4mNkrgc8">More photos on Google</a>
-      </div>
-      <p class="src">Photos from Top Notch Details' Google Business profile.</p>
-    </div>
-  </section>
-
-  <section class="band" id="reviews" aria-labelledby="rv-h">
-    <div class="wrap rgrid">
+  <!-- 360 VIEWER -->
+  <section class="spin" id="spin" aria-labelledby="sp-h">
+    <div class="spin-head">
       <div>
-        <h2 id="rv-h" class="sr">Customer reviews</h2>
+        <p class="tag">Interactive 360°</p>
+        <h2 id="sp-h" class="d split">Spin it. Tap what needs work.</h2>
+      </div>
+      <p>Drag to turn the car all the way around. Tap a marker to see what we do there, then drag the finish slider to compare a neglected car with a fresh detail.</p>
+    </div>
+    <div class="stage" id="stage" data-cursor="Drag">
+      <div class="stage-load" id="spLoad">
+        <div class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21"/><circle class="p" id="spRing" cx="24" cy="24" r="21"/></svg><span id="spPct">0%</span></div>
+        <p id="spMsg">The 3D car loads when you get here</p>
+      </div>
+      <div class="hots" id="hots">
+        <button type="button" class="hot" data-h="paint"><i></i><span>Paint &amp; wax</span></button>
+        <button type="button" class="hot" data-h="wheels"><i></i><span>Wheels</span></button>
+        <button type="button" class="hot" data-h="lights"><i></i><span>Headlights</span></button>
+        <button type="button" class="hot" data-h="interior"><i></i><span>Interior</span></button>
+      </div>
+      <aside class="hcard" id="hcard" aria-live="polite" hidden>
+        <button type="button" class="x" id="hcardX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <p class="tag" id="hcK"></p>
+        <h3 class="d" id="hcT"></h3>
+        <p id="hcD"></p>
+        <button type="button" class="add" id="hcAdd" data-svc="" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Add to quote</span></button>
+      </aside>
+      <div class="tools">
+        <button type="button" id="spIn" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="spOut" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="spReset" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+        <button type="button" id="spAuto" aria-pressed="true" aria-label="Pause auto-spin"><svg class="i-pause" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+      </div>
+    </div>
+    <div class="spin-ui">
+      <div class="finish">
+        <label for="fin">Finish</label>
+        <div class="fin-row"><span>Before</span><input type="range" id="fin" min="0" max="100" value="100" aria-valuetext="After: washed and waxed"><span>After</span></div>
+      </div>
+      <div class="paint" role="radiogroup" aria-label="Paint colour">
+        <span class="lbl">Paint</span>
+        <button type="button" role="radio" aria-checked="true" data-c="#b5121b" style="--c:#b5121b" aria-label="Red"></button>
+        <button type="button" role="radio" aria-checked="false" data-c="#4f5640" style="--c:#4f5640" aria-label="Satin olive"></button>
+        <button type="button" role="radio" aria-checked="false" data-c="#0c0d10" style="--c:#0c0d10" aria-label="Black"></button>
+        <button type="button" role="radio" aria-checked="false" data-c="#e9e9e6" style="--c:#e9e9e6" aria-label="White"></button>
+        <button type="button" role="radio" aria-checked="false" data-c="#8c9196" style="--c:#8c9196" aria-label="Silver"></button>
+        <button type="button" role="radio" aria-checked="false" data-c="#0f5e5a" style="--c:#0f5e5a" aria-label="Teal green"></button>
+      </div>
+      <p class="spin-note">3D model for illustration, not a customer's car. The before and after finish is a simulation.</p>
+    </div>
+  </section>
+
+  <div class="light">
+    <!-- PART: EVERYDAY -->
+    <section class="sec part every" id="everyday" aria-labelledby="ev-h">
+      <div class="wrap pgrid">
+        <div class="ptext">
+          <p class="tag">Everyday cars</p>
+          <h2 id="ev-h" class="d split">The car you live in, back to how it felt new.</h2>
+          <p>Commutes, school runs, weekends at the lake. A full detail resets the car you spend the most time in, without losing a morning at a shop.</p>
+          <blockquote class="pull"><p>“They left my car speechless it feels clean and bran new !!! You won’t regret it !”</p><cite>Ashley A., Google review · Car waxing, full body wash</cite></blockquote>
+          <ul class="chips"><li>Full detail</li><li>Exterior wash &amp; wheels</li><li>Interior &amp; carpets</li><li>Wax</li></ul>
+          <a class="btn dark mag" href="#book" data-class="car">Quote my car</a>
+        </div>
+        <div class="pmedia">
+          <div class="flip" id="flip">
+            <div class="flip-tabs" role="tablist" aria-label="Lexus ES photos">
+              <button type="button" role="tab" id="flipT0" aria-selected="true" aria-controls="flipStage" data-v="0">Outside</button>
+              <button type="button" role="tab" id="flipT1" aria-selected="false" aria-controls="flipStage" data-v="1">Inside</button>
+              <span class="flip-pill" aria-hidden="true"></span>
+            </div>
+            <div class="flip-stage rv" id="flipStage" role="tabpanel" aria-labelledby="flipT0">
+              <button type="button" class="lb-open flip-img on" data-lb="lexus-exterior" data-cursor="View"><img src="images/lexus-exterior-1400.webp" srcset="images/lexus-exterior-720.webp 720w, images/lexus-exterior-1400.webp 1400w" sizes="(max-width: 900px) 92vw, 46vw" width="1400" height="1865" alt="Red Lexus ES 350 rear three-quarter view on a wet driveway" loading="lazy"></button>
+              <button type="button" class="lb-open flip-img" data-lb="lexus-interior" data-cursor="View" tabindex="-1"><img src="images/lexus-interior-1400.webp" srcset="images/lexus-interior-720.webp 720w, images/lexus-interior-1400.webp 1350w" sizes="(max-width: 900px) 92vw, 46vw" width="1350" height="2400" alt="Lexus ES driver side with clean cream leather seat, wheel and floor mats" loading="lazy"></button>
+              <span class="flip-cap" id="flipCap">Lexus ES · exterior</span>
+            </div>
+          </div>
+          <div class="trio">
+            <button type="button" class="lb-open rv" data-lb="acura" data-cursor="View"><img src="images/acura-720.webp" width="720" height="1280" alt="Green Acura front end shining under a blue sky" loading="lazy"><span>Acura</span></button>
+            <button type="button" class="lb-open rv" data-lb="subaru-door" data-cursor="View"><img src="images/subaru-door-720.webp" width="720" height="960" alt="Clean grey interior door panel of a white Subaru" loading="lazy"><span>Door panel</span></button>
+            <button type="button" class="lb-open rv" data-lb="subaru-rear" data-cursor="View"><img src="images/subaru-rear-720.webp" width="720" height="960" alt="Clean cloth rear seats and floor mats" loading="lazy"><span>Rear seats</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART: TRUCKS -->
+    <section class="sec part trucks" id="trucks" aria-labelledby="tr-h">
+      <div class="wrap pgrid flipped">
+        <div class="pmedia tmedia">
+          <button type="button" class="lb-open big rv" data-lb="truck-before" data-cursor="View"><img src="images/truck-before-1400.webp" srcset="images/truck-before-720.webp 720w, images/truck-before-1400.webp 1080w" sizes="(max-width: 900px) 60vw, 28vw" width="1080" height="1920" alt="Pickup truck rear floor covered in pet hair before cleaning" loading="lazy"><span class="bf">Before</span></button>
+          <button type="button" class="lb-open small rv" data-lb="leather-seat" data-cursor="View"><img src="images/leather-seat-1400.webp" srcset="images/leather-seat-720.webp 720w, images/leather-seat-1400.webp 1400w" sizes="(max-width: 900px) 50vw, 22vw" width="1400" height="1055" alt="Black leather front seat after cleaning" loading="lazy"><span>Leather seat</span></button>
+        </div>
+        <div class="ptext">
+          <p class="tag">Trucks &amp; SUVs</p>
+          <h2 id="tr-h" class="d split">Work trucks and family haulers, down to the carpet.</h2>
+          <p>Big cabins collect the most: pet hair worked into the carpet, mud in the mats, a back seat that has seen every road trip. We vacuum and clean the whole interior, then wash the outside and the wheels.</p>
+          <blockquote class="pull"><p>“The carpet on my truck came out incredible and smelled like new. I do highly recommend.”</p><cite>Tanya N., Google review · Auto detailing, interior vacuuming</cite></blockquote>
+          <ul class="chips"><li>Interior &amp; carpets</li><li>Exterior wash &amp; wheels</li><li>Full detail</li><li>Headlight polishing</li></ul>
+          <a class="btn dark mag" href="#book" data-class="truck">Quote my truck or SUV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART: BIKES, BOATS, PLANES -->
+    <section class="sec part more" id="more" aria-labelledby="mo-h">
+      <div class="wrap">
+        <div class="sh">
+          <div><p class="tag">Bikes, boats &amp; planes</p><h2 id="mo-h" class="d split">Not just cars.</h2></div>
+          <p>Motorcycles, boats and even planes get the same treatment, on site. Tell us what you've got and where it's kept.</p>
+        </div>
+        <div class="art">
+          <figure><svg viewBox="0 0 240 150" aria-hidden="true" class="draw"><use href="#ico-bike"/></svg><figcaption>Motorcycles</figcaption></figure>
+          <figure><svg viewBox="0 0 240 150" aria-hidden="true" class="draw"><use href="#ico-boat"/></svg><figcaption>Boats</figcaption></figure>
+          <figure><svg viewBox="0 0 240 150" aria-hidden="true" class="draw"><use href="#ico-plane"/></svg><figcaption>Planes</figcaption></figure>
+        </div>
+        <div class="more-cta"><a class="btn dark mag" href="#book" data-class="other">Ask about yours</a><a class="link" href="tel:+17754003388">or call (775) 400-3388</a></div>
+      </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="sec reviews" id="reviews" aria-labelledby="rv-h">
+      <div class="wrap rgrid">
         <div class="score">
-          <b>5.0</b>
-          <div><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><small>Every Google review, five stars</small></div>
+          <p class="tag">Google reviews</p>
+          <h2 id="rv-h" class="d split">Five reviews. Five stars.</h2>
+          <div class="big"><b>5.0</b><span class="fill" role="img" aria-label="5 out of 5 stars"><span class="s0" aria-hidden="true">★★★★★</span><span class="s1" id="starFill" aria-hidden="true">★★★★★</span></span></div>
+          <p>Every Google review for Top Notch Details is five stars. Here they are word for word.</p>
+          <div class="row">
+            <a class="btn dark" href="https://search.google.com/local/reviews?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI">Read them on Google</a>
+            <a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI">Leave a review</a>
+          </div>
         </div>
-        <blockquote class="feat">“Really professional and does amazing work for a reasonable price. Definitely going to continue to have him detail my cars.”
-          <footer>James L., Google review · Auto detailing</footer>
-        </blockquote>
-        <div class="rlinks">
-          <a class="btn line" href="https://search.google.com/local/reviews?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI">Read them on Google</a>
-          <a class="btn line" href="https://search.google.com/local/writereview?placeid=ChIJUcHS2PwS-qcRRxZhFx5mvaI">Leave a review</a>
+        <div class="car">
+          <div class="car-track" id="revTrack" tabindex="0" aria-label="Google reviews, scroll sideways" data-cursor="Drag"></div>
+          <div class="car-nav">
+            <button type="button" id="revPrev" aria-label="Previous review"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <div class="car-bar"><i id="revBar"></i></div>
+            <button type="button" id="revNext" aria-label="Next review"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
         </div>
       </div>
-      <ul class="rev" id="rev" aria-label="All Google reviews"></ul>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section class="band redband" id="booking" aria-labelledby="bk-h">
+  <!-- SERVICES -->
+  <section class="sec services" id="services" aria-labelledby="sv-h">
     <div class="wrap">
-      <div class="head">
-        <h2 id="bk-h">Booked in one text.</h2>
-        <p>No forms to wait on and no phone tag. Tell us about the vehicle, get a price, pick a day.</p>
+      <div class="sh">
+        <div><p class="tag">Services</p><h2 id="sv-h" class="d split">Pick what it needs.</h2></div>
+        <p>Every job is quoted for your vehicle and its condition. Add services as you go and they'll be waiting in your quote.</p>
       </div>
-      <ol class="steps">
-        <li><h3>Send the details</h3><p>Vehicle, what it needs and where it's parked. The <a href="#quote">quote builder</a> writes the text for you; add a couple of photos if you can.</p></li>
-        <li><h3>Get a price and a day</h3><p>You'll get a quote for your vehicle and a time that suits you, weekdays or weekends.</p></li>
-        <li><h3>We pull up</h3><p>We detail it at your place. You come back to a car that feels new again.</p></li>
-      </ol>
+      <ul class="svl" id="svl"></ul>
+    </div>
+    <div class="sv-float" id="svFloat" aria-hidden="true"></div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="sec book" id="book" aria-labelledby="bk-h">
+    <div class="wrap">
+      <div class="sh">
+        <div><p class="tag">Booking</p><h2 id="bk-h" class="d split">Booked in one text.</h2></div>
+        <p>No forms that vanish into an inbox and no phone tag. Tell us about the vehicle, get a price, pick a day.</p>
+      </div>
+      <div class="steps">
+        <svg class="steps-line" viewBox="0 0 1000 4" preserveAspectRatio="none" aria-hidden="true"><path class="bg" d="M0 2H1000"/><path class="fg" id="stepsPath" d="M0 2H1000"/></svg>
+        <ol>
+          <li><span class="sdot"></span><h3>Send the details</h3><p>Vehicle, what it needs and where it's parked. The quote builder below writes the text for you.</p></li>
+          <li><span class="sdot"></span><h3>Get a price and a day</h3><p>You'll get a quote for your vehicle and a time that suits you, weekdays or weekends.</p></li>
+          <li><span class="sdot"></span><h3>We pull up</h3><p>We detail it at your place. You come back to a vehicle that feels new again.</p></li>
+        </ol>
+      </div>
+
+      <div class="qwrap" id="quote">
+        <form class="wiz" id="wiz" novalidate aria-labelledby="wizT">
+          <div class="wiz-top">
+            <h3 id="wizT" class="d">Quote builder</h3>
+            <p class="wiz-step" id="wizStep" aria-live="polite">Step 1 of 5</p>
+          </div>
+          <div class="prog" aria-hidden="true"><i id="prog"></i></div>
+
+          <fieldset class="pane on" data-step="0">
+            <legend>What are we detailing?</legend>
+            <div class="cls" id="cls">
+              <label><input type="radio" name="cls" id="c-lux" value="lux"><span><img src="images/porsche-720.webp" alt="" width="720" height="960" loading="lazy"><b>Luxury or exotic</b></span></label>
+              <label><input type="radio" name="cls" id="c-car" value="car"><span><img src="images/lexus-exterior-720.webp" alt="" width="720" height="959" loading="lazy"><b>Everyday car</b></span></label>
+              <label><input type="radio" name="cls" id="c-truck" value="truck"><span><img src="images/truck-before-720.webp" alt="" width="720" height="1280" loading="lazy"><b>Truck or SUV</b></span></label>
+              <label><input type="radio" name="cls" id="c-other" value="other"><span class="ico"><svg viewBox="0 0 240 150" aria-hidden="true"><use href="#ico-boat"/></svg><b>Bike, boat or plane</b></span></label>
+            </div>
+            <p class="err" id="e-cls"></p>
+          </fieldset>
+
+          <fieldset class="pane" data-step="1">
+            <legend>Tell us about it</legend>
+            <div class="f2">
+              <div class="fld"><label for="q-veh" id="l-veh">Year, make and model</label><input type="text" id="q-veh" placeholder="e.g. 2021 Toyota 4Runner" aria-describedby="e-veh"><p class="err" id="e-veh"></p></div>
+              <div class="fld"><label for="q-color">Colour <span class="opt">optional</span></label><input type="text" id="q-color" placeholder="e.g. Pearl white"></div>
+            </div>
+          </fieldset>
+
+          <fieldset class="pane" data-step="2">
+            <legend>What does it need?</legend>
+            <div class="chk" id="chk"></div>
+            <p class="err" id="e-svc"></p>
+            <div class="fld"><label for="q-notes">Anything we should know? <span class="opt">optional</span></label><textarea id="q-notes" rows="3" placeholder="Pet hair, stains, last time it was detailed…"></textarea></div>
+          </fieldset>
+
+          <fieldset class="pane" data-step="3">
+            <legend>Where and when?</legend>
+            <div class="f2">
+              <div class="fld"><label for="q-name">Your name</label><input type="text" id="q-name" autocomplete="given-name" placeholder="First name is fine" aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+              <div class="fld"><label for="q-when">When works?</label>
+                <select id="q-when"><option>As soon as possible</option><option>This week</option><option>This weekend</option><option>Next week</option><option>I'm flexible</option></select></div>
+            </div>
+            <div class="fld"><label for="q-area">Where is it parked? <span class="opt">optional</span></label><input type="text" id="q-area" placeholder="Neighborhood or cross streets"></div>
+          </fieldset>
+
+          <fieldset class="pane" data-step="4">
+            <legend>Ready to send</legend>
+            <p class="ready">Here's your text. Open it in Messages and press send, or copy it. Add a couple of photos in the thread if you can.</p>
+            <div class="bubble sm" id="bubble2"></div>
+            <div class="acts">
+              <a class="btn red" id="send" href="sms:+17754003388"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Open in Messages</a>
+              <button type="button" class="btn line" id="copy">Copy message</button>
+            </div>
+            <p class="status" id="status" role="status"></p>
+            <p class="fine">Nothing is sent from this page: your messaging app opens with the text ready, and you press send. Rather talk? Call (775) 400-3388.</p>
+          </fieldset>
+
+          <div class="wiz-nav">
+            <button type="button" class="btn line" id="back" hidden>Back</button>
+            <button type="button" class="btn red" id="next">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+
+        <aside class="qside">
+          <div class="phone">
+            <div class="ph-top"><span class="ph-av" aria-hidden="true">TN</span><div><b>Top Notch Details</b><small>(775) 400-3388</small></div></div>
+            <div class="ph-body"><p class="ph-day">Your text, live</p><div class="bubble" id="bubble"></div></div>
+          </div>
+          <dl class="info">
+            <div><dt>Call or text</dt><dd><a href="tel:+17754003388">(775) 400-3388</a></dd></div>
+            <div><dt>Hours</dt><dd>Every day, 9 AM–5 PM <span class="ostat" id="open"><i></i><span></span></span></dd></div>
+            <div><dt>Area</dt><dd>Reno, Sparks and surrounding areas</dd></div>
+          </dl>
+        </aside>
+      </div>
     </div>
   </section>
 
-  <section class="band dark" id="quote" aria-labelledby="qt-h">
-    <div class="wrap qgrid">
-      <div class="qside">
-        <h2 id="qt-h">Get your quote</h2>
-        <p class="lead">Fill in what you know. We'll turn it into a text to (775) 400-3388 that you can send from your phone in one tap.</p>
-        <dl class="info">
-          <div><dt>Call or text</dt><dd><a href="tel:+17754003388">(775) 400-3388</a></dd></div>
-          <div><dt>Hours</dt><dd>Every day, 9 AM–5 PM<br><span class="open" id="open"><i></i><span>Hours</span></span></dd></div>
-          <div><dt>Service area</dt><dd>Reno, Sparks and surrounding areas. Not sure you're in range? Add your cross streets.</dd></div>
-          <div><dt>Vehicles</dt><dd>Cars, trucks, SUVs, motorcycles, boats, planes</dd></div>
-        </dl>
-      </div>
-
-      <form class="form" id="qf" novalidate>
-        <h3>Quote builder</h3>
-        <p class="sub">Fields marked optional can be skipped.</p>
-        <div class="f2">
-          <div class="fld">
-            <label for="q-name">Your name</label>
-            <input type="text" id="q-name" name="name" autocomplete="name" placeholder="First name is fine" aria-describedby="e-name">
-            <span class="err" id="e-name"></span>
-          </div>
-          <div class="fld">
-            <label for="q-veh">Vehicle</label>
-            <input type="text" id="q-veh" name="vehicle" placeholder="Year, make and model" aria-describedby="e-veh">
-            <span class="err" id="e-veh"></span>
-          </div>
-        </div>
-        <fieldset class="fld">
-          <legend>Type of vehicle</legend>
-          <div class="chips" id="types"></div>
-        </fieldset>
-        <fieldset class="fld" aria-describedby="e-svc">
-          <legend>What does it need?</legend>
-          <div class="chips" id="svcs"></div>
-          <span class="err" id="e-svc"></span>
-        </fieldset>
-        <div class="f2">
-          <div class="fld">
-            <label for="q-area">Where is it parked? <span class="opt">optional</span></label>
-            <input type="text" id="q-area" name="area" placeholder="Neighborhood or cross streets">
-          </div>
-          <div class="fld">
-            <label for="q-when">When works?</label>
-            <select id="q-when" name="when">
-              <option>As soon as possible</option>
-              <option>This week</option>
-              <option>This weekend</option>
-              <option>Next week</option>
-              <option>I'm flexible</option>
-            </select>
-          </div>
-        </div>
-        <div class="fld">
-          <label for="q-notes">Anything we should know? <span class="opt">optional</span></label>
-          <textarea id="q-notes" name="notes" placeholder="Pet hair, stains, last time it was detailed…"></textarea>
-        </div>
-
-        <div class="msg">
-          <p><span>Your text message</span><span>To (775) 400-3388</span></p>
-          <div class="bubble" id="bubble"></div>
-        </div>
-        <div class="acts">
-          <a class="btn red" id="send" href="sms:+17754003388">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>
-            Open in Messages
-          </a>
-          <button class="btn line" type="button" id="copy">Copy message</button>
-        </div>
-        <p class="status" id="status" role="status"></p>
-        <p class="note">Nothing is sent from this page. Your messaging app opens with the text ready, and you press send. Rather talk? Call (775) 400-3388.</p>
-      </form>
-    </div>
-  </section>
-
-  <section class="band" id="faq" aria-labelledby="fq-h">
+  <!-- FAQ -->
+  <section class="sec faq light" id="faq" aria-labelledby="fq-h">
     <div class="wrap fgrid">
-      <div class="head">
-        <h2 id="fq-h">Questions, answered</h2>
-        <p>Anything else, just call or text (775) 400-3388.</p>
+      <div>
+        <p class="tag">FAQ</p>
+        <h2 id="fq-h" class="d split">Questions, answered.</h2>
+        <p class="sub">Anything else, call or text <a href="tel:+17754003388">(775) 400-3388</a>.</p>
       </div>
-      <div class="faq">
-        <details open><summary>Do you really come to me?</summary><p>Yes. Top Notch Details is mobile: we detail your vehicle at your home, anywhere in Reno, Sparks and the surrounding areas.</p></details>
-        <details><summary>What can you detail?</summary><p>Cars, trucks, SUVs, motorcycles, boats and even planes. If it isn't on that list, ask.</p></details>
-        <details><summary>How much does a detail cost?</summary><p>It depends on the size of the vehicle, its condition and the services you choose, so every job is quoted. Use the <a href="#quote">quote builder</a> to send the details and a few photos, and you'll get a price for your vehicle.</p></details>
-        <details><summary>When are you open?</summary><p>Every day of the week, 9 AM to 5 PM. Holiday hours can vary, so text ahead around the holidays.</p></details>
-        <details><summary>Am I in your service area?</summary><p>If you're in or near Reno or Sparks, most likely. Text your cross streets and we'll confirm.</p></details>
+      <div class="acc" id="acc">
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Do you really come to me?<i></i></button></h3><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Yes. Top Notch Details is mobile: we detail your vehicle at your home, anywhere in Reno, Sparks and the surrounding areas.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Do you work on exotic and high-end cars?<i></i></button></h3><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Yes. Our recent work includes a Lamborghini Urus, a Ferrari F8 and a Porsche 911, all detailed on site.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">What can you detail?<i></i></button></h3><div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Cars, trucks, SUVs, motorcycles, boats and even planes. If it isn't on that list, ask.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">How much does a detail cost?<i></i></button></h3><div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>It depends on the size of the vehicle, its condition and the services you choose, so every job is quoted. Send the details with the quote builder and you'll get a price for your vehicle.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">When are you open?<i></i></button></h3><div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>Every day of the week, 9 AM to 5 PM. Holiday hours can vary, so text ahead around the holidays.</p></div></div></div>
+        <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">Am I in your service area?<i></i></button></h3><div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>If you're in or near Reno or Sparks, most likely. Add your cross streets to your quote and we'll confirm.</p></div></div></div>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="foot band">
+<footer class="ft">
   <div class="wrap">
-    <div class="fcols">
-      <div>
-        <a class="brand" href="#top" aria-label="Top Notch Details, back to top">
-          <svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M3 5h8.5L15 10.5 18.5 5H27v20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="#e0251b"/><path d="M9 16.5l6 4 6-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="word">Top Notch <span>Details</span></span>
-        </a>
-        <p>Mobile detailing for cars, trucks, SUVs, motorcycles, boats and planes, at your home in Reno, Sparks and the surrounding areas.</p>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <a class="big" href="tel:+17754003388">(775) 400-3388</a>
-        <p>Call or text · every day, 9 AM–5 PM</p>
-      </div>
-      <div>
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#work">Recent work</a></li>
-          <li><a href="#reviews">Reviews</a></li>
-          <li><a href="#quote">Get a quote</a></li>
-          <li><a href="https://maps.app.goo.gl/oo3tBf7Zg4mNkrgc8">Find us on Google</a></li>
-        </ul>
-      </div>
+    <div class="ft-cta">
+      <h2 class="d">Ready when your car is.</h2>
+      <div class="row"><a class="btn red mag" href="#book">Get a quote</a><a class="btn ghost" href="tel:+17754003388">Call (775) 400-3388</a></div>
     </div>
-    <div class="legal"><span>© 2026 Top Notch Details · Reno, Nevada</span><span>Website concept by Marvani</span></div>
+    <div class="ft-cols">
+      <div><h3>Contact</h3><a class="big" href="tel:+17754003388">(775) 400-3388</a><p>Call or text · every day, 9 AM–5 PM</p></div>
+      <div><h3>Area</h3><p>Reno, Sparks and surrounding areas, Nevada. Fully mobile: we come to you.</p></div>
+      <div><h3>Explore</h3><ul><li><a href="#vehicles">Vehicles</a></li><li><a href="#spin">360° view</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#services">Services</a></li><li><a href="https://maps.app.goo.gl/oo3tBf7Zg4mNkrgc8">Find us on Google</a></li></ul></div>
+    </div>
+    <p class="ft-word d" aria-hidden="true">Top Notch</p>
+    <div class="legal">
+      <span>© 2026 Top Notch Details · Reno, Nevada</span>
+      <span>Website concept by Marvani · 3D model “Ferrari 458 Italia” by <a href="https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6">vicent091036</a> on Sketchfab, via the three.js examples</span>
+    </div>
   </div>
 </footer>
 
 <div class="mbar" aria-label="Quick contact">
   <a class="btn ghost" href="tel:+17754003388">Call</a>
-  <a class="btn red" href="#quote">Text a quote</a>
+  <a class="btn red" href="#book">Get a quote</a>
 </div>
 
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
 <dialog class="lb" id="lb" aria-label="Photo viewer">
-  <div class="lbin">
-    <div class="lbtop">
-      <p id="lbcap"></p>
-      <button type="button" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="lbimg"><img id="lbimg" alt=""></div>
-    <div class="lbnav">
-      <button type="button" id="lbp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <button type="button" id="lbn" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-in">
+    <div class="lb-top"><p id="lbCap"></p><button type="button" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="lb-img" id="lbStage"><img id="lbImg" alt=""></div>
+    <div class="lb-nav">
+      <button type="button" id="lbP" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" id="lbN" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
 </dialog>
 
-<script>
-{
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const PHONE = '+17754003388';
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="ico-bike" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="54" cy="104" r="30"/><circle cx="54" cy="104" r="5"/><circle cx="186" cy="104" r="30"/><circle cx="186" cy="104" r="5"/>
+      <path d="M54 104l30-40"/><path d="M84 64h-14l-8-12"/><path d="M58 52h16"/>
+      <path d="M84 64c4-10 22-14 36-12 10 1 18 6 22 12"/>
+      <path d="M142 64h24c8 0 14 4 18 10l2 4"/><path d="M186 104l-20-30"/>
+      <path d="M96 66l18 34h30l22-26"/><path d="M114 100h-24"/><path d="M130 72h10"/>
+    </g>
+    <g id="ico-boat" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 90h204l-20 30c-4 6-10 9-17 9H50c-8 0-14-4-18-10z"/>
+      <path d="M66 90V70h74l26 20"/><path d="M84 70l12-20h28l16 20"/><path d="M104 50v20"/>
+      <path d="M180 90v-8"/><path d="M40 104h150"/>
+      <path d="M10 142c12-6 22-6 34 0s22 6 34 0 22-6 34 0 22 6 34 0 22-6 34 0 22 6 34 0"/>
+    </g>
+    <g id="ico-plane" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 78h134c16 0 28-4 36-10l-6-6c-10 0-18 2-28 2H62L46 36H30l8 34z"/>
+      <path d="M208 50v14M208 72v14"/>
+      <path d="M100 78l-22 34h18l38-34"/><path d="M108 64L94 42h16l26 22"/>
+      <path d="M150 64l-6-10h-14"/><path d="M126 64v-8h20"/>
+      <path d="M120 78v22"/><circle cx="120" cy="108" r="7"/><path d="M58 78l-8 20"/><circle cx="50" cy="104" r="5"/>
+    </g>
+  </defs>
+</svg>
 
-  /* ---------- Data (all from the Google Business profile) ---------- */
-  const S = [
-    {id:'full', name:'Full detail', img:'lexus-exterior', alt:'Red Lexus ES on a wet driveway after a full detail',
-     desc:'Inside and out in one visit. The reset for a daily driver, or the finish you want before a sale, a road trip or a new season.',
-     tags:['Exterior wash','Wheels','Interior vacuum','Carpets'], q:['Attention to detail on the interior and exterior details!','Anthony O.']},
-    {id:'wash', name:'Exterior wash & wheels', img:'ferrari', alt:'Red Ferrari F8 gleaming on a driveway',
-     desc:"High-desert dust, winter road grime and summer bugs off every panel, with the wheels cleaned on their own so brake dust doesn't ride home on a clean car.",
-     tags:['Full body wash','Wheel washing']},
-    {id:'interior', name:'Interior & carpets', img:'lexus-interior', alt:'Lexus cabin with clean cream leather seat and floor mats',
-     desc:'Seats, floor mats and carpets vacuumed and brought back, down to the pet hair and trail dirt that work deep into truck carpet.',
-     tags:['Interior vacuuming','Carpets','Seats & mats'], q:['The carpet on my truck came out incredible and smelled like new.','Tanya N.']},
-    {id:'wax', name:'Wax', img:'acura', alt:'Green Acura front end shining in the sun',
-     desc:'A coat of wax for deeper gloss and a slicker surface that sheds dust and water between washes.',
-     tags:['Car waxing'], q:['They left my car speechless it feels clean and bran new !!!','Ashley A.']},
-    {id:'lights', name:'Headlight polishing', img:'porsche', alt:'Porsche 911 front end and headlights in a garage',
-     desc:'Cloudy, yellowed lenses polished clear. The car looks years younger, and you get more light on dark roads.',
-     tags:['Headlight polishing']}
-  ];
-
-  const G = [
-    {f:'urus', t:'Lamborghini Urus', k:'Exterior', w:1400, h:1872, sw:720, sh:963, alt:'Satin olive Lamborghini Urus with bronze wheels on a freshly washed garage floor'},
-    {f:'lexus-interior', t:'Lexus ES cabin', k:'Interior', w:1350, h:2400, sw:720, sh:1280, alt:'Lexus ES driver side with clean cream leather seat, wheel and floor mats'},
-    {f:'ferrari', t:'Ferrari F8', k:'Exterior', w:1400, h:1867, sw:720, sh:960, alt:'Red Ferrari F8 parked on a driveway with a white fence and pine trees'},
-    {f:'truck-before', t:'Truck rear floor', k:'Before', w:1080, h:1920, sw:720, sh:1280, alt:'Pickup truck rear floor covered in pet hair before cleaning'},
-    {f:'porsche', t:'Porsche 911', k:'Exterior', w:1400, h:1867, sw:720, sh:960, alt:'Silver Porsche 911 with gold wheels in a garage after a wash'},
-    {f:'subaru-door', t:'Door panel', k:'Interior', w:1400, h:1867, sw:720, sh:960, alt:'Clean grey interior door panel of a white Subaru'},
-    {f:'lexus-exterior', t:'Lexus ES', k:'Exterior', w:1400, h:1865, sw:720, sh:959, alt:'Red Lexus ES 350 rear three-quarter view on a wet driveway'},
-    {f:'leather-seat', t:'Leather seat', k:'Interior', w:1400, h:1055, sw:720, sh:542, alt:'Black leather front seat cleaned and conditioned'},
-    {f:'acura', t:'Acura', k:'Exterior', w:1080, h:1920, sw:720, sh:1280, alt:'Green Acura front end shining under a blue sky'},
-    {f:'subaru-rear', t:'Rear seats', k:'Interior', w:1400, h:1867, sw:720, sh:960, alt:'Clean cloth rear seats and floor mats'}
-  ];
-
-  const R = [
-    {n:'Tanya N.', t:'He did really good and is a really respectful guy. The carpet on my truck came out incredible and smelled like new. I do highly recommend.', s:['Auto detailing','Full body wash','Headlight polishing','Interior vacuuming']},
-    {n:'Anthony O.', t:'Attention to detail on the interior and exterior details!', s:[]},
-    {n:'Ashley A.', t:'They left my car speechless it feels clean and bran new !!! You won’t regret it !', s:['Car waxing','Full body wash']},
-    {n:'K N.O.', t:'Great guy and very respectful of property. Very professional!', s:['Auto detailing','Full body wash','Interior vacuuming','Wheel washing']},
-    {n:'James L.', t:'Brandon is great! Really professional and does amazing work for a reasonable price. Definitely going to continue to have him detail my cars.', s:['Auto detailing']}
-  ];
-
-  const TYPES = ['Car','Truck','SUV','Motorcycle','Boat','Plane'];
-  const src = (f, w) => `images/${f}-${w}.webp`;
-
-  /* ---------- Header: sticky shadow, mobile menu, active link ---------- */
-  const hdr = $('#hdr'), nav = $('#nav'), menu = $('#menu');
-  const onScroll = () => hdr.classList.toggle('up', scrollY > 8);
-  addEventListener('scroll', onScroll, {passive:true}); onScroll();
-  const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); };
-  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
-
-  const links = [...nav.querySelectorAll('a')];
-  const navObs = new IntersectionObserver(es => {
-    es.forEach(en => { if (en.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); });
-  }, {rootMargin:'-45% 0px -50% 0px'});
-  ['services','work','reviews','booking','faq'].forEach(id => navObs.observe(document.getElementById(id)));
-
-  /* ---------- Services ---------- */
-  const rows = $('#rows'), svpic = $('#svpic');
-  rows.innerHTML = S.map((s, i) => `
-    <li class="row${i ? '' : ' on'}" data-i="${i}">
-      <img class="thumb" src="${src(s.img,720)}" alt="${esc(s.alt)}" loading="lazy" width="720" height="960">
-      <h3><i></i>${esc(s.name)}</h3>
-      <button class="add" type="button" data-svc="${s.id}" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Add to quote</span>
-      </button>
-      <p>${esc(s.desc)}</p>
-      <ul class="tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${s.q ? `<blockquote>“${esc(s.q[0])}” <span>${esc(s.q[1])}</span></blockquote>` : ''}
-    </li>`).join('');
-  svpic.innerHTML = S.map((s, i) => `<img class="${i ? '' : 'on'}" src="${src(s.img,720)}" srcset="${src(s.img,720)} 720w, ${src(s.img,1400)} 1400w" sizes="(max-width: 860px) 1px, 40vw" alt="" loading="${i ? 'lazy' : 'eager'}">`).join('') + `<figcaption id="svcap">${esc(S[0].name)}</figcaption>`;
-  const svImgs = [...svpic.querySelectorAll('img')], rowEls = [...rows.children];
-  const showSvc = i => {
-    rowEls.forEach((r, j) => r.classList.toggle('on', i === j));
-    svImgs.forEach((im, j) => im.classList.toggle('on', i === j));
-    $('#svcap').textContent = S[i].name;
-  };
-  rowEls.forEach((r, i) => { r.addEventListener('mouseenter', () => showSvc(i)); r.addEventListener('focusin', () => showSvc(i)); });
-
-  /* ---------- Gallery + lightbox ---------- */
-  const gal = $('#gal');
-  gal.innerHTML = G.map((g, i) => `
-    <figure style="aspect-ratio:${g.sw}/${g.sh}">
-      <button type="button" data-i="${i}" aria-label="View ${esc(g.t)} full size">
-        <img src="${src(g.f,720)}" srcset="${src(g.f,720)} 720w, ${src(g.f,1400)} ${g.w}w" sizes="(max-width: 600px) 80vw, 400px" width="${g.sw}" height="${g.sh}" alt="${esc(g.alt)}" loading="${i < 3 ? 'eager' : 'lazy'}">
-      </button>
-      <figcaption><b>${esc(g.t)}</b><span class="${g.k === 'Before' ? 'bf' : ''}">${esc(g.k)}</span></figcaption>
-    </figure>`).join('');
-  const figs = [...gal.children], count = $('#gcount'), gp = $('#gprev'), gn = $('#gnext');
-  const first = () => {
-    const L = gal.getBoundingClientRect().left;
-    let best = 0, d = Infinity;
-    figs.forEach((f, i) => { const v = Math.abs(f.getBoundingClientRect().left - L); if (v < d) { d = v; best = i; } });
-    return best;
-  };
-  const updG = () => {
-    const a = first(), R = gal.getBoundingClientRect().right;
-    let b = a; figs.forEach((f, i) => { if (i > a && f.getBoundingClientRect().right <= R + 4) b = i; });
-    const atEnd = gal.scrollLeft + gal.clientWidth >= gal.scrollWidth - 4;
-    if (atEnd) b = figs.length - 1;
-    count.textContent = a === b ? `${a + 1} of ${figs.length}` : `${a + 1}–${b + 1} of ${figs.length}`;
-    gp.disabled = gal.scrollLeft <= 4; gn.disabled = atEnd;
-  };
-  const go = i => { i = Math.max(0, Math.min(figs.length - 1, i)); gal.scrollTo({left: figs[i].offsetLeft - figs[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); };
-  let gTick;
-  gal.addEventListener('scroll', () => { clearTimeout(gTick); gTick = setTimeout(updG, 60); }, {passive:true});
-  const galObs = new ResizeObserver(updG); galObs.observe(gal);
-  gp.addEventListener('click', () => go(first() - 1));
-  gn.addEventListener('click', () => go(first() + 1));
-  gal.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(first() + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(first() - 1); }
-  });
-
-  const lb = $('#lb'), lbimg = $('#lbimg'), lbcap = $('#lbcap');
-  let li = 0;
-  const showLb = i => {
-    li = (i + G.length) % G.length; const g = G[li];
-    lbimg.src = src(g.f, 1400); lbimg.alt = g.alt;
-    lbcap.innerHTML = `<b>${esc(g.t)}</b> · ${esc(g.k)} · ${li + 1} of ${G.length}`;
-  };
-  gal.addEventListener('click', e => {
-    const b = e.target.closest('button[data-i]'); if (!b) return;
-    showLb(+b.dataset.i);
-    if (lb.showModal) { lb.showModal(); } else { lb.setAttribute('open', ''); }
-  });
-  const closeLb = () => { lb.close ? lb.close() : lb.removeAttribute('open'); };
-  $('#lbx').addEventListener('click', closeLb);
-  $('#lbp').addEventListener('click', () => showLb(li - 1));
-  $('#lbn').addEventListener('click', () => showLb(li + 1));
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lbimg')) closeLb(); });
-  lb.addEventListener('keydown', e => { if (e.key === 'ArrowRight') showLb(li + 1); if (e.key === 'ArrowLeft') showLb(li - 1); });
-  lb.addEventListener('close', () => { const b = gal.querySelector(`button[data-i="${li}"]`); if (b) { go(li); b.focus({preventScroll:true}); } });
-
-  /* ---------- Reviews ---------- */
-  $('#rev').innerHTML = R.map(r => `
-    <li>
-      <span class="av" aria-hidden="true">${esc(r.n[0])}</span>
-      <div class="who"><b>${esc(r.n)}</b><span class="stars" aria-label="5 stars">★★★★★</span></div>
-      <q>${esc(r.t)}</q>
-      ${r.s.length ? `<span class="svcs">${esc(r.s.join(' · '))}</span>` : '<span class="svcs">Google review</span>'}
-    </li>`).join('');
-
-  /* ---------- Open-now status (Reno time) ---------- */
-  {
-    const el = $('#open');
-    const upd = () => {
-      try {
-        const p = new Intl.DateTimeFormat('en-US', {timeZone:'America/Los_Angeles', hour:'numeric', minute:'numeric', hourCycle:'h23'}).formatToParts(new Date());
-        const h = +p.find(x => x.type === 'hour').value % 24, m = +p.find(x => x.type === 'minute').value, t = h + m / 60;
-        const open = t >= 9 && t < 17;
-        el.classList.toggle('yes', open);
-        el.lastElementChild.textContent = open ? 'Open now until 5 PM' : t < 9 ? 'Closed now · opens 9 AM' : 'Closed now · opens 9 AM tomorrow';
-      } catch (e) { el.hidden = true; }
-    };
-    upd(); setInterval(upd, 60000);
-  }
-
-  /* ---------- Quote builder ---------- */
-  const f = $('#qf'), bubble = $('#bubble'), send = $('#send'), status = $('#status');
-  $('#types').innerHTML = TYPES.map((t, i) => `<label class="chip"><input type="radio" name="type" id="t-${t.toLowerCase()}" value="${t}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('');
-  $('#svcs').innerHTML = S.map(s => `<label class="chip"><input type="checkbox" name="svc" id="s-${s.id}" value="${esc(s.name)}"><span>${esc(s.name)}</span></label>`).join('');
-  const val = id => $(id).value.trim();
-  const picked = () => [...f.querySelectorAll('input[name=svc]:checked')].map(i => i.value);
-  const message = () => {
-    const type = (f.querySelector('input[name=type]:checked') || {}).value || '';
-    const veh = val('#q-veh'), lines = ['Hi Top Notch Details! I\'d like a quote.'];
-    lines.push(`Name: ${val('#q-name') || '…'}`);
-    lines.push(`Vehicle: ${veh || '…'}${type ? ` (${type})` : ''}`);
-    lines.push(`Services: ${picked().join(', ') || '…'}`);
-    if (val('#q-area')) lines.push(`Location: ${val('#q-area')}`);
-    lines.push(`When: ${$('#q-when').value}`);
-    if (val('#q-notes')) lines.push(`Notes: ${val('#q-notes')}`);
-    lines.push('I can send photos too.');
-    return lines.join('\n');
-  };
-  const syncAdds = () => {
-    const on = new Set(picked());
-    document.querySelectorAll('.add').forEach(b => {
-      const s = S.find(x => x.id === b.dataset.svc), p = on.has(s.name);
-      b.setAttribute('aria-pressed', p); b.lastElementChild.textContent = p ? 'Added' : 'Add to quote';
-    });
-  };
-  const render = () => {
-    const m = message();
-    bubble.textContent = m;
-    send.href = `sms:${PHONE}?&body=${encodeURIComponent(m)}`;
-    syncAdds();
-  };
-  const setErr = (input, errId, msg) => {
-    $(errId).textContent = msg;
-    if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
-  };
-  const validate = () => {
-    let first = null;
-    const n = $('#q-name'), v = $('#q-veh');
-    setErr(n, '#e-name', n.value.trim() ? '' : 'Add your name so we know who is texting.'); if (!n.value.trim()) first = first || n;
-    setErr(v, '#e-veh', v.value.trim() ? '' : 'Add the year, make and model.'); if (!v.value.trim()) first = first || v;
-    const ok = picked().length > 0;
-    setErr(null, '#e-svc', ok ? '' : 'Pick at least one service.'); if (!ok) first = first || f.querySelector('input[name=svc]');
-    return first;
-  };
-  f.addEventListener('input', e => {
-    render();
-    if (e.target.getAttribute('aria-invalid') === 'true' || (e.target.name === 'svc' && $('#e-svc').textContent)) validate();
-  });
-  f.addEventListener('change', render);
-  f.addEventListener('submit', e => e.preventDefault());
-  send.addEventListener('click', e => {
-    const bad = validate();
-    if (bad) { e.preventDefault(); status.className = 'status bad'; status.textContent = 'A couple of details are missing. They are marked above.'; bad.focus(); return; }
-    status.className = 'status';
-    status.textContent = 'Your messaging app should open with this text ready. Press send there to reach us. If nothing opened, use Copy message and text it to (775) 400-3388.';
-  });
-  $('#copy').addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(message());
-      status.className = 'status'; status.textContent = 'Copied. Paste it into a text to (775) 400-3388.';
-    } catch (err) {
-      status.className = 'status bad'; status.textContent = 'Copy is blocked here. Select the message above and copy it, or call (775) 400-3388.';
-    }
-  });
-
-  rows.addEventListener('click', e => {
-    const b = e.target.closest('.add'); if (!b) return;
-    const box = document.getElementById('s-' + b.dataset.svc);
-    box.checked = !box.checked;
-    render();
-    if (box.checked && $('#e-svc').textContent) validate();
-  });
-  render();
-}
-</script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/site.js"></script>
+<script src="js/viewer.js"></script>
 </body>
 </html>
