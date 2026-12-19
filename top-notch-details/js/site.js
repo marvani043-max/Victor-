@@ -15,7 +15,7 @@
   /* ---------- Content (all from the Google Business profile) ---------- */
   const S = [
     { id: 'full', n: 'Full detail', s: 'Inside and out, one visit', img: 'urus',
-      d: 'The whole vehicle in one visit: the exterior washed, wheels included, and the interior vacuumed and cleaned. Add wax or headlight polishing to finish it off.',
+      d: 'The whole car in one visit: the exterior washed, wheels included, and the interior vacuumed and cleaned. Add wax or headlight polishing to finish it off.',
       t: ['Auto detailing', 'Exterior', 'Interior'] },
     { id: 'wash', n: 'Exterior wash & wheels', s: 'Full body wash, wheel washing', img: 'ferrari',
       d: 'A full body wash from the roof down, with the wheels and tires washed too, so the whole car looks finished.',
@@ -31,25 +31,22 @@
       t: ['Headlight polishing'] }
   ];
   const R = [
-    { n: 'Tanya N.', t: 'He did really good and is a really respectful guy. The carpet on my truck came out incredible and smelled like new. I do highly recommend.', s: 'Auto detailing · Full body wash · Headlight polishing · Interior vacuuming' },
     { n: 'James L.', t: 'Brandon is great! Really professional and does amazing work for a reasonable price. Definitely going to continue to have him detail my cars.', s: 'Auto detailing' },
     { n: 'Ashley A.', t: 'They left my car speechless it feels clean and bran new !!! You won’t regret it !', s: 'Car waxing · Full body wash' },
     { n: 'K N.O.', t: 'Great guy and very respectful of property. Very professional!', s: 'Auto detailing · Full body wash · Interior vacuuming · Wheel washing' },
-    { n: 'Anthony O.', t: 'Attention to detail on the interior and exterior details!', s: 'Google review' }
+    { n: 'Anthony O.', t: 'Attention to detail on the interior and exterior details!', s: 'Google review' },
   ];
   const CAP = {
     urus: 'Lamborghini Urus', ferrari: 'Ferrari F8', porsche: 'Porsche 911',
     'lexus-exterior': 'Lexus ES, exterior', 'lexus-interior': 'Lexus ES, interior', acura: 'Acura',
-    'subaru-door': 'Subaru door panel', 'subaru-rear': 'Rear seats',
-    'truck-before': 'Truck interior, before', 'leather-seat': 'Leather seat'
+    'subaru-door': 'Subaru door panel', 'subaru-rear': 'Rear seats'
   };
-  const CLS = { lux: 'luxury or exotic car', car: 'everyday car', truck: 'truck or SUV', other: 'bike, boat or plane' };
   const CHK = S.map(s => ({ id: s.id, n: s.n })).concat({ id: 'unsure', n: 'Not sure, advise me' });
 
   /* ---------- Shared quote state (also used by the 3D viewer) ---------- */
   const bus = new EventTarget();
   const TN = window.TN = {
-    svc: new Set(), cls: '',
+    svc: new Set(),
     names: Object.fromEntries(CHK.map(c => [c.id, c.n])),
     toggle(id, on) {
       const has = this.svc.has(id), want = on === undefined ? !has : !!on;
@@ -57,7 +54,6 @@
       want ? this.svc.add(id) : this.svc.delete(id);
       this.sync();
     },
-    setCls(c) { if (!CLS[c]) return; this.cls = c; bus.dispatchEvent(new Event('cls')); },
     sync() {
       $$('.add[data-svc]').forEach(b => {
         const on = this.svc.has(b.dataset.svc);
@@ -116,7 +112,7 @@
   TN.on('svc', () => { const n = TN.svc.size; qpill.firstChild.textContent = n === 1 ? '1 service added' : n + ' services added'; bars(); });
 
   // Active nav link
-  const navMap = { vehicles: 'vehicles', luxury: 'vehicles', everyday: 'vehicles', trucks: 'vehicles', more: 'vehicles', spin: 'spin', reviews: 'reviews', services: 'services', book: 'book' };
+  const navMap = { luxury: 'luxury', everyday: 'luxury', spin: 'spin', reviews: 'reviews', services: 'services', book: 'book' };
   const navLinks = $$('.nav a[href^="#"]');
   const secIO = new IntersectionObserver(es => {
     es.forEach(e => {
@@ -126,7 +122,7 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   Object.keys(navMap).forEach(id => { const s = d.getElementById(id); if (s) secIO.observe(s); });
-  ['hero', 'intro', 'faq'].forEach(id => {
+  ['hero', 'faq'].forEach(id => {
     const s = d.getElementById(id);
     if (s) new IntersectionObserver(es => { if (es[0].isIntersecting) navLinks.forEach(a => a.classList.remove('on')); }, { rootMargin: '-45% 0px -50% 0px' }).observe(s);
   });
@@ -193,23 +189,6 @@
     d.addEventListener('visibilitychange', () => arm());
     addEventListener('load', () => setTimeout(() => hydrate(1), 600));
     arm(true);
-  }
-
-  // Rotating word in the headline
-  const rotW = $('#rot .rot-w');
-  const WORDS = ['driveway.', 'garage.', 'marina.', 'hangar.'];
-  let wi = 0;
-  if (rotW && !RM && rotW.animate) {
-    setInterval(() => {
-      if (d.hidden || !heroVis) return;
-      wi = (wi + 1) % WORDS.length;
-      const out = rotW.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-115%)' }], { duration: 420, easing: 'cubic-bezier(.6,0,.8,.2)', fill: 'forwards' });
-      out.onfinish = () => {
-        rotW.textContent = WORDS[wi];
-        rotW.animate([{ transform: 'translateY(115%)' }, { transform: 'translateY(0)' }], { duration: 700, easing: 'cubic-bezier(.2,.7,.1,1)', fill: 'forwards' });
-        out.cancel();
-      };
-    }, 3200);
   }
 
   /* ---------- Reviews carousel ---------- */
@@ -407,31 +386,35 @@
   if (wiz) {
     const panes = $$('.pane', wiz), N = panes.length;
     const nextB = $('#next'), backB = $('#back'), prog = $('#prog'), stepL = $('#wizStep');
-    const F = { veh: $('#q-veh'), color: $('#q-color'), notes: $('#q-notes'), name: $('#q-name'), when: $('#q-when'), area: $('#q-area') };
+    const F = { color: $('#q-color'), make: $('#q-make'), year: $('#q-year'), model: $('#q-model'), notes: $('#q-notes'), name: $('#q-name'), when: $('#q-when'), area: $('#q-area') };
     const bubble = $('#bubble'), bubble2 = $('#bubble2'), send = $('#send'), copyB = $('#copy'), status = $('#status');
     const chk = $('#chk');
     let step = 0, reached = 0;
+
+    // Model years, newest first
+    for (let y = new Date().getFullYear() + 1; y >= 1960; y--) F.year.add(new Option(String(y)));
+    F.year.add(new Option('Older'));
 
     CHK.forEach(c => {
       const l = el('label'), i = el('input'); i.type = 'checkbox'; i.value = c.id; i.name = 'svc';
       l.append(i, el('span', null, c.n)); chk.appendChild(l);
       i.addEventListener('change', () => { TN.toggle(c.id, i.checked); err('e-svc', null, ''); });
     });
-    $$('input[name=cls]', wiz).forEach(r => r.addEventListener('change', () => { if (r.checked) { TN.setCls(r.value); err('e-cls', null, ''); } }));
-    TN.on('cls', () => { const r = $('#c-' + TN.cls); if (r) r.checked = true; err('e-cls', null, ''); update(); });
     TN.on('svc', () => { $$('input', chk).forEach(i => { i.checked = TN.svc.has(i.value); }); update(); });
     Object.values(F).forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true' && f.value.trim()) { f.setAttribute('aria-invalid', 'false'); const e = $('#' + f.getAttribute('aria-describedby')); if (e) e.textContent = ''; } update(); }));
     F.when.addEventListener('change', update);
 
     function msg() {
       const L = ['Hi Top Notch Details, I’d like a quote.'];
-      const veh = F.veh.value.trim(), col = F.color.value.trim();
-      const v = [veh && (veh + (col ? ' (' + col + ')' : '')), TN.cls && CLS[TN.cls]].filter(Boolean).join(', ');
-      if (v) L.push('Vehicle: ' + v);
+      const make = F.make.value === 'Other' ? '' : F.make.value;
+      const col = F.color.value === 'Other' ? '' : F.color.value.toLowerCase();
+      const car = [F.year.value === 'Older' ? '' : F.year.value, make, F.model.value.trim()].filter(Boolean).join(' ');
+      const v = [car, col].filter(Boolean).join(', ');
+      if (v) L.push('Car: ' + v);
       const sv = CHK.filter(c => TN.svc.has(c.id)).map(c => c.n);
       if (sv.length) L.push('Services: ' + sv.join(', '));
       const notes = F.notes.value.trim(); if (notes) L.push('Notes: ' + notes);
-      if (reached >= 3) L.push('When: ' + F.when.value);
+      if (reached >= 2) L.push('When: ' + F.when.value);
       const area = F.area.value.trim(); if (area) L.push('Where: ' + area);
       const name = F.name.value.trim(); if (name) L.push('Name: ' + name);
       return L.join('\n');
@@ -447,10 +430,17 @@
       return !text;
     }
     function valid(s) {
-      if (s === 0) return err('e-cls', null, TN.cls ? '' : 'Pick the kind of vehicle to start.');
-      if (s === 1) return err('e-veh', F.veh, F.veh.value.trim() ? '' : 'Add the year, make and model, even roughly.');
-      if (s === 2) return err('e-svc', null, TN.svc.size ? '' : 'Pick at least one, or choose “Not sure”.');
-      if (s === 3) return err('e-name', F.name, F.name.value.trim() ? '' : 'Add a name so we know who’s texting.');
+      if (s === 0) {
+        const r = [
+          err('e-color', F.color, F.color.value ? '' : 'Pick a colour.'),
+          err('e-make', F.make, F.make.value ? '' : 'Pick a make.'),
+          err('e-year', F.year, F.year.value ? '' : 'Pick a year.'),
+          err('e-model', F.model, F.model.value.trim() ? '' : 'Add the model.')
+        ];
+        return r.every(Boolean);
+      }
+      if (s === 1) return err('e-svc', null, TN.svc.size ? '' : 'Pick at least one, or choose “Not sure”.');
+      if (s === 2) return err('e-name', F.name, F.name.value.trim() ? '' : 'Add a name so we know who’s texting.');
       return true;
     }
     function show(s, back, focus) {
@@ -467,14 +457,14 @@
         const r = wiz.getBoundingClientRect();
         if (r.top < 0 || r.top > innerHeight * 0.6) wiz.scrollIntoView({ block: 'start', behavior: RM ? 'auto' : 'smooth' });
         const p = panes[step];
-        const t = step === 0 ? ($('input:checked', p) || $('input', p)) : step === N - 1 ? send : $('input, textarea, select', p);
+        const t = step === N - 1 ? send : $('input, textarea, select', p);
         if (t) setTimeout(() => t.focus({ preventScroll: true }), 60);
       }
     }
     function next() {
       if (!valid(step)) {
         const p = panes[step];
-        const bad = $('[aria-invalid=true]', p) || $('input', p);
+        const bad = $('[aria-invalid=true]', p) || $('input, select', p);
         if (bad) bad.focus();
         return;
       }
@@ -502,21 +492,12 @@
       status.textContent = ok ? 'Copied. Paste it into a text to (775) 400-3388.' : 'Couldn’t copy here. Select the message above, copy it and text it to (775) 400-3388.';
     });
 
-    // Vehicle-specific CTAs preselect the class
-    d.addEventListener('click', e => {
-      const a = e.target.closest('[data-class]');
-      if (!a) return;
-      TN.setCls(a.dataset.class);
-      if (step === 0) show(1, false, false);
-    });
-
     // Keep state across live reloads of the page
-    const snap = () => ({ wiz: { step, reached, cls: TN.cls, svc: [...TN.svc], f: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, f.value])) } });
+    const snap = () => ({ wiz: { step, reached, svc: [...TN.svc], f: Object.fromEntries(Object.entries(F).map(([k, f]) => [k, f.value])) } });
     function start(data) {
       const w = data && data.wiz;
       if (w) {
         if (w.f) Object.entries(w.f).forEach(([k, v]) => { if (F[k] && typeof v === 'string') F[k].value = v; });
-        if (w.cls) TN.setCls(w.cls);
         if (Array.isArray(w.svc)) { w.svc.forEach(id => TN.svc.add(id)); TN.sync(); }
         reached = w.reached || 0;
         show(w.step || 0, false, false);
@@ -590,23 +571,6 @@
     });
   }
 
-  // Statement: words light up as you read
-  const say = $('#say');
-  if (say) {
-    const words = say.textContent.trim().split(/\s+/);
-    say.textContent = '';
-    words.forEach((w, i) => { if (i) say.append(' '); say.appendChild(el('span', 'w', w)); });
-    const ws = $$('.w', say);
-    ST.create({ trigger: say, start: 'top 80%', end: 'bottom 45%', scrub: true, onUpdate: s => { const n = Math.round(s.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < n)); } });
-  }
-
-  // Counters
-  $$('.count').forEach(c => {
-    const to = +c.dataset.to, dec = +(c.dataset.dec || 0), o = { v: 0 };
-    c.textContent = (0).toFixed(dec);
-    G.to(o, { v: to, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: c, start: 'top 90%', once: true }, onUpdate: () => { c.textContent = o.v.toFixed(dec); } });
-  });
-
   // Headings rise word by word
   const splitWords = node => {
     Array.from(node.childNodes).forEach(c => {
@@ -628,9 +592,6 @@
     G.from($$('.wd>span', h), { yPercent: 115, duration: 1.05, ease: 'power4.out', stagger: 0.045, scrollTrigger: { trigger: h, start: 'top 88%', once: true } });
   });
 
-  // Vehicle tiles
-  G.from('.tile', { y: 70, autoAlpha: 0, duration: 1.1, ease: 'power3.out', stagger: 0.09, scrollTrigger: { trigger: '.tiles', start: 'top 85%', once: true } });
-
   // Image reveals
   $$('.rv').forEach(n => {
     const img = n.classList.contains('flip-stage') ? null : $('img', n);
@@ -638,9 +599,6 @@
     tl.fromTo(n, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.25, ease: 'power4.inOut' });
     if (img) tl.from(img, { scale: 1.3, duration: 1.7, ease: 'power3.out', clearProps: 'transform' }, 0);
   });
-
-  // Line drawings
-  $$('svg.draw').forEach(s => G.to(s, { strokeDashoffset: 0, duration: 2.4, ease: 'power2.inOut', scrollTrigger: { trigger: s, start: 'top 88%', once: true } }));
 
   // Star fill
   const sf = $('#starFill');
@@ -651,10 +609,6 @@
 
   // Services rows
   G.from('.sv', { y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.07, scrollTrigger: { trigger: '#svl', start: 'top 85%', once: true } });
-
-  // Booking steps
-  G.fromTo('#stepsPath', { scaleX: 0 }, { scaleX: 1, transformOrigin: '0% 50%', ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top 80%', end: 'top 35%', scrub: true } });
-  G.from('.steps li', { y: 30, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.14, scrollTrigger: { trigger: '.steps', start: 'top 82%', once: true } });
 
   // Footer word
   G.from('.ft-word', { yPercent: 40, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.ft-word', start: 'top bottom', end: 'bottom 85%', scrub: true } });
